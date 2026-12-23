@@ -761,7 +761,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get entrySaved => 'एंट्री सेव हो गई';
 
   @override
-  String get enterAmount => 'रकम लिखें';
+  String get enterAmount => 'रक़म लिखें';
 
   @override
   String get alreadyDue => 'पहले से बाकी';
@@ -1282,4 +1282,57 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noAccountEntries => 'अभी कोई लेन-देन नहीं';
+
+  @override
+  String get moveMoneySub => 'नकद, बैंक और वॉलेट के बीच';
+
+  @override
+  String get cashToBank => 'नकद → बैंक';
+
+  @override
+  String get bankToCash => 'बैंक → नकद';
+
+  @override
+  String get bankToBank => 'बैंक → बैंक / वॉलेट';
+
+  @override
+  String get fromCaps => 'से';
+
+  @override
+  String get toCaps => 'में';
+
+  @override
+  String get bankFeeOptional => 'बैंक फ़ीस (वैकल्पिक)';
+
+  @override
+  String totalStays(String amount) {
+    return 'कुल पैसा $amount ही रहेगा। पैसा भेजना आमदनी या ख़र्च नहीं है।';
+  }
+
+  @override
+  String feeIsExpense(String amount) {
+    return 'फ़ीस $amount दुकान के ख़र्च (बैंक चार्ज) में जाएगी। पैसा भेजना ख़ुद आमदनी या ख़र्च नहीं है।';
+  }
+
+  @override
+  String moveAmount(String amount) {
+    return '$amount भेजें';
+  }
+
+  @override
+  String get chooseAccount => 'खाता चुनें';
+
+  @override
+  String get addBankFirst => 'पहले बैंक या वॉलेट जोड़ें';
+
+  @override
+  String get moneyMoved => 'पैसा भेज दिया';
+
+  @override
+  String get pickTwoAccounts => 'दो अलग खाते चुनें';
+
+  @override
+  String onlyHas(String name, String amount) {
+    return '$name में सिर्फ़ $amount हैं';
+  }
 }

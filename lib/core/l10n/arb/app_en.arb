@@ -863,5 +863,51 @@
       }
     }
   },
-  "noAccountEntries": "No money in or out yet"
+  "noAccountEntries": "No money in or out yet",
+  "moveMoneySub": "Between your cash, banks and wallets",
+  "cashToBank": "Cash → Bank",
+  "bankToCash": "Bank → Cash",
+  "bankToBank": "Bank → Bank / Wallet",
+  "fromCaps": "FROM",
+  "toCaps": "TO",
+  "bankFeeOptional": "Bank fee (optional)",
+  "totalStays": "Total money stays {amount}. A move is not income or expense.",
+  "@totalStays": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feeIsExpense": "The fee {amount} is saved as a shop expense (Bank charges). The move itself is not income or expense.",
+  "@feeIsExpense": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moveAmount": "Move {amount}",
+  "@moveAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseAccount": "Choose account",
+  "addBankFirst": "Add a bank or wallet first",
+  "moneyMoved": "Money moved",
+  "pickTwoAccounts": "Pick two different accounts",
+  "onlyHas": "{name} has only {amount}",
+  "@onlyHas": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

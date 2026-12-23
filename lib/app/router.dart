@@ -9,6 +9,7 @@ import '../features/cashbook/presentation/cash_book_screen.dart';
 import '../features/accounts/presentation/account_statement_screen.dart';
 import '../features/accounts/presentation/accounts_screen.dart';
 import '../features/accounts/presentation/add_account_screen.dart';
+import '../features/accounts/presentation/move_money_screen.dart';
 import '../features/entries/application/saved_entry.dart';
 import '../features/entries/presentation/add_entry_screen.dart';
 import '../features/entries/presentation/edit_entry_screen.dart';
@@ -130,11 +131,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.onboarding,
         builder: (context, state) => const OnboardingFlow(),
       ),
-      for (final path in [
-        Routes.reminders,
-        Routes.voiceEntryPath,
-        Routes.moveMoneyPath,
-      ])
+      for (final path in [Routes.reminders, Routes.voiceEntryPath])
         GoRoute(
           path: path,
           parentNavigatorKey: rootNavigatorKey,
@@ -160,6 +157,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           final SavedEntry s => SuccessScreen(saved: s),
           // Rebuilt without its data (process restart): nothing to show.
           _ => const ComingSoonScreen(),
+        },
+      ),
+      GoRoute(
+        path: Routes.moveMoneyPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) {
+          final q = state.uri.queryParameters;
+          return MoveMoneyScreen(
+            fromId: int.tryParse(q['from'] ?? ''),
+            toId: int.tryParse(q['to'] ?? ''),
+            fromCash: q['fromCash'] == '1',
+            toCash: q['toCash'] == '1',
+          );
         },
       ),
       GoRoute(

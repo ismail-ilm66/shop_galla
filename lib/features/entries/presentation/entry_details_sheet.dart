@@ -203,24 +203,30 @@ class EntryDetailsSheet extends ConsumerWidget {
               )
             else
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: party == null
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.spaceBetween,
                 children: [
-                  _Action(
-                    key: const Key('editEntryAction'),
-                    icon: Icons.edit_outlined,
-                    label: l10n.edit,
-                    onTap: () {
-                      Navigator.pop(context);
-                      context.push(Routes.editEntry(e.id));
-                    },
-                  ),
-                  _Action(
-                    icon: Icons.ios_share_rounded,
-                    label: l10n.shareSlip,
-                    onTap: party?.phone == null
-                        ? () => showToast(context, l10n.noPhoneNumber)
-                        : () => _share(context, ref, e, party!),
-                  ),
+                  // Transfers and account openings have no party: delete only
+                  // (a transfer goes with all its sides).
+                  if (party != null)
+                    _Action(
+                      key: const Key('editEntryAction'),
+                      icon: Icons.edit_outlined,
+                      label: l10n.edit,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push(Routes.editEntry(e.id));
+                      },
+                    ),
+                  if (party != null)
+                    _Action(
+                      icon: Icons.ios_share_rounded,
+                      label: l10n.shareSlip,
+                      onTap: party.phone == null
+                          ? () => showToast(context, l10n.noPhoneNumber)
+                          : () => _share(context, ref, e, party),
+                    ),
                   if (party != null && e.kind != EntryKind.opening)
                     _Action(
                       key: const Key('moveEntryAction'),

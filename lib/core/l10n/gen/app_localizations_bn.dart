@@ -1281,4 +1281,57 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noAccountEntries => 'এখনও কোনো লেনদেন নেই';
+
+  @override
+  String get moveMoneySub => 'নগদ, ব্যাংক ও ওয়ালেটের মধ্যে';
+
+  @override
+  String get cashToBank => 'নগদ → ব্যাংক';
+
+  @override
+  String get bankToCash => 'ব্যাংক → নগদ';
+
+  @override
+  String get bankToBank => 'ব্যাংক → ব্যাংক / ওয়ালেট';
+
+  @override
+  String get fromCaps => 'থেকে';
+
+  @override
+  String get toCaps => 'তে';
+
+  @override
+  String get bankFeeOptional => 'ব্যাংক ফি (ঐচ্ছিক)';
+
+  @override
+  String totalStays(String amount) {
+    return 'মোট টাকা $amount-ই থাকবে। টাকা সরানো আয় বা খরচ নয়।';
+  }
+
+  @override
+  String feeIsExpense(String amount) {
+    return 'ফি $amount দোকানের খরচ (ব্যাংক চার্জ) হিসেবে থাকবে। টাকা সরানো নিজে আয় বা খরচ নয়।';
+  }
+
+  @override
+  String moveAmount(String amount) {
+    return '$amount সরান';
+  }
+
+  @override
+  String get chooseAccount => 'অ্যাকাউন্ট বাছুন';
+
+  @override
+  String get addBankFirst => 'আগে ব্যাংক বা ওয়ালেট যোগ করুন';
+
+  @override
+  String get moneyMoved => 'টাকা সরানো হয়েছে';
+
+  @override
+  String get pickTwoAccounts => 'দুটি আলাদা অ্যাকাউন্ট বাছুন';
+
+  @override
+  String onlyHas(String name, String amount) {
+    return '$name-এ মাত্র $amount আছে';
+  }
 }

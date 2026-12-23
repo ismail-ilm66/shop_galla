@@ -367,5 +367,20 @@
   "cashSale": "نقد فروخت",
   "expense": "خرچ",
   "feeAmount": "فیس {amount}",
-  "noAccountEntries": "ابھی کوئی لین دین نہیں"
+  "noAccountEntries": "ابھی کوئی لین دین نہیں",
+  "moveMoneySub": "نقد، بینک اور والیٹ کے درمیان",
+  "cashToBank": "نقد ← بینک",
+  "bankToCash": "بینک ← نقد",
+  "bankToBank": "بینک ← بینک / والیٹ",
+  "fromCaps": "سے",
+  "toCaps": "میں",
+  "bankFeeOptional": "بینک فیس (اختیاری)",
+  "totalStays": "کل رقم {amount} ہی رہے گی۔ منتقلی آمدنی یا خرچ نہیں ہے۔",
+  "feeIsExpense": "فیس {amount} دکان کے خرچ (بینک چارجز) میں جائے گی۔ منتقلی خود آمدنی یا خرچ نہیں۔",
+  "moveAmount": "{amount} منتقل کریں",
+  "chooseAccount": "اکاؤنٹ چنیں",
+  "addBankFirst": "پہلے بینک یا والیٹ شامل کریں",
+  "moneyMoved": "رقم منتقل ہو گئی",
+  "pickTwoAccounts": "دو الگ اکاؤنٹ چنیں",
+  "onlyHas": "{name} میں صرف {amount} ہیں"
 }

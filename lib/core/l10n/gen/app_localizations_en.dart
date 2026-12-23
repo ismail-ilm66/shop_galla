@@ -1301,6 +1301,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAccountEntries => 'No money in or out yet';
+
+  @override
+  String get moveMoneySub => 'Between your cash, banks and wallets';
+
+  @override
+  String get cashToBank => 'Cash → Bank';
+
+  @override
+  String get bankToCash => 'Bank → Cash';
+
+  @override
+  String get bankToBank => 'Bank → Bank / Wallet';
+
+  @override
+  String get fromCaps => 'FROM';
+
+  @override
+  String get toCaps => 'TO';
+
+  @override
+  String get bankFeeOptional => 'Bank fee (optional)';
+
+  @override
+  String totalStays(String amount) {
+    return 'Total money stays $amount. A move is not income or expense.';
+  }
+
+  @override
+  String feeIsExpense(String amount) {
+    return 'The fee $amount is saved as a shop expense (Bank charges). The move itself is not income or expense.';
+  }
+
+  @override
+  String moveAmount(String amount) {
+    return 'Move $amount';
+  }
+
+  @override
+  String get chooseAccount => 'Choose account';
+
+  @override
+  String get addBankFirst => 'Add a bank or wallet first';
+
+  @override
+  String get moneyMoved => 'Money moved';
+
+  @override
+  String get pickTwoAccounts => 'Pick two different accounts';
+
+  @override
+  String onlyHas(String name, String amount) {
+    return '$name has only $amount';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

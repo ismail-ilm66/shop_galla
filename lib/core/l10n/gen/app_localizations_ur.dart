@@ -1281,4 +1281,57 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noAccountEntries => 'ابھی کوئی لین دین نہیں';
+
+  @override
+  String get moveMoneySub => 'نقد، بینک اور والیٹ کے درمیان';
+
+  @override
+  String get cashToBank => 'نقد ← بینک';
+
+  @override
+  String get bankToCash => 'بینک ← نقد';
+
+  @override
+  String get bankToBank => 'بینک ← بینک / والیٹ';
+
+  @override
+  String get fromCaps => 'سے';
+
+  @override
+  String get toCaps => 'میں';
+
+  @override
+  String get bankFeeOptional => 'بینک فیس (اختیاری)';
+
+  @override
+  String totalStays(String amount) {
+    return 'کل رقم $amount ہی رہے گی۔ منتقلی آمدنی یا خرچ نہیں ہے۔';
+  }
+
+  @override
+  String feeIsExpense(String amount) {
+    return 'فیس $amount دکان کے خرچ (بینک چارجز) میں جائے گی۔ منتقلی خود آمدنی یا خرچ نہیں۔';
+  }
+
+  @override
+  String moveAmount(String amount) {
+    return '$amount منتقل کریں';
+  }
+
+  @override
+  String get chooseAccount => 'اکاؤنٹ چنیں';
+
+  @override
+  String get addBankFirst => 'پہلے بینک یا والیٹ شامل کریں';
+
+  @override
+  String get moneyMoved => 'رقم منتقل ہو گئی';
+
+  @override
+  String get pickTwoAccounts => 'دو الگ اکاؤنٹ چنیں';
+
+  @override
+  String onlyHas(String name, String amount) {
+    return '$name میں صرف $amount ہیں';
+  }
 }

@@ -2312,6 +2312,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No money in or out yet'**
   String get noAccountEntries;
+
+  /// No description provided for @moveMoneySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Between your cash, banks and wallets'**
+  String get moveMoneySub;
+
+  /// No description provided for @cashToBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash → Bank'**
+  String get cashToBank;
+
+  /// No description provided for @bankToCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank → Cash'**
+  String get bankToCash;
+
+  /// No description provided for @bankToBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank → Bank / Wallet'**
+  String get bankToBank;
+
+  /// No description provided for @fromCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'FROM'**
+  String get fromCaps;
+
+  /// No description provided for @toCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'TO'**
+  String get toCaps;
+
+  /// No description provided for @bankFeeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee (optional)'**
+  String get bankFeeOptional;
+
+  /// No description provided for @totalStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Total money stays {amount}. A move is not income or expense.'**
+  String totalStays(String amount);
+
+  /// No description provided for @feeIsExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee {amount} is saved as a shop expense (Bank charges). The move itself is not income or expense.'**
+  String feeIsExpense(String amount);
+
+  /// No description provided for @moveAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {amount}'**
+  String moveAmount(String amount);
+
+  /// No description provided for @chooseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose account'**
+  String get chooseAccount;
+
+  /// No description provided for @addBankFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bank or wallet first'**
+  String get addBankFirst;
+
+  /// No description provided for @moneyMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Money moved'**
+  String get moneyMoved;
+
+  /// No description provided for @pickTwoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick two different accounts'**
+  String get pickTwoAccounts;
+
+  /// No description provided for @onlyHas.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has only {amount}'**
+  String onlyHas(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

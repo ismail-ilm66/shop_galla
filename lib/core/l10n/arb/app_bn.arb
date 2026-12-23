@@ -367,5 +367,20 @@
   "cashSale": "নগদ বিক্রি",
   "expense": "খরচ",
   "feeAmount": "ফি {amount}",
-  "noAccountEntries": "এখনও কোনো লেনদেন নেই"
+  "noAccountEntries": "এখনও কোনো লেনদেন নেই",
+  "moveMoneySub": "নগদ, ব্যাংক ও ওয়ালেটের মধ্যে",
+  "cashToBank": "নগদ → ব্যাংক",
+  "bankToCash": "ব্যাংক → নগদ",
+  "bankToBank": "ব্যাংক → ব্যাংক / ওয়ালেট",
+  "fromCaps": "থেকে",
+  "toCaps": "তে",
+  "bankFeeOptional": "ব্যাংক ফি (ঐচ্ছিক)",
+  "totalStays": "মোট টাকা {amount}-ই থাকবে। টাকা সরানো আয় বা খরচ নয়।",
+  "feeIsExpense": "ফি {amount} দোকানের খরচ (ব্যাংক চার্জ) হিসেবে থাকবে। টাকা সরানো নিজে আয় বা খরচ নয়।",
+  "moveAmount": "{amount} সরান",
+  "chooseAccount": "অ্যাকাউন্ট বাছুন",
+  "addBankFirst": "আগে ব্যাংক বা ওয়ালেট যোগ করুন",
+  "moneyMoved": "টাকা সরানো হয়েছে",
+  "pickTwoAccounts": "দুটি আলাদা অ্যাকাউন্ট বাছুন",
+  "onlyHas": "{name}-এ মাত্র {amount} আছে"
 }
