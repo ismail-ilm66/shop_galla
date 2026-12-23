@@ -12,6 +12,7 @@ import '../../../core/domain/party_kind.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/money_format.dart';
+import '../../../core/platform/whatsapp.dart';
 import '../../../core/region/phone.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
@@ -479,10 +480,7 @@ class _Actions extends ConsumerWidget {
       showToast(context, l10n.noPhoneNumber);
       return;
     }
-    final ok = await launchUrl(
-      Uri.parse('https://wa.me/${Phone.waDigits(phone)}'),
-      mode: LaunchMode.externalNonBrowserApplication,
-    ).catchError((_) => false);
+    final ok = await openWhatsAppChat(phone);
     if (!ok && context.mounted) showToast(context, l10n.whatsappNotInstalled);
   }
 }

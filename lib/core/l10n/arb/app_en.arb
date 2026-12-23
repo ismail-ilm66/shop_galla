@@ -379,5 +379,133 @@
   "boughtMaal": "Bought goods",
   "boughtThisMonth": "Bought this month",
   "gaveThisMonth": "Given this month",
-  "showOlder": "Show older entries"
+  "showOlder": "Show older entries",
+  "youGaveTo": "You gave to {name}",
+  "@youGaveTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youGotFrom": "You got from {name}",
+  "@youGotFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boughtFrom": "Bought from {name}",
+  "@boughtFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paidTo": "Paid to {name}",
+  "@paidTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addsToTheirDue": "Adds to what they owe you",
+  "lowersTheirDue": "Lowers what they owe you",
+  "addsToYourDue": "Adds to what you owe",
+  "lowersYourDue": "Lowers what you owe",
+  "newBalanceDue": "New balance: {amount} due",
+  "@newBalanceDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newBalanceToPay": "New balance: {amount} to pay",
+  "@newBalanceToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newBalanceAdvance": "New balance: {amount} advance",
+  "@newBalanceAdvance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newBalanceSettled": "New balance: settled",
+  "itemsOrNote": "Items or note",
+  "todayWithDate": "Today, {date}",
+  "@todayWithDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueDate": "Due date",
+  "viaAccount": "Via {account}",
+  "@viaAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "paidViaTitle": "Paid via",
+  "saveEntry": "Save entry",
+  "entrySaved": "Entry saved",
+  "enterAmount": "Enter an amount",
+  "alreadyDue": "Already due",
+  "thisEntry": "This entry",
+  "newBalance": "New balance",
+  "theirLimit": "Their limit",
+  "giveAnyway": "Give anyway",
+  "askToPayFirst": "Ask to pay first",
+  "giveOnlyUpTo": "Give only {amount} (up to limit)",
+  "@giveOnlyUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lastPaymentDaysAgo": "{days, plural, =0{Last payment today.} =1{Last payment yesterday.} other{Last payment {days} days ago.}}",
+  "@lastPaymentDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "noPaymentYet": "No payment from them yet.",
+  "reminderMessage": "Hello {name}, your balance at {shop} is {amount}. Please pay when you can. Thank you.",
+  "@reminderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

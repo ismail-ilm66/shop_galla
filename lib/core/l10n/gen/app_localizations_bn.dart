@@ -678,4 +678,130 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get showOlder => 'পুরনো এন্ট্রি দেখান';
+
+  @override
+  String youGaveTo(String name) {
+    return 'আপনি $name-কে দিলেন';
+  }
+
+  @override
+  String youGotFrom(String name) {
+    return 'আপনি $name-এর থেকে পেলেন';
+  }
+
+  @override
+  String boughtFrom(String name) {
+    return '$name-এর থেকে কেনা';
+  }
+
+  @override
+  String paidTo(String name) {
+    return '$name-কে দেওয়া';
+  }
+
+  @override
+  String get addsToTheirDue => 'ওনার বাকি বাড়বে';
+
+  @override
+  String get lowersTheirDue => 'ওনার বাকি কমবে';
+
+  @override
+  String get addsToYourDue => 'আপনার দেনা বাড়বে';
+
+  @override
+  String get lowersYourDue => 'আপনার দেনা কমবে';
+
+  @override
+  String newBalanceDue(String amount) {
+    return 'নতুন ব্যালেন্স: $amount বাকি';
+  }
+
+  @override
+  String newBalanceToPay(String amount) {
+    return 'নতুন ব্যালেন্স: $amount দিতে হবে';
+  }
+
+  @override
+  String newBalanceAdvance(String amount) {
+    return 'নতুন ব্যালেন্স: $amount অগ্রিম';
+  }
+
+  @override
+  String get newBalanceSettled => 'নতুন ব্যালেন্স: হিসাব মিটে গেছে';
+
+  @override
+  String get itemsOrNote => 'জিনিস বা নোট';
+
+  @override
+  String todayWithDate(String date) {
+    return 'আজ, $date';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'শেষ তারিখ $date';
+  }
+
+  @override
+  String get dueDate => 'শেষ তারিখ';
+
+  @override
+  String viaAccount(String account) {
+    return '$account দিয়ে';
+  }
+
+  @override
+  String get paidViaTitle => 'কীভাবে পেমেন্ট';
+
+  @override
+  String get saveEntry => 'এন্ট্রি সেভ করুন';
+
+  @override
+  String get entrySaved => 'এন্ট্রি সেভ হয়েছে';
+
+  @override
+  String get enterAmount => 'টাকার পরিমাণ লিখুন';
+
+  @override
+  String get alreadyDue => 'আগের বাকি';
+
+  @override
+  String get thisEntry => 'এই এন্ট্রি';
+
+  @override
+  String get newBalance => 'নতুন ব্যালেন্স';
+
+  @override
+  String get theirLimit => 'ওনার সীমা';
+
+  @override
+  String get giveAnyway => 'তবুও দিন';
+
+  @override
+  String get askToPayFirst => 'আগে টাকা চান';
+
+  @override
+  String giveOnlyUpTo(String amount) {
+    return 'শুধু $amount দিন (সীমা পর্যন্ত)';
+  }
+
+  @override
+  String lastPaymentDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'শেষ পেমেন্ট $days দিন আগে।',
+      one: 'শেষ পেমেন্ট গতকাল।',
+      zero: 'শেষ পেমেন্ট আজ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noPaymentYet => 'এখনও কোনো পেমেন্ট নেই।';
+
+  @override
+  String reminderMessage(String name, String shop, String amount) {
+    return 'নমস্কার $name, $shop-এ আপনার বাকি $amount। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন। ধন্যবাদ।';
+  }
 }

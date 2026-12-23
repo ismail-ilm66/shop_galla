@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../core/domain/party_kind.dart';
 import '../data/db/enums.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
+import '../features/entries/presentation/add_entry_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
@@ -98,7 +99,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         Routes.reminders,
         Routes.voiceEntryPath,
         Routes.quickEntryPath,
-        Routes.addEntryPath,
         Routes.entryPath,
       ])
         GoRoute(
@@ -111,6 +111,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) =>
             LedgerScreen(partyId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.addEntryPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => AddEntryScreen(
+          partyId: int.parse(state.pathParameters['id']!),
+          kind: EntryKind.values.byName(state.pathParameters['kind']!),
+        ),
       ),
       GoRoute(
         path: Routes.addPartyPath,

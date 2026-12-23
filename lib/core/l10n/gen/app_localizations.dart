@@ -1334,6 +1334,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show older entries'**
   String get showOlder;
+
+  /// No description provided for @youGaveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave to {name}'**
+  String youGaveTo(String name);
+
+  /// No description provided for @youGotFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'You got from {name}'**
+  String youGotFrom(String name);
+
+  /// No description provided for @boughtFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought from {name}'**
+  String boughtFrom(String name);
+
+  /// No description provided for @paidTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to {name}'**
+  String paidTo(String name);
+
+  /// No description provided for @addsToTheirDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds to what they owe you'**
+  String get addsToTheirDue;
+
+  /// No description provided for @lowersTheirDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowers what they owe you'**
+  String get lowersTheirDue;
+
+  /// No description provided for @addsToYourDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds to what you owe'**
+  String get addsToYourDue;
+
+  /// No description provided for @lowersYourDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowers what you owe'**
+  String get lowersYourDue;
+
+  /// No description provided for @newBalanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance: {amount} due'**
+  String newBalanceDue(String amount);
+
+  /// No description provided for @newBalanceToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance: {amount} to pay'**
+  String newBalanceToPay(String amount);
+
+  /// No description provided for @newBalanceAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance: {amount} advance'**
+  String newBalanceAdvance(String amount);
+
+  /// No description provided for @newBalanceSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance: settled'**
+  String get newBalanceSettled;
+
+  /// No description provided for @itemsOrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Items or note'**
+  String get itemsOrNote;
+
+  /// No description provided for @todayWithDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String todayWithDate(String date);
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// No description provided for @viaAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Via {account}'**
+  String viaAccount(String account);
+
+  /// No description provided for @paidViaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid via'**
+  String get paidViaTitle;
+
+  /// No description provided for @saveEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get saveEntry;
+
+  /// No description provided for @entrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved'**
+  String get entrySaved;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get enterAmount;
+
+  /// No description provided for @alreadyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Already due'**
+  String get alreadyDue;
+
+  /// No description provided for @thisEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry'**
+  String get thisEntry;
+
+  /// No description provided for @newBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'New balance'**
+  String get newBalance;
+
+  /// No description provided for @theirLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Their limit'**
+  String get theirLimit;
+
+  /// No description provided for @giveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Give anyway'**
+  String get giveAnyway;
+
+  /// No description provided for @askToPayFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to pay first'**
+  String get askToPayFirst;
+
+  /// No description provided for @giveOnlyUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Give only {amount} (up to limit)'**
+  String giveOnlyUpTo(String amount);
+
+  /// No description provided for @lastPaymentDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Last payment today.} =1{Last payment yesterday.} other{Last payment {days} days ago.}}'**
+  String lastPaymentDaysAgo(int days);
+
+  /// No description provided for @noPaymentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment from them yet.'**
+  String get noPaymentYet;
+
+  /// No description provided for @reminderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, your balance at {shop} is {amount}. Please pay when you can. Thank you.'**
+  String reminderMessage(String name, String shop, String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -678,4 +678,130 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get showOlder => 'پرانے اندراجات دکھائیں';
+
+  @override
+  String youGaveTo(String name) {
+    return 'آپ نے $name کو دیا';
+  }
+
+  @override
+  String youGotFrom(String name) {
+    return 'آپ کو $name سے ملا';
+  }
+
+  @override
+  String boughtFrom(String name) {
+    return '$name سے خریدا';
+  }
+
+  @override
+  String paidTo(String name) {
+    return '$name کو ادا کیا';
+  }
+
+  @override
+  String get addsToTheirDue => 'ان کے ذمے رقم بڑھے گی';
+
+  @override
+  String get lowersTheirDue => 'ان کے ذمے رقم کم ہو گی';
+
+  @override
+  String get addsToYourDue => 'آپ کے ذمے رقم بڑھے گی';
+
+  @override
+  String get lowersYourDue => 'آپ کے ذمے رقم کم ہو گی';
+
+  @override
+  String newBalanceDue(String amount) {
+    return 'نیا بیلنس: $amount باقی';
+  }
+
+  @override
+  String newBalanceToPay(String amount) {
+    return 'نیا بیلنس: $amount ادا کرنا ہے';
+  }
+
+  @override
+  String newBalanceAdvance(String amount) {
+    return 'نیا بیلنس: $amount ایڈوانس';
+  }
+
+  @override
+  String get newBalanceSettled => 'نیا بیلنس: حساب برابر';
+
+  @override
+  String get itemsOrNote => 'سامان یا نوٹ';
+
+  @override
+  String todayWithDate(String date) {
+    return 'آج، $date';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'واجب $date';
+  }
+
+  @override
+  String get dueDate => 'آخری تاریخ';
+
+  @override
+  String viaAccount(String account) {
+    return 'بذریعہ $account';
+  }
+
+  @override
+  String get paidViaTitle => 'ادائیگی کا ذریعہ';
+
+  @override
+  String get saveEntry => 'اندراج محفوظ کریں';
+
+  @override
+  String get entrySaved => 'اندراج محفوظ ہو گیا';
+
+  @override
+  String get enterAmount => 'رقم لکھیں';
+
+  @override
+  String get alreadyDue => 'پہلے سے باقی';
+
+  @override
+  String get thisEntry => 'یہ اندراج';
+
+  @override
+  String get newBalance => 'نیا بیلنس';
+
+  @override
+  String get theirLimit => 'ان کی حد';
+
+  @override
+  String get giveAnyway => 'پھر بھی دیں';
+
+  @override
+  String get askToPayFirst => 'پہلے ادائیگی کا کہیں';
+
+  @override
+  String giveOnlyUpTo(String amount) {
+    return 'صرف $amount دیں (حد تک)';
+  }
+
+  @override
+  String lastPaymentDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'آخری ادائیگی $days دن پہلے۔',
+      one: 'آخری ادائیگی کل۔',
+      zero: 'آخری ادائیگی آج۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noPaymentYet => 'ابھی تک کوئی ادائیگی نہیں۔';
+
+  @override
+  String reminderMessage(String name, String shop, String amount) {
+    return 'السلام علیکم $name، $shop پر آپ کا بقایا $amount ہے۔ مہربانی کر کے جلد ادا کر دیں۔ شکریہ۔';
+  }
 }

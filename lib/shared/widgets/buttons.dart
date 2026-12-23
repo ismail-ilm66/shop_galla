@@ -16,7 +16,11 @@ class BigButton extends StatelessWidget {
     this.foreground = Colors.white,
     this.height = 56,
     this.iconAfter = false,
+    this.border,
   });
+
+  /// Optional 1 px outline (white "Give anyway" button).
+  final Color? border;
 
   /// Puts [icon] after the label ("Next →").
   final bool iconAfter;
@@ -36,7 +40,10 @@ class BigButton extends StatelessWidget {
       enabled: enabled,
       child: Material(
         color: enabled ? color : color.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: border == null ? BorderSide.none : BorderSide(color: border!),
+        ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onPressed,

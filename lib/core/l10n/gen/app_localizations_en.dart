@@ -698,6 +698,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showOlder => 'Show older entries';
+
+  @override
+  String youGaveTo(String name) {
+    return 'You gave to $name';
+  }
+
+  @override
+  String youGotFrom(String name) {
+    return 'You got from $name';
+  }
+
+  @override
+  String boughtFrom(String name) {
+    return 'Bought from $name';
+  }
+
+  @override
+  String paidTo(String name) {
+    return 'Paid to $name';
+  }
+
+  @override
+  String get addsToTheirDue => 'Adds to what they owe you';
+
+  @override
+  String get lowersTheirDue => 'Lowers what they owe you';
+
+  @override
+  String get addsToYourDue => 'Adds to what you owe';
+
+  @override
+  String get lowersYourDue => 'Lowers what you owe';
+
+  @override
+  String newBalanceDue(String amount) {
+    return 'New balance: $amount due';
+  }
+
+  @override
+  String newBalanceToPay(String amount) {
+    return 'New balance: $amount to pay';
+  }
+
+  @override
+  String newBalanceAdvance(String amount) {
+    return 'New balance: $amount advance';
+  }
+
+  @override
+  String get newBalanceSettled => 'New balance: settled';
+
+  @override
+  String get itemsOrNote => 'Items or note';
+
+  @override
+  String todayWithDate(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String viaAccount(String account) {
+    return 'Via $account';
+  }
+
+  @override
+  String get paidViaTitle => 'Paid via';
+
+  @override
+  String get saveEntry => 'Save entry';
+
+  @override
+  String get entrySaved => 'Entry saved';
+
+  @override
+  String get enterAmount => 'Enter an amount';
+
+  @override
+  String get alreadyDue => 'Already due';
+
+  @override
+  String get thisEntry => 'This entry';
+
+  @override
+  String get newBalance => 'New balance';
+
+  @override
+  String get theirLimit => 'Their limit';
+
+  @override
+  String get giveAnyway => 'Give anyway';
+
+  @override
+  String get askToPayFirst => 'Ask to pay first';
+
+  @override
+  String giveOnlyUpTo(String amount) {
+    return 'Give only $amount (up to limit)';
+  }
+
+  @override
+  String lastPaymentDaysAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last payment $days days ago.',
+      one: 'Last payment yesterday.',
+      zero: 'Last payment today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noPaymentYet => 'No payment from them yet.';
+
+  @override
+  String reminderMessage(String name, String shop, String amount) {
+    return 'Hello $name, your balance at $shop is $amount. Please pay when you can. Thank you.';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
