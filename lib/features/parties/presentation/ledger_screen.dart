@@ -16,6 +16,7 @@ import '../../../core/platform/whatsapp.dart';
 import '../../../core/region/phone.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
+import '../../../shared/widgets/action_tile.dart';
 import '../../../shared/widgets/amount_text.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/kind_widgets.dart';
@@ -428,35 +429,35 @@ class _Actions extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if (isCustomer)
-            _Action(
+            ActionTile(
               icon: Icons.notifications_active_outlined,
               label: l10n.remind,
               onTap: soon,
             )
           else
-            _Action(
+            ActionTile(
               icon: Icons.event_outlined,
               label: l10n.payLater,
               onTap: () => pickDueDate(context, ref, party),
             ),
-          _Action(
+          ActionTile(
             icon: Icons.description_outlined,
             label: l10n.statement,
             onTap: soon,
           ),
           if (isCustomer)
-            _Action(
+            ActionTile(
               icon: Icons.chat_outlined,
               label: l10n.whatsapp,
               onTap: () => _whatsApp(context),
             )
           else
-            _Action(
+            ActionTile(
               icon: Icons.document_scanner_outlined,
               label: l10n.scanBill,
               onTap: soon,
             ),
-          _Action(
+          ActionTile(
             icon: Icons.call_outlined,
             label: l10n.call,
             onTap: () => _call(context),
@@ -484,52 +485,6 @@ class _Actions extends ConsumerWidget {
     }
     final ok = await openWhatsAppChat(phone);
     if (!ok && context.mounted) showToast(context, l10n.whatsappNotInstalled);
-  }
-}
-
-class _Action extends StatelessWidget {
-  const _Action({required this.icon, required this.label, required this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 76,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Column(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.fieldBorder),
-                ),
-                child: Icon(icon, color: AppColors.indigo, size: 22),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 

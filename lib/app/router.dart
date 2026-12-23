@@ -6,6 +6,9 @@ import 'package:go_router/go_router.dart';
 import '../core/domain/party_kind.dart';
 import '../data/db/enums.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
+import '../features/accounts/presentation/account_statement_screen.dart';
+import '../features/accounts/presentation/accounts_screen.dart';
+import '../features/accounts/presentation/add_account_screen.dart';
 import '../features/entries/application/saved_entry.dart';
 import '../features/entries/presentation/add_entry_screen.dart';
 import '../features/entries/presentation/edit_entry_screen.dart';
@@ -44,6 +47,10 @@ abstract final class Routes {
   static const entryHistoryPath = '/entry/:id/history';
   static const trash = '/trash';
   static const saved = '/saved';
+  static const accounts = '/accounts';
+  static const addAccount = '/accounts/add';
+  static const accountPath = '/accounts/:id';
+  static const moveMoneyPath = '/move-money';
 
   static String party(int id) => '/party/$id';
   static String editParty(int id) => '/party/$id/edit';
@@ -53,6 +60,24 @@ abstract final class Routes {
   static String entryHistory(int id) => '/entry/$id/history';
   static String addParty(PartyKind kind) => '/add-party/${kind.name}';
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
+  static String account(int id) => '/accounts/$id';
+
+  /// Move money, optionally preset: [from] / [to] account ids, or the
+  /// cash account on one side ([fromCash] = deposit, [toCash] = withdraw).
+  static String moveMoney({
+    int? from,
+    int? to,
+    bool fromCash = false,
+    bool toCash = false,
+  }) => Uri(
+    path: moveMoneyPath,
+    queryParameters: {
+      'from': ?from?.toString(),
+      'to': ?to?.toString(),
+      if (fromCash) 'fromCash': '1',
+      if (toCash) 'toCash': '1',
+    },
+  ).toString();
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -105,7 +130,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.onboarding,
         builder: (context, state) => const OnboardingFlow(),
       ),
-      for (final path in [Routes.reminders, Routes.voiceEntryPath])
+      for (final path in [
+        Routes.reminders,
+        Routes.voiceEntryPath,
+        Routes.moveMoneyPath,
+      ])
         GoRoute(
           path: path,
           parentNavigatorKey: rootNavigatorKey,
@@ -132,6 +161,25 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Rebuilt without its data (process restart): nothing to show.
           _ => const ComingSoonScreen(),
         },
+      ),
+      GoRoute(
+        path: Routes.accounts,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const AccountsScreen(),
+        routes: [
+          GoRoute(
+            path: 'add',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => const AddAccountScreen(),
+          ),
+          GoRoute(
+            path: ':id',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => AccountStatementScreen(
+              accountId: int.parse(state.pathParameters['id']!),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.editEntryPath,

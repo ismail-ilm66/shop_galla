@@ -1154,6 +1154,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceList => 'Product list';
+
+  @override
+  String get bankAndWallets => 'Bank & wallets';
+
+  @override
+  String get whereMoneyIs => 'Where your money is right now';
+
+  @override
+  String get totalMoney => 'Total money';
+
+  @override
+  String get cashBankWallets => 'Cash + bank + wallets';
+
+  @override
+  String get todaysMoves => 'TODAY\'S MOVES';
+
+  @override
+  String get noMovesToday => 'No money moved today';
+
+  @override
+  String get addAccount => 'Add account';
+
+  @override
+  String get moveMoney => 'Move money';
+
+  @override
+  String get cashBankWalletSub => 'Cash, bank or mobile wallet';
+
+  @override
+  String get typeCash => 'Cash';
+
+  @override
+  String get typeBank => 'Bank';
+
+  @override
+  String get typeWallet => 'Mobile wallet';
+
+  @override
+  String get typeOther => 'Other';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get moreBanks => 'More banks';
+
+  @override
+  String get typeBankName => 'Type the bank name';
+
+  @override
+  String get accountName => 'Account name';
+
+  @override
+  String get last4 => 'Last 4 digits';
+
+  @override
+  String get moneyInItNow => 'Money in it right now';
+
+  @override
+  String asOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get showOnSlips => 'Show on slips for payment';
+
+  @override
+  String slipPreview(String text) {
+    return 'Customers see \"Pay to $text\"';
+  }
+
+  @override
+  String get openingNotIncome =>
+      'Opening balance is not counted as income or profit.';
+
+  @override
+  String get saveAccount => 'Save account';
+
+  @override
+  String get currentAccount => 'Current account';
+
+  @override
+  String get cashInGallaSub => 'Cash in your galla';
+
+  @override
+  String get balance => 'Balance';
+
+  @override
+  String get inThisMonth => 'In this month';
+
+  @override
+  String get outThisMonth => 'Out this month';
+
+  @override
+  String get deposit => 'Deposit';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get transfer => 'Transfer';
+
+  @override
+  String get thisMonthCaps => 'THIS MONTH';
+
+  @override
+  String get earlierCaps => 'EARLIER';
+
+  @override
+  String movedFromAccount(String name) {
+    return 'Moved from $name';
+  }
+
+  @override
+  String movedToAccount(String name) {
+    return 'Moved to $name';
+  }
+
+  @override
+  String partyPaid(String name) {
+    return '$name paid';
+  }
+
+  @override
+  String paidParty(String name) {
+    return 'Paid $name';
+  }
+
+  @override
+  String get cashIn => 'Cash in';
+
+  @override
+  String get cashOut => 'Cash out';
+
+  @override
+  String get cashSale => 'Cash sale';
+
+  @override
+  String get expense => 'Expense';
+
+  @override
+  String feeAmount(String amount) {
+    return 'fee $amount';
+  }
+
+  @override
+  String get noAccountEntries => 'No money in or out yet';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

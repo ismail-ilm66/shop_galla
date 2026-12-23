@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 
@@ -20,6 +21,7 @@ class LabeledField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.sentences,
     this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 0),
     this.fieldKey,
+    this.inputFormatters,
   });
 
   final String label;
@@ -36,6 +38,7 @@ class LabeledField extends StatelessWidget {
   final TextCapitalization textCapitalization;
   final EdgeInsetsGeometry padding;
   final Key? fieldKey;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +65,7 @@ class LabeledField extends StatelessWidget {
             onChanged: onChanged,
             onSubmitted: onSubmitted,
             maxLength: maxLength,
+            inputFormatters: inputFormatters,
             textCapitalization: textCapitalization,
             style: const TextStyle(fontSize: 16),
             decoration: InputDecoration(

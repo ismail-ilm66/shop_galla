@@ -770,5 +770,98 @@
   "sourceScan": "Scanned bill",
   "sourceManual": "Added by hand",
   "sourceImport": "Imported",
-  "sourceList": "Product list"
+  "sourceList": "Product list",
+  "bankAndWallets": "Bank & wallets",
+  "whereMoneyIs": "Where your money is right now",
+  "totalMoney": "Total money",
+  "cashBankWallets": "Cash + bank + wallets",
+  "todaysMoves": "TODAY'S MOVES",
+  "noMovesToday": "No money moved today",
+  "addAccount": "Add account",
+  "moveMoney": "Move money",
+  "cashBankWalletSub": "Cash, bank or mobile wallet",
+  "typeCash": "Cash",
+  "typeBank": "Bank",
+  "typeWallet": "Mobile wallet",
+  "typeOther": "Other",
+  "wallet": "Wallet",
+  "moreBanks": "More banks",
+  "typeBankName": "Type the bank name",
+  "accountName": "Account name",
+  "last4": "Last 4 digits",
+  "moneyInItNow": "Money in it right now",
+  "asOf": "As of {date}",
+  "@asOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "showOnSlips": "Show on slips for payment",
+  "slipPreview": "Customers see \"Pay to {text}\"",
+  "@slipPreview": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "openingNotIncome": "Opening balance is not counted as income or profit.",
+  "saveAccount": "Save account",
+  "currentAccount": "Current account",
+  "cashInGallaSub": "Cash in your galla",
+  "balance": "Balance",
+  "inThisMonth": "In this month",
+  "outThisMonth": "Out this month",
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "transfer": "Transfer",
+  "thisMonthCaps": "THIS MONTH",
+  "earlierCaps": "EARLIER",
+  "movedFromAccount": "Moved from {name}",
+  "@movedFromAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movedToAccount": "Moved to {name}",
+  "@movedToAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partyPaid": "{name} paid",
+  "@partyPaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paidParty": "Paid {name}",
+  "@paidParty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cashIn": "Cash in",
+  "cashOut": "Cash out",
+  "cashSale": "Cash sale",
+  "expense": "Expense",
+  "feeAmount": "fee {amount}",
+  "@feeAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noAccountEntries": "No money in or out yet"
 }

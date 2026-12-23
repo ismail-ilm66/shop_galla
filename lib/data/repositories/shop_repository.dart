@@ -156,7 +156,6 @@ class ShopRepository {
           amount: openingBalance,
           date: asOf,
           accountId: id,
-          note: 'Opening balance',
         ),
       );
     }

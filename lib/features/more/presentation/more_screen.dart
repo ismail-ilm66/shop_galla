@@ -17,6 +17,14 @@ class MoreScreen extends StatelessWidget {
       body: ListView(
         children: [
           ListTile(
+            key: const Key('moreAccounts'),
+            leading: const Icon(Icons.account_balance_outlined),
+            title: Text(l10n.bankAndWallets),
+            subtitle: Text(l10n.whereMoneyIs),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(Routes.accounts),
+          ),
+          ListTile(
             key: const Key('moreTrash'),
             leading: const Icon(Icons.delete_outline_rounded),
             title: Text(l10n.trash),

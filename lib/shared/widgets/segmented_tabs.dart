@@ -68,15 +68,19 @@ class SegmentedTabs extends StatelessWidget {
                   const SizedBox(width: 6),
                 ],
                 Flexible(
-                  child: Text(
-                    labels[i],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: color,
-                      fontSize: 14,
-                      fontWeight: on ? FontWeight.w700 : FontWeight.w600,
-                      letterSpacing: uppercase ? 0.8 : 0,
+                  // Long labels ("Mobile wallet") shrink a little before
+                  // they would be cut.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      labels[i],
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: color,
+                        fontSize: 14,
+                        fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+                        letterSpacing: uppercase ? 0.8 : 0,
+                      ),
                     ),
                   ),
                 ),

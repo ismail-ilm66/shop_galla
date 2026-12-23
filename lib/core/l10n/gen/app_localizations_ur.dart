@@ -1134,4 +1134,151 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sourceList => 'سامان کی فہرست';
+
+  @override
+  String get bankAndWallets => 'بینک اور والیٹ';
+
+  @override
+  String get whereMoneyIs => 'آپ کے پیسے ابھی کہاں ہیں';
+
+  @override
+  String get totalMoney => 'کل رقم';
+
+  @override
+  String get cashBankWallets => 'نقد + بینک + والیٹ';
+
+  @override
+  String get todaysMoves => 'آج کی لین دین';
+
+  @override
+  String get noMovesToday => 'آج کوئی لین دین نہیں';
+
+  @override
+  String get addAccount => 'اکاؤنٹ شامل کریں';
+
+  @override
+  String get moveMoney => 'رقم منتقل کریں';
+
+  @override
+  String get cashBankWalletSub => 'نقد، بینک یا موبائل والیٹ';
+
+  @override
+  String get typeCash => 'نقد';
+
+  @override
+  String get typeBank => 'بینک';
+
+  @override
+  String get typeWallet => 'موبائل والیٹ';
+
+  @override
+  String get typeOther => 'دیگر';
+
+  @override
+  String get wallet => 'والیٹ';
+
+  @override
+  String get moreBanks => 'مزید بینک';
+
+  @override
+  String get typeBankName => 'بینک کا نام لکھیں';
+
+  @override
+  String get accountName => 'اکاؤنٹ کا نام';
+
+  @override
+  String get last4 => 'آخری 4 ہندسے';
+
+  @override
+  String get moneyInItNow => 'اس میں ابھی کتنی رقم ہے';
+
+  @override
+  String asOf(String date) {
+    return 'بتاریخ $date';
+  }
+
+  @override
+  String get showOnSlips => 'ادائیگی کے لیے پرچی پر دکھائیں';
+
+  @override
+  String slipPreview(String text) {
+    return 'گاہک دیکھیں گے \"$text پر ادائیگی کریں\"';
+  }
+
+  @override
+  String get openingNotIncome =>
+      'ابتدائی بیلنس آمدنی یا منافع میں شمار نہیں ہوتا۔';
+
+  @override
+  String get saveAccount => 'اکاؤنٹ محفوظ کریں';
+
+  @override
+  String get currentAccount => 'کرنٹ اکاؤنٹ';
+
+  @override
+  String get cashInGallaSub => 'آپ کے گلے میں نقد';
+
+  @override
+  String get balance => 'بیلنس';
+
+  @override
+  String get inThisMonth => 'اس مہینے آیا';
+
+  @override
+  String get outThisMonth => 'اس مہینے گیا';
+
+  @override
+  String get deposit => 'جمع';
+
+  @override
+  String get withdraw => 'نکالیں';
+
+  @override
+  String get transfer => 'منتقلی';
+
+  @override
+  String get thisMonthCaps => 'اس مہینے';
+
+  @override
+  String get earlierCaps => 'اس سے پہلے';
+
+  @override
+  String movedFromAccount(String name) {
+    return '$name سے آیا';
+  }
+
+  @override
+  String movedToAccount(String name) {
+    return '$name میں گیا';
+  }
+
+  @override
+  String partyPaid(String name) {
+    return '$name نے ادا کیے';
+  }
+
+  @override
+  String paidParty(String name) {
+    return '$name کو ادا کیے';
+  }
+
+  @override
+  String get cashIn => 'نقد آیا';
+
+  @override
+  String get cashOut => 'نقد گیا';
+
+  @override
+  String get cashSale => 'نقد فروخت';
+
+  @override
+  String get expense => 'خرچ';
+
+  @override
+  String feeAmount(String amount) {
+    return 'فیس $amount';
+  }
+
+  @override
+  String get noAccountEntries => 'ابھی کوئی لین دین نہیں';
 }

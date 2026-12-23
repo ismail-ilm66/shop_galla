@@ -2048,6 +2048,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Product list'**
   String get sourceList;
+
+  /// No description provided for @bankAndWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank & wallets'**
+  String get bankAndWallets;
+
+  /// No description provided for @whereMoneyIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your money is right now'**
+  String get whereMoneyIs;
+
+  /// No description provided for @totalMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Total money'**
+  String get totalMoney;
+
+  /// No description provided for @cashBankWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash + bank + wallets'**
+  String get cashBankWallets;
+
+  /// No description provided for @todaysMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY\'S MOVES'**
+  String get todaysMoves;
+
+  /// No description provided for @noMovesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No money moved today'**
+  String get noMovesToday;
+
+  /// No description provided for @addAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get addAccount;
+
+  /// No description provided for @moveMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Move money'**
+  String get moveMoney;
+
+  /// No description provided for @cashBankWalletSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, bank or mobile wallet'**
+  String get cashBankWalletSub;
+
+  /// No description provided for @typeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get typeCash;
+
+  /// No description provided for @typeBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get typeBank;
+
+  /// No description provided for @typeWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get typeWallet;
+
+  /// No description provided for @typeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get typeOther;
+
+  /// No description provided for @wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wallet;
+
+  /// No description provided for @moreBanks.
+  ///
+  /// In en, this message translates to:
+  /// **'More banks'**
+  String get moreBanks;
+
+  /// No description provided for @typeBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the bank name'**
+  String get typeBankName;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get accountName;
+
+  /// No description provided for @last4.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 4 digits'**
+  String get last4;
+
+  /// No description provided for @moneyInItNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in it right now'**
+  String get moneyInItNow;
+
+  /// No description provided for @asOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String asOf(String date);
+
+  /// No description provided for @showOnSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on slips for payment'**
+  String get showOnSlips;
+
+  /// No description provided for @slipPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see \"Pay to {text}\"'**
+  String slipPreview(String text);
+
+  /// No description provided for @openingNotIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance is not counted as income or profit.'**
+  String get openingNotIncome;
+
+  /// No description provided for @saveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save account'**
+  String get saveAccount;
+
+  /// No description provided for @currentAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Current account'**
+  String get currentAccount;
+
+  /// No description provided for @cashInGallaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in your galla'**
+  String get cashInGallaSub;
+
+  /// No description provided for @balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balance;
+
+  /// No description provided for @inThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'In this month'**
+  String get inThisMonth;
+
+  /// No description provided for @outThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Out this month'**
+  String get outThisMonth;
+
+  /// No description provided for @deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get deposit;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdraw;
+
+  /// No description provided for @transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transfer;
+
+  /// No description provided for @thisMonthCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS MONTH'**
+  String get thisMonthCaps;
+
+  /// No description provided for @earlierCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'EARLIER'**
+  String get earlierCaps;
+
+  /// No description provided for @movedFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {name}'**
+  String movedFromAccount(String name);
+
+  /// No description provided for @movedToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {name}'**
+  String movedToAccount(String name);
+
+  /// No description provided for @partyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid'**
+  String partyPaid(String name);
+
+  /// No description provided for @paidParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {name}'**
+  String paidParty(String name);
+
+  /// No description provided for @cashIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in'**
+  String get cashIn;
+
+  /// No description provided for @cashOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out'**
+  String get cashOut;
+
+  /// No description provided for @cashSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash sale'**
+  String get cashSale;
+
+  /// No description provided for @expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expense;
+
+  /// No description provided for @feeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'fee {amount}'**
+  String feeAmount(String amount);
+
+  /// No description provided for @noAccountEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No money in or out yet'**
+  String get noAccountEntries;
 }
 
 class _AppLocalizationsDelegate

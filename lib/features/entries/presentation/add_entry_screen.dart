@@ -24,6 +24,7 @@ import '../../../shared/widgets/kind_widgets.dart';
 import '../../../shared/widgets/toast.dart';
 import '../../accounts/application/accounts_providers.dart';
 import '../../parties/application/party_providers.dart';
+import '../../accounts/presentation/account_text.dart';
 import '../application/entry_rules.dart';
 import '../application/saved_entry.dart';
 import 'over_limit_sheet.dart';
@@ -130,7 +131,7 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
             ),
             for (final a in accounts)
               ListTile(
-                leading: Icon(_accountIcon(a.type), color: AppColors.indigo),
+                leading: Icon(accountIcon(a.type), color: AppColors.indigo),
                 title: Text(a.name),
                 trailing: a.id == _accountId
                     ? const Icon(Icons.check_rounded, color: AppColors.indigo)
@@ -228,13 +229,6 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
   static Account? _defaultAccount(List<Account> accounts) =>
       accounts.where((a) => a.type == AccountType.cash).firstOrNull ??
       accounts.firstOrNull;
-
-  static IconData _accountIcon(AccountType t) => switch (t) {
-    AccountType.cash => Icons.payments_outlined,
-    AccountType.bank => Icons.account_balance_outlined,
-    AccountType.wallet => Icons.account_balance_wallet_outlined,
-    AccountType.other => Icons.savings_outlined,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -384,7 +378,7 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
                         if (account != null)
                           PillButton(
                             key: const Key('paidViaPill'),
-                            icon: _accountIcon(account.type),
+                            icon: accountIcon(account.type),
                             label: l10n.viaAccount(account.name),
                             onPressed: () => _pickAccount(accounts),
                           ),
