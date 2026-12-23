@@ -362,6 +362,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get comingSoon;
+
+  /// No description provided for @welcomeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shop\'s ledger,\nsafe in your pocket'**
+  String get welcomeHeadline;
+
+  /// No description provided for @welcomeFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'3-tap credit entry'**
+  String get welcomeFeature1;
+
+  /// No description provided for @welcomeFeature1Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Or just speak it'**
+  String get welcomeFeature1Sub;
+
+  /// No description provided for @welcomeFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp reminders and slips'**
+  String get welcomeFeature2;
+
+  /// No description provided for @welcomeFeature2Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get paid faster'**
+  String get welcomeFeature2Sub;
+
+  /// No description provided for @welcomeFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet'**
+  String get welcomeFeature3;
+
+  /// No description provided for @welcomeFeature3Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'No signup, no OTP'**
+  String get welcomeFeature3Sub;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @haveBackupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a backup · Restore'**
+  String get haveBackupRestore;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// No description provided for @changeLaterInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it later in Settings'**
+  String get changeLaterInSettings;
+
+  /// No description provided for @countryFoundFromPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Country · found from your phone'**
+  String get countryFoundFromPhone;
+
+  /// No description provided for @country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// No description provided for @currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currency;
+
+  /// No description provided for @currencyFromCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Set from your country · you can change it'**
+  String get currencyFromCountry;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @searchCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country'**
+  String get searchCountry;
+
+  /// No description provided for @aboutYourShop.
+  ///
+  /// In en, this message translates to:
+  /// **'About your shop'**
+  String get aboutYourShop;
+
+  /// No description provided for @printedOnSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on your slips and PDFs'**
+  String get printedOnSlips;
+
+  /// No description provided for @shopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name'**
+  String get shopName;
+
+  /// No description provided for @shopPhoneOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop phone (optional)'**
+  String get shopPhoneOptional;
+
+  /// No description provided for @whatDoYouSell.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you sell?'**
+  String get whatDoYouSell;
+
+  /// No description provided for @shopTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll add ready-made product categories for your shop type'**
+  String get shopTypeHint;
+
+  /// No description provided for @shopTypeGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get shopTypeGeneral;
+
+  /// No description provided for @shopTypeWholesale.
+  ///
+  /// In en, this message translates to:
+  /// **'Wholesale'**
+  String get shopTypeWholesale;
+
+  /// No description provided for @shopTypeMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical'**
+  String get shopTypeMedical;
+
+  /// No description provided for @shopTypeMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile shop'**
+  String get shopTypeMobile;
+
+  /// No description provided for @shopTypeBakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery'**
+  String get shopTypeBakery;
+
+  /// No description provided for @shopTypeClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get shopTypeClothes;
+
+  /// No description provided for @shopTypeHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get shopTypeHardware;
+
+  /// No description provided for @shopTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get shopTypeOther;
+
+  /// No description provided for @defaultShopName.
+  ///
+  /// In en, this message translates to:
+  /// **'My shop'**
+  String get defaultShopName;
+
+  /// No description provided for @keepLedgerSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your ledger safe'**
+  String get keepLedgerSafe;
+
+  /// No description provided for @bothOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Both are optional. You can turn them on later.'**
+  String get bothOptional;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLock;
+
+  /// No description provided for @appLockSub.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN or fingerprint to open Galla'**
+  String get appLockSub;
+
+  /// No description provided for @pinSet.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN set'**
+  String get pinSet;
+
+  /// No description provided for @driveBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup'**
+  String get driveBackup;
+
+  /// No description provided for @driveBackupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'If your phone is lost, your ledger isn\'t'**
+  String get driveBackupSub;
+
+  /// No description provided for @connectGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google account'**
+  String get connectGoogle;
+
+  /// No description provided for @backupOwnDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup goes to your own Drive. Galla never sees it.'**
+  String get backupOwnDrive;
+
+  /// No description provided for @connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get connected;
+
+  /// No description provided for @addFirstCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first customer'**
+  String get addFirstCustomer;
+
+  /// No description provided for @addFirstCustomerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The person who buys on credit from you most often'**
+  String get addFirstCustomerSub;
+
+  /// No description provided for @pickFromContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from phone contacts'**
+  String get pickFromContacts;
+
+  /// No description provided for @fastestWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest way to start'**
+  String get fastestWay;
+
+  /// No description provided for @typeAName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a name'**
+  String get typeAName;
+
+  /// No description provided for @nameAndNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and number'**
+  String get nameAndNumber;
+
+  /// No description provided for @importFromExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Excel or another ledger app'**
+  String get importFromExcel;
+
+  /// No description provided for @bringOldRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your old record'**
+  String get bringOldRecord;
+
+  /// No description provided for @scanPaperPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a page of your paper ledger'**
+  String get scanPaperPage;
+
+  /// No description provided for @suppliersToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers too? Add them from the Suppliers tab on Home.'**
+  String get suppliersToo;
+
+  /// No description provided for @doItLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do it later'**
+  String get doItLater;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumber;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get optional;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
 }
 
 class _AppLocalizationsDelegate

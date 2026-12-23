@@ -17,6 +17,7 @@ abstract final class PrefKeys {
   static const firstUseAt = 'firstUseAt';
   static const homeTipShown = 'homeTipShown';
   static const sounds = 'sounds';
+  static const currency = 'currency';
 }
 
 /// Typed, synchronous view of the settings table.

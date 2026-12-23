@@ -140,4 +140,176 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get comingSoon => 'جلد آ رہا ہے';
+
+  @override
+  String get welcomeHeadline => 'آپ کی دکان کا کھاتہ،\nآپ کی جیب میں محفوظ';
+
+  @override
+  String get welcomeFeature1 => '3 ٹیپ میں ادھار درج کریں';
+
+  @override
+  String get welcomeFeature1Sub => 'یا بس بول دیں';
+
+  @override
+  String get welcomeFeature2 => 'واٹس ایپ پر یاد دہانی اور پرچیاں';
+
+  @override
+  String get welcomeFeature2Sub => 'جلدی پیسے وصول کریں';
+
+  @override
+  String get welcomeFeature3 => 'انٹرنیٹ کے بغیر چلتا ہے';
+
+  @override
+  String get welcomeFeature3Sub => 'نہ سائن اپ، نہ او ٹی پی';
+
+  @override
+  String get getStarted => 'شروع کریں';
+
+  @override
+  String get haveBackupRestore => 'میرے پاس بیک اپ ہے · واپس لائیں';
+
+  @override
+  String get chooseLanguage => 'اپنی زبان چنیں';
+
+  @override
+  String get changeLaterInSettings => 'آپ اسے بعد میں سیٹنگز میں بدل سکتے ہیں';
+
+  @override
+  String get countryFoundFromPhone => 'ملک · آپ کے فون سے معلوم کیا گیا';
+
+  @override
+  String get country => 'ملک';
+
+  @override
+  String get currency => 'کرنسی';
+
+  @override
+  String get currencyFromCountry => 'آپ کے ملک کے مطابق · بدل سکتے ہیں';
+
+  @override
+  String get more => 'مزید';
+
+  @override
+  String get searchCountry => 'ملک تلاش کریں';
+
+  @override
+  String get aboutYourShop => 'آپ کی دکان';
+
+  @override
+  String get printedOnSlips => 'آپ کی پرچیوں اور PDF پر چھپے گا';
+
+  @override
+  String get shopName => 'دکان کا نام';
+
+  @override
+  String get shopPhoneOptional => 'دکان کا فون (اختیاری)';
+
+  @override
+  String get whatDoYouSell => 'آپ کیا بیچتے ہیں؟';
+
+  @override
+  String get shopTypeHint => 'ہم آپ کی دکان کے لیے تیار کیٹیگریز شامل کریں گے';
+
+  @override
+  String get shopTypeGeneral => 'کریانہ';
+
+  @override
+  String get shopTypeWholesale => 'ہول سیل';
+
+  @override
+  String get shopTypeMedical => 'میڈیکل';
+
+  @override
+  String get shopTypeMobile => 'موبائل شاپ';
+
+  @override
+  String get shopTypeBakery => 'بیکری';
+
+  @override
+  String get shopTypeClothes => 'کپڑے';
+
+  @override
+  String get shopTypeHardware => 'ہارڈ ویئر';
+
+  @override
+  String get shopTypeOther => 'دیگر';
+
+  @override
+  String get defaultShopName => 'میری دکان';
+
+  @override
+  String get keepLedgerSafe => 'اپنا کھاتہ محفوظ رکھیں';
+
+  @override
+  String get bothOptional => 'دونوں اختیاری ہیں۔ بعد میں بھی آن کر سکتے ہیں۔';
+
+  @override
+  String get appLock => 'ایپ لاک';
+
+  @override
+  String get appLockSub => 'گلہ کھولنے کے لیے پن یا فنگر پرنٹ';
+
+  @override
+  String get pinSet => 'پن لگ گیا';
+
+  @override
+  String get driveBackup => 'گوگل ڈرائیو بیک اپ';
+
+  @override
+  String get driveBackupSub => 'فون گم ہو جائے تو بھی کھاتہ محفوظ';
+
+  @override
+  String get connectGoogle => 'گوگل اکاؤنٹ جوڑیں';
+
+  @override
+  String get backupOwnDrive =>
+      'بیک اپ آپ کی اپنی ڈرائیو میں جاتا ہے۔ گلہ اسے نہیں دیکھتا۔';
+
+  @override
+  String get connected => 'جڑ گیا';
+
+  @override
+  String get addFirstCustomer => 'اپنا پہلا گاہک شامل کریں';
+
+  @override
+  String get addFirstCustomerSub => 'وہ شخص جو آپ سے سب سے زیادہ ادھار لیتا ہے';
+
+  @override
+  String get pickFromContacts => 'فون کے رابطوں سے چنیں';
+
+  @override
+  String get fastestWay => 'شروع کرنے کا تیز ترین طریقہ';
+
+  @override
+  String get typeAName => 'نام لکھیں';
+
+  @override
+  String get nameAndNumber => 'نام اور نمبر';
+
+  @override
+  String get importFromExcel => 'ایکسل یا کسی اور کھاتہ ایپ سے لائیں';
+
+  @override
+  String get bringOldRecord => 'اپنا پرانا ریکارڈ لائیں';
+
+  @override
+  String get scanPaperPage => 'اپنے کاغذی کھاتے کا صفحہ اسکین کریں';
+
+  @override
+  String get suppliersToo => 'سپلائرز بھی؟ ہوم پر سپلائرز ٹیب سے شامل کریں۔';
+
+  @override
+  String get doItLater => 'بعد میں کروں گا';
+
+  @override
+  String get name => 'نام';
+
+  @override
+  String get mobileNumber => 'موبائل نمبر';
+
+  @override
+  String get optional => 'اختیاری';
+
+  @override
+  String get add => 'شامل کریں';
 }

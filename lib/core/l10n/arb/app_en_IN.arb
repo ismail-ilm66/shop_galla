@@ -9,5 +9,12 @@
   "onCreditButton": "Udhaar",
   "addToLedger": "Add to {name}'s khata",
   "ledgerClear": "{name}'s khata is clear!",
-  "boughtGoods": "Bought maal"
+  "boughtGoods": "Bought maal",
+  "welcomeHeadline": "Your shop's khata,\nsafe in your pocket",
+  "welcomeFeature1": "3-tap udhaar entry",
+  "keepLedgerSafe": "Keep your khata safe",
+  "driveBackupSub": "If your phone is lost, your khata isn't",
+  "addFirstCustomerSub": "The person who takes udhaar from you most often",
+  "importFromExcel": "Import from Excel or another khata app",
+  "scanPaperPage": "Scan a page of your paper khata"
 }

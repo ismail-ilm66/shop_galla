@@ -140,6 +140,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming soon';
+
+  @override
+  String get welcomeHeadline => 'Your shop\'s ledger,\nsafe in your pocket';
+
+  @override
+  String get welcomeFeature1 => '3-tap credit entry';
+
+  @override
+  String get welcomeFeature1Sub => 'Or just speak it';
+
+  @override
+  String get welcomeFeature2 => 'WhatsApp reminders and slips';
+
+  @override
+  String get welcomeFeature2Sub => 'Get paid faster';
+
+  @override
+  String get welcomeFeature3 => 'Works without internet';
+
+  @override
+  String get welcomeFeature3Sub => 'No signup, no OTP';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get haveBackupRestore => 'I have a backup · Restore';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get changeLaterInSettings => 'You can change it later in Settings';
+
+  @override
+  String get countryFoundFromPhone => 'Country · found from your phone';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get currencyFromCountry => 'Set from your country · you can change it';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get searchCountry => 'Search country';
+
+  @override
+  String get aboutYourShop => 'About your shop';
+
+  @override
+  String get printedOnSlips => 'Printed on your slips and PDFs';
+
+  @override
+  String get shopName => 'Shop name';
+
+  @override
+  String get shopPhoneOptional => 'Shop phone (optional)';
+
+  @override
+  String get whatDoYouSell => 'What do you sell?';
+
+  @override
+  String get shopTypeHint =>
+      'We\'ll add ready-made product categories for your shop type';
+
+  @override
+  String get shopTypeGeneral => 'General';
+
+  @override
+  String get shopTypeWholesale => 'Wholesale';
+
+  @override
+  String get shopTypeMedical => 'Medical';
+
+  @override
+  String get shopTypeMobile => 'Mobile shop';
+
+  @override
+  String get shopTypeBakery => 'Bakery';
+
+  @override
+  String get shopTypeClothes => 'Clothes';
+
+  @override
+  String get shopTypeHardware => 'Hardware';
+
+  @override
+  String get shopTypeOther => 'Other';
+
+  @override
+  String get defaultShopName => 'My shop';
+
+  @override
+  String get keepLedgerSafe => 'Keep your ledger safe';
+
+  @override
+  String get bothOptional => 'Both are optional. You can turn them on later.';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get appLockSub => 'PIN or fingerprint to open Galla';
+
+  @override
+  String get pinSet => 'PIN set';
+
+  @override
+  String get driveBackup => 'Google Drive backup';
+
+  @override
+  String get driveBackupSub => 'If your phone is lost, your ledger isn\'t';
+
+  @override
+  String get connectGoogle => 'Connect Google account';
+
+  @override
+  String get backupOwnDrive =>
+      'Backup goes to your own Drive. Galla never sees it.';
+
+  @override
+  String get connected => 'Connected';
+
+  @override
+  String get addFirstCustomer => 'Add your first customer';
+
+  @override
+  String get addFirstCustomerSub =>
+      'The person who buys on credit from you most often';
+
+  @override
+  String get pickFromContacts => 'Pick from phone contacts';
+
+  @override
+  String get fastestWay => 'Fastest way to start';
+
+  @override
+  String get typeAName => 'Type a name';
+
+  @override
+  String get nameAndNumber => 'Name and number';
+
+  @override
+  String get importFromExcel => 'Import from Excel or another ledger app';
+
+  @override
+  String get bringOldRecord => 'Bring your old record';
+
+  @override
+  String get scanPaperPage => 'Scan a page of your paper ledger';
+
+  @override
+  String get suppliersToo =>
+      'Suppliers too? Add them from the Suppliers tab on Home.';
+
+  @override
+  String get doItLater => 'I\'ll do it later';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get mobileNumber => 'Mobile number';
+
+  @override
+  String get optional => 'optional';
+
+  @override
+  String get add => 'Add';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -179,6 +354,28 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get boughtGoods => 'Bought maal';
+
+  @override
+  String get welcomeHeadline => 'Your shop\'s khata,\nsafe in your pocket';
+
+  @override
+  String get welcomeFeature1 => '3-tap udhaar entry';
+
+  @override
+  String get keepLedgerSafe => 'Keep your khata safe';
+
+  @override
+  String get driveBackupSub => 'If your phone is lost, your khata isn\'t';
+
+  @override
+  String get addFirstCustomerSub =>
+      'The person who takes udhaar from you most often';
+
+  @override
+  String get importFromExcel => 'Import from Excel or another khata app';
+
+  @override
+  String get scanPaperPage => 'Scan a page of your paper khata';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -218,6 +415,28 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get boughtGoods => 'Bought maal';
+
+  @override
+  String get welcomeHeadline => 'Your shop\'s khata,\nsafe in your pocket';
+
+  @override
+  String get welcomeFeature1 => '3-tap udhaar entry';
+
+  @override
+  String get keepLedgerSafe => 'Keep your khata safe';
+
+  @override
+  String get driveBackupSub => 'If your phone is lost, your khata isn\'t';
+
+  @override
+  String get addFirstCustomerSub =>
+      'The person who takes udhaar from you most often';
+
+  @override
+  String get importFromExcel => 'Import from Excel or another khata app';
+
+  @override
+  String get scanPaperPage => 'Scan a page of your paper khata';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -257,4 +476,26 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get boughtGoods => 'Bought maal';
+
+  @override
+  String get welcomeHeadline => 'Your shop\'s khata,\nsafe in your pocket';
+
+  @override
+  String get welcomeFeature1 => '3-tap udhaar entry';
+
+  @override
+  String get keepLedgerSafe => 'Keep your khata safe';
+
+  @override
+  String get driveBackupSub => 'If your phone is lost, your khata isn\'t';
+
+  @override
+  String get addFirstCustomerSub =>
+      'The person who takes udhaar from you most often';
+
+  @override
+  String get importFromExcel => 'Import from Excel or another khata app';
+
+  @override
+  String get scanPaperPage => 'Scan a page of your paper khata';
 }

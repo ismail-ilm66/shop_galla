@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/toast.dart';
+import 'onb_scaffold.dart';
+
+/// Step 4: optional app lock and Google Drive backup.
+class SecureStep extends StatelessWidget {
+  const SecureStep({super.key, required this.onNext});
+
+  final VoidCallback onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    Widget header(
+      IconData icon,
+      String title,
+      String sub, {
+      Widget? trailing,
+    }) => Row(
+      children: [
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: const Color(0xFFEEF0FA),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Icon(icon, color: AppColors.indigo),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                sub,
+                style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              ),
+            ],
+          ),
+        ),
+        ?trailing,
+      ],
+    );
+    return OnbScaffold(
+      step: 3,
+      title: l10n.keepLedgerSafe,
+      subtitle: l10n.bothOptional,
+      onSkip: onNext,
+      onNext: onNext,
+      children: [
+        const SizedBox(height: 20),
+        // App lock and Drive are wired in M9.2 / M9.3.
+        AppCard(
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.all(16),
+          child: header(
+            Icons.lock_rounded,
+            l10n.appLock,
+            l10n.appLockSub,
+            trailing: Switch(
+              value: false,
+              onChanged: (_) => showToast(context, l10n.comingSoon),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        AppCard(
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              header(
+                Icons.cloud_upload_rounded,
+                l10n.driveBackup,
+                l10n.driveBackupSub,
+              ),
+              const SizedBox(height: 14),
+              OutlinedButton.icon(
+                onPressed: () => showToast(context, l10n.comingSoon),
+                icon: const Icon(Icons.account_circle_rounded),
+                label: Text(l10n.connectGoogle),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.backupOwnDrive,
+                style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

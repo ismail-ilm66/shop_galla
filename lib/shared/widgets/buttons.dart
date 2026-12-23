@@ -15,8 +15,11 @@ class BigButton extends StatelessWidget {
     this.icon,
     this.foreground = Colors.white,
     this.height = 56,
+    this.iconAfter = false,
   });
 
+  /// Puts [icon] after the label ("Next →").
+  final bool iconAfter;
   final String label;
   final String? subtitle;
   final IconData? icon;
@@ -46,11 +49,15 @@ class BigButton extends StatelessWidget {
                     ? Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (icon != null) ...[
+                          if (icon != null && !iconAfter) ...[
                             Icon(icon, color: foreground, size: 20),
                             const SizedBox(width: 8),
                           ],
                           Flexible(child: _label()),
+                          if (icon != null && iconAfter) ...[
+                            const SizedBox(width: 8),
+                            Icon(icon, color: foreground, size: 20),
+                          ],
                         ],
                       )
                     : Column(
