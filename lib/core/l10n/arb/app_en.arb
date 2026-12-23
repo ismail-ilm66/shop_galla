@@ -1,0 +1,60 @@
+{
+  "@@locale": "en",
+  "appName": "Galla",
+  "splashTagline": "Shop ledger & credit book",
+  "ledgerTab": "Ledger",
+  "cashBookTab": "Cash book",
+  "reportsTab": "Reports",
+  "moreTab": "More",
+  "credit": "Credit",
+  "creditSaved": "Credit saved",
+  "creditLimit": "Credit limit",
+  "overCreditLimit": "Over credit limit",
+  "onCreditButton": "On credit",
+  "addToLedger": "Add to {name}'s account",
+  "@addToLedger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerClear": "{name}'s account is clear!",
+  "@ledgerClear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pressBackAgainToExit": "Press back again to exit",
+  "discardEntryTitle": "Discard this entry?",
+  "discardEntryBody": "The amount you typed will be lost.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "save": "Save",
+  "cancel": "Cancel",
+  "done": "Done",
+  "undo": "Undo",
+  "delete": "Delete",
+  "edit": "Edit",
+  "skip": "Skip",
+  "next": "Next",
+  "back": "Back",
+  "close": "Close",
+  "change": "Change",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "customer": "Customer",
+  "supplier": "Supplier",
+  "customers": "Customers",
+  "suppliers": "Suppliers",
+  "customerLabel": "CUSTOMER",
+  "supplierLabel": "SUPPLIER",
+  "youGave": "You gave",
+  "youGot": "You got",
+  "boughtGoods": "Bought goods",
+  "paid": "Paid",
+  "madeWithGalla": "Made with Galla",
+  "comingSoon": "Coming soon"
+}

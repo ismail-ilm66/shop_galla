@@ -1,0 +1,13 @@
+{
+  "@@locale": "en_BD",
+  "splashTagline": "Shop khata & udhaar book",
+  "ledgerTab": "Khata",
+  "credit": "Udhaar",
+  "creditSaved": "Udhaar saved",
+  "creditLimit": "Udhaar limit",
+  "overCreditLimit": "Over udhaar limit",
+  "onCreditButton": "Udhaar",
+  "addToLedger": "Add to {name}'s khata",
+  "ledgerClear": "{name}'s khata is clear!",
+  "boughtGoods": "Bought maal"
+}
