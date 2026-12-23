@@ -1,16 +1,17 @@
-# shop_galla
+# Galla: Shop Khata & Udhaar Book
 
-A new Flutter project.
+Offline-first shop ledger for small shops (customers, suppliers, cash book, bank & wallets, products, profit).
+Publisher: SWTNOA · Package: `com.swtnoa.galla` · Flutter (Android-first).
 
-## Getting Started
+- Brief: [`docs/Galla_R1_DeveloperBrief.md`](docs/Galla_R1_DeveloperBrief.md)
+- Design canvas (53 screens): [`docs/Galla_Design_Screens.html`](docs/Galla_Design_Screens.html)
+- Setup (Firebase, Google Drive OAuth, signing): `docs/SETUP.md`
 
-This project is a starting point for a Flutter application.
+## Develop
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter pub get
+dart run build_runner build -d   # Drift code generation
+flutter test
+flutter run
+```

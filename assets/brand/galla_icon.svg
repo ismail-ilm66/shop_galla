@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galla app icon" width="1024" height="1024" viewBox="0 0 1024 1024" style="display:block;flex:none"><rect width="1024" height="1024" fill="#24306B"></rect><g transform="translate(512 512) scale(1.15) translate(-512 -512)">
+    <clipPath id="coinclipx"><rect x="0" y="0" width="1024" height="541"></rect></clipPath>
+    <rect x="212" y="540" width="600" height="290" rx="70" fill="#F6F4EF"></rect>
+    <rect x="442" y="704" width="140" height="34" rx="17" fill="#24306B"></rect>
+    <rect x="292" y="522" width="440" height="36" rx="18" fill="#10163A"></rect>
+    <g clip-path="url(#coinclipx)">
+      <circle cx="512" cy="376" r="170" fill="#F2A20C"></circle>
+      <circle cx="512" cy="376" r="138" fill="none" stroke="#C47F00" stroke-width="12" opacity=".55"></circle>
+      <text x="512" y="380" text-anchor="middle" dominant-baseline="central" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="210" fill="#24306B">G</text>
+    </g></g></svg>
