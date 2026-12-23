@@ -909,5 +909,71 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dailyCash": "Daily cash",
+  "shopExpenses": "Shop expenses",
+  "cashInHand": "Cash in hand",
+  "cashAtDayEnd": "Cash at day end",
+  "inToday": "In today",
+  "outToday": "Out today",
+  "inThatDay": "In",
+  "outThatDay": "Out",
+  "entriesCount": "{count, plural, =0{No entries} =1{1 entry} other{{count} entries}}",
+  "@entriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openingAmount": "Opening {amount}",
+  "@openingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noCashToday": "No cash in or out on this day. Tap Cash in after a sale.",
+  "cashInSaved": "Cash in saved",
+  "cashOutSaved": "Cash out saved",
+  "saleSaved": "Sale saved",
+  "expenseSaved": "Expense saved",
+  "cashAmountIn": "{amount} into {account}",
+  "@cashAmountIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cashAmountOut": "{amount} from {account}",
+  "@cashAmountOut": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "whatFor": "What for? (optional)",
+  "cashSaleSub": "Counts in sales and profit",
+  "cashInHint": "e.g. Owner put money in",
+  "cashOutHint": "e.g. Tea for staff",
+  "cashInHandNow": "Cash in hand now",
+  "expensesComing": "Shop expenses arrive in the next update.",
+  "catRent": "Rent",
+  "catElectricity": "Electricity",
+  "catGas": "Gas",
+  "catSalary": "Staff salary",
+  "catTransport": "Transport",
+  "catSupplies": "Shop supplies",
+  "catTea": "Tea & food",
+  "catBankCharges": "Bank charges",
+  "catOther": "Other"
 }

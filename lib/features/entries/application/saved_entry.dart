@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/db/app_database.dart';
-import 'entry_rules.dart';
 
 /// What the Success screen shows, read once right after saving so the
 /// screen appears at once (brief §7.12).
@@ -28,7 +27,16 @@ class SavedEntry {
   /// Quick entry offers Undo for 5 s.
   final bool undoable;
 
-  bool get moneyIn => !EntryRules.raisesBalance(entry.kind);
+  /// Green style: payments, cash in and sales. Red: udhaar, purchases,
+  /// cash out and expenses.
+  bool get moneyIn => switch (entry.kind) {
+    EntryKind.gave ||
+    EntryKind.bought ||
+    EntryKind.cashOut ||
+    EntryKind.expense ||
+    EntryKind.transferOut => false,
+    _ => true,
+  };
 
   /// A payment that cleared the whole balance ("Khata is clear!").
   bool get cleared => moneyIn && party != null && party!.balance == 0;

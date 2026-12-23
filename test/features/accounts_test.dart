@@ -56,25 +56,19 @@ void main() {
     final q = AccountQueries(h.db);
     final st = await q.watchStatement(bank, 50).first;
     expect(st.hasMore, isFalse);
+    // The bank fee is folded into the transfer line.
     expect(
       [for (final l in st.lines) l.entry.kind],
-      [
-        EntryKind.expense,
-        EntryKind.transferOut,
-        EntryKind.got,
-        EntryKind.opening,
-      ],
+      [EntryKind.transferOut, EntryKind.got, EntryKind.opening],
     );
-    expect(
-      [for (final l in st.lines) l.running],
-      [847500, 850000, 1050000, 1000000],
-    );
+    expect([for (final l in st.lines) l.delta], [-202500, 50000, 1000000]);
+    expect([for (final l in st.lines) l.running], [847500, 1050000, 1000000]);
     // The running balance agrees with the stored balance.
     final stored = await (h.db.select(
       h.db.accounts,
     )..where((a) => a.id.equals(bank))).getSingle();
     expect(stored.balance, st.lines.first.running);
-    expect(st.lines[1].otherAccount, 'Cash in galla');
+    expect(st.lines.first.otherAccount, 'Cash in galla');
 
     final month = await q.watchInOut(bank, DateTime(now.year, now.month)).first;
     expect(month, (moneyIn: 50000, moneyOut: 202500));

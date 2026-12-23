@@ -4,6 +4,7 @@ import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/money_format.dart';
 import '../../../data/db/app_database.dart';
+import '../../expenses/presentation/expense_text.dart';
 import '../data/account_queries.dart';
 
 IconData accountIcon(AccountType t) => switch (t) {
@@ -44,7 +45,10 @@ String accountSubtitle(AppLocalizations l10n, Account a) {
     EntryKind.cashIn ||
     EntryKind.got => e.isSale ? l10n.cashSale : (hasNote ? note : l10n.cashIn),
     EntryKind.cashOut || EntryKind.paid => hasNote ? note : l10n.cashOut,
-    EntryKind.expense => l.categoryName ?? (hasNote ? note : l10n.expense),
+    EntryKind.expense => switch (l.categoryName) {
+      final c? => categoryName(l10n, c),
+      null => hasNote ? note : l10n.expense,
+    },
     EntryKind.opening => l10n.openingBalance,
     EntryKind.gave => l10n.youGave,
     EntryKind.bought => l10n.boughtMaal,

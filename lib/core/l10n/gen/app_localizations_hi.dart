@@ -1335,4 +1335,116 @@ class AppLocalizationsHi extends AppLocalizations {
   String onlyHas(String name, String amount) {
     return '$name में सिर्फ़ $amount हैं';
   }
+
+  @override
+  String get dailyCash => 'रोज़ का नकद';
+
+  @override
+  String get shopExpenses => 'दुकान के ख़र्च';
+
+  @override
+  String get cashInHand => 'हाथ में नकद';
+
+  @override
+  String get cashAtDayEnd => 'दिन के अंत में नकद';
+
+  @override
+  String get inToday => 'आज आया';
+
+  @override
+  String get outToday => 'आज गया';
+
+  @override
+  String get inThatDay => 'आया';
+
+  @override
+  String get outThatDay => 'गया';
+
+  @override
+  String entriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count एंट्री',
+      one: '1 एंट्री',
+      zero: 'कोई एंट्री नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openingAmount(String amount) {
+    return 'शुरुआत $amount';
+  }
+
+  @override
+  String get noCashToday =>
+      'इस दिन कोई नकद लेन-देन नहीं। बिक्री के बाद \"नकद आया\" दबाएँ।';
+
+  @override
+  String get cashInSaved => 'नकद आया सेव हुआ';
+
+  @override
+  String get cashOutSaved => 'नकद गया सेव हुआ';
+
+  @override
+  String get saleSaved => 'बिक्री सेव हुई';
+
+  @override
+  String get expenseSaved => 'ख़र्च सेव हुआ';
+
+  @override
+  String cashAmountIn(String amount, String account) {
+    return '$amount $account में';
+  }
+
+  @override
+  String cashAmountOut(String amount, String account) {
+    return '$amount $account से';
+  }
+
+  @override
+  String get whatFor => 'किस लिए? (वैकल्पिक)';
+
+  @override
+  String get cashSaleSub => 'बिक्री और मुनाफ़े में गिना जाएगा';
+
+  @override
+  String get cashInHint => 'जैसे मालिक ने पैसा डाला';
+
+  @override
+  String get cashOutHint => 'जैसे स्टाफ़ की चाय';
+
+  @override
+  String get cashInHandNow => 'अब हाथ में नकद';
+
+  @override
+  String get expensesComing => 'दुकान के ख़र्च अगले अपडेट में।';
+
+  @override
+  String get catRent => 'किराया';
+
+  @override
+  String get catElectricity => 'बिजली';
+
+  @override
+  String get catGas => 'गैस';
+
+  @override
+  String get catSalary => 'स्टाफ़ वेतन';
+
+  @override
+  String get catTransport => 'भाड़ा';
+
+  @override
+  String get catSupplies => 'दुकान का सामान';
+
+  @override
+  String get catTea => 'चाय और खाना';
+
+  @override
+  String get catBankCharges => 'बैंक चार्ज';
+
+  @override
+  String get catOther => 'अन्य';
 }

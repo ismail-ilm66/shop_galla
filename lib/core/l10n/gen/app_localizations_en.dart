@@ -1354,6 +1354,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String onlyHas(String name, String amount) {
     return '$name has only $amount';
   }
+
+  @override
+  String get dailyCash => 'Daily cash';
+
+  @override
+  String get shopExpenses => 'Shop expenses';
+
+  @override
+  String get cashInHand => 'Cash in hand';
+
+  @override
+  String get cashAtDayEnd => 'Cash at day end';
+
+  @override
+  String get inToday => 'In today';
+
+  @override
+  String get outToday => 'Out today';
+
+  @override
+  String get inThatDay => 'In';
+
+  @override
+  String get outThatDay => 'Out';
+
+  @override
+  String entriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+      zero: 'No entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openingAmount(String amount) {
+    return 'Opening $amount';
+  }
+
+  @override
+  String get noCashToday =>
+      'No cash in or out on this day. Tap Cash in after a sale.';
+
+  @override
+  String get cashInSaved => 'Cash in saved';
+
+  @override
+  String get cashOutSaved => 'Cash out saved';
+
+  @override
+  String get saleSaved => 'Sale saved';
+
+  @override
+  String get expenseSaved => 'Expense saved';
+
+  @override
+  String cashAmountIn(String amount, String account) {
+    return '$amount into $account';
+  }
+
+  @override
+  String cashAmountOut(String amount, String account) {
+    return '$amount from $account';
+  }
+
+  @override
+  String get whatFor => 'What for? (optional)';
+
+  @override
+  String get cashSaleSub => 'Counts in sales and profit';
+
+  @override
+  String get cashInHint => 'e.g. Owner put money in';
+
+  @override
+  String get cashOutHint => 'e.g. Tea for staff';
+
+  @override
+  String get cashInHandNow => 'Cash in hand now';
+
+  @override
+  String get expensesComing => 'Shop expenses arrive in the next update.';
+
+  @override
+  String get catRent => 'Rent';
+
+  @override
+  String get catElectricity => 'Electricity';
+
+  @override
+  String get catGas => 'Gas';
+
+  @override
+  String get catSalary => 'Staff salary';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catSupplies => 'Shop supplies';
+
+  @override
+  String get catTea => 'Tea & food';
+
+  @override
+  String get catBankCharges => 'Bank charges';
+
+  @override
+  String get catOther => 'Other';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

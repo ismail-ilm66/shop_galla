@@ -169,10 +169,17 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen>
             EntryKind.gave => l10n.creditSaved,
             EntryKind.bought => l10n.purchaseSaved,
             EntryKind.got => l10n.paymentReceived,
+            EntryKind.cashIn => e.isSale ? l10n.saleSaved : l10n.cashInSaved,
+            EntryKind.cashOut => l10n.cashOutSaved,
+            EntryKind.expense => l10n.expenseSaved,
             _ => l10n.paymentSaved,
           };
     final acc = s.account?.name;
     final subtitle = switch (e.kind) {
+      _ when p == null && acc != null =>
+        s.moneyIn
+            ? l10n.cashAmountIn(amount, acc)
+            : l10n.cashAmountOut(amount, acc),
       EntryKind.gave || EntryKind.bought => l10n.writtenInLedger(amount, name),
       EntryKind.got =>
         l10n.partyPaidAmount(name, amount) + (acc == null ? '' : ' · $acc'),
@@ -355,7 +362,7 @@ class _DetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final p = saved.party;
-    if (p == null) return const SizedBox(height: 8);
+    if (p == null) return _accountOnly(l10n);
     final rows = <Widget>[];
     final b = p.balance;
     final balance = fmt.parts(b.abs());
@@ -399,24 +406,42 @@ class _DetailsCard extends StatelessWidget {
         ),
       );
     }
-    return Container(
-      margin: const EdgeInsets.fromLTRB(24, 26, 24, 0),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        children: [
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) const Divider(height: 1, color: AppColors.separator),
-            rows[i],
-          ],
-        ],
-      ),
-    );
+    return _card(rows);
   }
+
+  /// Cash in / out and expenses: the account's new balance.
+  Widget _accountOnly(AppLocalizations l10n) {
+    final a = saved.account;
+    if (a == null) return const SizedBox(height: 8);
+    return _card([
+      _row(
+        a.type == AccountType.cash ? l10n.cashInHandNow : a.name,
+        Text(
+          fmt.format(a.balance),
+          key: const Key('successAccountBalance'),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _card(List<Widget> rows) => Container(
+    margin: const EdgeInsets.fromLTRB(24, 26, 24, 0),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: AppColors.cardBorder),
+    ),
+    child: Column(
+      children: [
+        for (var i = 0; i < rows.length; i++) ...[
+          if (i > 0) const Divider(height: 1, color: AppColors.separator),
+          rows[i],
+        ],
+      ],
+    ),
+  );
 
   Widget _row(String label, Widget value) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),

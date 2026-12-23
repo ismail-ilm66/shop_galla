@@ -2402,6 +2402,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} has only {amount}'**
   String onlyHas(String name, String amount);
+
+  /// No description provided for @dailyCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cash'**
+  String get dailyCash;
+
+  /// No description provided for @shopExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop expenses'**
+  String get shopExpenses;
+
+  /// No description provided for @cashInHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in hand'**
+  String get cashInHand;
+
+  /// No description provided for @cashAtDayEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at day end'**
+  String get cashAtDayEnd;
+
+  /// No description provided for @inToday.
+  ///
+  /// In en, this message translates to:
+  /// **'In today'**
+  String get inToday;
+
+  /// No description provided for @outToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Out today'**
+  String get outToday;
+
+  /// No description provided for @inThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get inThatDay;
+
+  /// No description provided for @outThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get outThatDay;
+
+  /// No description provided for @entriesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No entries} =1{1 entry} other{{count} entries}}'**
+  String entriesCount(int count);
+
+  /// No description provided for @openingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {amount}'**
+  String openingAmount(String amount);
+
+  /// No description provided for @noCashToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No cash in or out on this day. Tap Cash in after a sale.'**
+  String get noCashToday;
+
+  /// No description provided for @cashInSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in saved'**
+  String get cashInSaved;
+
+  /// No description provided for @cashOutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out saved'**
+  String get cashOutSaved;
+
+  /// No description provided for @saleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved'**
+  String get saleSaved;
+
+  /// No description provided for @expenseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved'**
+  String get expenseSaved;
+
+  /// No description provided for @cashAmountIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} into {account}'**
+  String cashAmountIn(String amount, String account);
+
+  /// No description provided for @cashAmountOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {account}'**
+  String cashAmountOut(String amount, String account);
+
+  /// No description provided for @whatFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What for? (optional)'**
+  String get whatFor;
+
+  /// No description provided for @cashSaleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts in sales and profit'**
+  String get cashSaleSub;
+
+  /// No description provided for @cashInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Owner put money in'**
+  String get cashInHint;
+
+  /// No description provided for @cashOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tea for staff'**
+  String get cashOutHint;
+
+  /// No description provided for @cashInHandNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in hand now'**
+  String get cashInHandNow;
+
+  /// No description provided for @expensesComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop expenses arrive in the next update.'**
+  String get expensesComing;
+
+  /// No description provided for @catRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get catRent;
+
+  /// No description provided for @catElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get catElectricity;
+
+  /// No description provided for @catGas.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get catGas;
+
+  /// No description provided for @catSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff salary'**
+  String get catSalary;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop supplies'**
+  String get catSupplies;
+
+  /// No description provided for @catTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea & food'**
+  String get catTea;
+
+  /// No description provided for @catBankCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank charges'**
+  String get catBankCharges;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
 }
 
 class _AppLocalizationsDelegate
