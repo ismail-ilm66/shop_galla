@@ -21,6 +21,8 @@ import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/kind_widgets.dart';
 import '../../../shared/widgets/party_avatar.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../entries/presentation/entry_details_sheet.dart';
+import '../../entries/presentation/entry_text.dart';
 import '../application/party_providers.dart';
 import '../data/ledger_queries.dart';
 
@@ -601,7 +603,7 @@ class _EntryRow extends ConsumerWidget {
     final pending = e.detailsStatus == DetailsStatus.pending;
     final hasBill = e.photoPath != null || e.billNo != null;
     return InkWell(
-      onTap: () => context.push(Routes.entry(e.id)),
+      onTap: () => showEntryDetails(context, e.id),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
@@ -621,7 +623,12 @@ class _EntryRow extends ConsumerWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    _title(l10n),
+                    entryTitle(
+                      l10n,
+                      e,
+                      items: row.items,
+                      account: row.accountName,
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -693,21 +700,6 @@ class _EntryRow extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  String _title(AppLocalizations l10n) {
-    final e = row.entry;
-    final note = e.note?.trim();
-    if (note != null && note.isNotEmpty) return note;
-    if (row.items != null && row.items!.isNotEmpty) return row.items!;
-    final acc = row.accountName;
-    return switch (e.kind) {
-      EntryKind.got => acc == null ? l10n.payment : l10n.paymentVia(acc),
-      EntryKind.paid => acc == null ? l10n.paid : l10n.paidVia(acc),
-      EntryKind.bought => l10n.boughtMaal,
-      EntryKind.opening => l10n.openingBalance,
-      _ => l10n.youGave,
-    };
   }
 }
 

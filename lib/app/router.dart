@@ -8,8 +8,11 @@ import '../data/db/enums.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
 import '../features/entries/application/saved_entry.dart';
 import '../features/entries/presentation/add_entry_screen.dart';
+import '../features/entries/presentation/edit_entry_screen.dart';
+import '../features/entries/presentation/edit_history_screen.dart';
 import '../features/entries/presentation/quick_entry_screen.dart';
 import '../features/entries/presentation/success_screen.dart';
+import '../features/entries/presentation/trash_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
@@ -37,14 +40,17 @@ abstract final class Routes {
 
   static const editPartyPath = '/party/:id/edit';
   static const addEntryPath = '/party/:id/add/:kind';
-  static const entryPath = '/entry/:id';
+  static const editEntryPath = '/entry/:id/edit';
+  static const entryHistoryPath = '/entry/:id/history';
+  static const trash = '/trash';
   static const saved = '/saved';
 
   static String party(int id) => '/party/$id';
   static String editParty(int id) => '/party/$id/edit';
   static String addEntry(int partyId, EntryKind kind) =>
       '/party/$partyId/add/${kind.name}';
-  static String entry(int id) => '/entry/$id';
+  static String editEntry(int id) => '/entry/$id/edit';
+  static String entryHistory(int id) => '/entry/$id/history';
   static String addParty(PartyKind kind) => '/add-party/${kind.name}';
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
 }
@@ -99,11 +105,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.onboarding,
         builder: (context, state) => const OnboardingFlow(),
       ),
-      for (final path in [
-        Routes.reminders,
-        Routes.voiceEntryPath,
-        Routes.entryPath,
-      ])
+      for (final path in [Routes.reminders, Routes.voiceEntryPath])
         GoRoute(
           path: path,
           parentNavigatorKey: rootNavigatorKey,
@@ -130,6 +132,23 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Rebuilt without its data (process restart): nothing to show.
           _ => const ComingSoonScreen(),
         },
+      ),
+      GoRoute(
+        path: Routes.editEntryPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            EditEntryScreen(entryId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.entryHistoryPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            EditHistoryScreen(entryId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.trash,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const TrashScreen(),
       ),
       GoRoute(
         path: Routes.addEntryPath,

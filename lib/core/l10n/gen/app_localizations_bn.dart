@@ -914,4 +914,224 @@ class AppLocalizationsBn extends AppLocalizations {
   String slipText(String shop, String what, String amount, String balance) {
     return '$shop: $what $amount। ব্যালেন্স: $balance।';
   }
+
+  @override
+  String get creditCaps => 'বাকি';
+
+  @override
+  String get paymentCaps => 'পেমেন্ট';
+
+  @override
+  String get openingCaps => 'শুরুর ব্যালেন্স';
+
+  @override
+  String get items => 'জিনিস';
+
+  @override
+  String get date => 'তারিখ';
+
+  @override
+  String get dueBy => 'শেষ তারিখ';
+
+  @override
+  String get billPhoto => 'বিলের ছবি';
+
+  @override
+  String get photoAttached => '১টি ছবি যুক্ত';
+
+  @override
+  String get account => 'অ্যাকাউন্ট';
+
+  @override
+  String editedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বার বদলানো',
+      one: 'একবার বদলানো',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountWas(String amount) {
+    return 'টাকা ছিল $amount';
+  }
+
+  @override
+  String get history => 'ইতিহাস';
+
+  @override
+  String get shareSlip => 'স্লিপ পাঠান';
+
+  @override
+  String get move => 'সরান';
+
+  @override
+  String movedTo(String name) {
+    return '$name-এ সরানো হলো';
+  }
+
+  @override
+  String get editEntry => 'এন্ট্রি এডিট';
+
+  @override
+  String get was => 'আগে';
+
+  @override
+  String partysBalance(String name) {
+    return '$name-এর ব্যালেন্স';
+  }
+
+  @override
+  String sendUpdatedSlip(String name) {
+    return '$name-কে নতুন স্লিপ পাঠান';
+  }
+
+  @override
+  String get saveChanges => 'পরিবর্তন সেভ করুন';
+
+  @override
+  String get changesSaved => 'পরিবর্তন সেভ হয়েছে';
+
+  @override
+  String get deleteEntryTitle => 'এই এন্ট্রি মুছবেন?';
+
+  @override
+  String balanceNowOf(String name) {
+    return '$name-এর এখনকার ব্যালেন্স';
+  }
+
+  @override
+  String get afterDelete => 'মোছার পরে';
+
+  @override
+  String get goesToTrash =>
+      'এটি ৩০ দিনের জন্য ট্র্যাশে যাবে। যেকোনো সময় ফেরত আনা যাবে।';
+
+  @override
+  String get pinNeededToDelete => 'মুছতে PIN লাগবে (অ্যাপ লক চালু)।';
+
+  @override
+  String entryDeletedBalance(String name, String amount) {
+    return 'এন্ট্রি মোছা হয়েছে · $name-এর ব্যালেন্স এখন $amount';
+  }
+
+  @override
+  String get entryDeleted => 'এন্ট্রি মোছা হয়েছে';
+
+  @override
+  String get trash => 'ট্র্যাশ';
+
+  @override
+  String get trashSub => '৩০ দিন রাখা হয়, তারপর চিরতরে মুছে যায়';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন বাকি',
+      one: '১ দিন বাকি',
+      zero: 'আজ মুছে যাবে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'ফেরত আনুন';
+
+  @override
+  String get entryRestored => 'এন্ট্রি ফেরত এসেছে';
+
+  @override
+  String get trashEmpty => 'ট্র্যাশ খালি';
+
+  @override
+  String get editHistory => 'পরিবর্তনের ইতিহাস';
+
+  @override
+  String get currentAmount => 'বর্তমান টাকা';
+
+  @override
+  String changedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বার বদলানো · প্রতিটি পরিবর্তন রাখা হয়',
+      one: 'একবার বদলানো · প্রতিটি পরিবর্তন রাখা হয়',
+      zero: 'কোনো পরিবর্তন নেই · প্রতিটি পরিবর্তন রাখা হয়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCaps => 'লগ';
+
+  @override
+  String get amountChanged => 'টাকা বদলানো';
+
+  @override
+  String get noteChanged => 'নোট বদলানো';
+
+  @override
+  String get dateChanged => 'তারিখ বদলানো';
+
+  @override
+  String get typeChanged => 'ধরন বদলানো';
+
+  @override
+  String get dueChanged => 'শেষ তারিখ বদলানো';
+
+  @override
+  String get partyChanged => 'অন্য নামে সরানো';
+
+  @override
+  String get accountChanged => 'অ্যাকাউন্ট বদলানো';
+
+  @override
+  String get photoAdded => 'বিলের ছবি যোগ হয়েছে';
+
+  @override
+  String get detailsChanged => 'বিবরণ বদলানো';
+
+  @override
+  String get movedToTrashLog => 'ট্র্যাশে গেছে';
+
+  @override
+  String get restoredLog => 'ট্র্যাশ থেকে ফেরত';
+
+  @override
+  String get entryCreated => 'এন্ট্রি তৈরি';
+
+  @override
+  String get onThisPhone => 'এই ফোনে';
+
+  @override
+  String editLogInStatement(String name) {
+    return 'এই লগ $name-এর স্টেটমেন্ট PDF-এর শেষেও ছাপা হয়।';
+  }
+
+  @override
+  String restoreAmount(String amount) {
+    return '$amount ফেরত আনুন';
+  }
+
+  @override
+  String get sourceQuick => 'কুইক এন্ট্রি';
+
+  @override
+  String get sourceVoice => 'ভয়েস এন্ট্রি';
+
+  @override
+  String get sourceScan => 'স্ক্যান বিল';
+
+  @override
+  String get sourceManual => 'হাতে লেখা';
+
+  @override
+  String get sourceImport => 'ইমপোর্ট';
+
+  @override
+  String get sourceList => 'পণ্যের তালিকা';
 }

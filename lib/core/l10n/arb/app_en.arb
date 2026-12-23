@@ -631,5 +631,144 @@
         "type": "String"
       }
     }
-  }
+  },
+  "creditCaps": "CREDIT",
+  "paymentCaps": "PAYMENT",
+  "openingCaps": "OPENING BALANCE",
+  "items": "Items",
+  "date": "Date",
+  "dueBy": "Due by",
+  "billPhoto": "Bill photo",
+  "photoAttached": "1 photo attached",
+  "account": "Account",
+  "editedTimes": "{count, plural, =1{Edited once} other{Edited {count} times}}",
+  "@editedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "amountWas": "amount was {amount}",
+  "@amountWas": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "history": "History",
+  "shareSlip": "Share slip",
+  "move": "Move",
+  "movedTo": "Moved to {name}",
+  "@movedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editEntry": "Edit entry",
+  "was": "was",
+  "partysBalance": "{name}'s balance",
+  "@partysBalance": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendUpdatedSlip": "Send updated slip to {name}",
+  "@sendUpdatedSlip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "Save changes",
+  "changesSaved": "Changes saved",
+  "deleteEntryTitle": "Delete this entry?",
+  "balanceNowOf": "{name}'s balance now",
+  "@balanceNowOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "afterDelete": "After delete",
+  "goesToTrash": "It goes to Trash for 30 days. Undo any time.",
+  "pinNeededToDelete": "Your PIN is needed to delete (App lock is on).",
+  "entryDeletedBalance": "Entry deleted · {name}'s balance is now {amount}",
+  "@entryDeletedBalance": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDeleted": "Entry deleted",
+  "trash": "Trash",
+  "trashSub": "Kept for 30 days, then removed for good",
+  "daysLeft": "{count, plural, =0{removed today} =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restore": "Restore",
+  "entryRestored": "Entry restored",
+  "trashEmpty": "Trash is empty",
+  "editHistory": "Edit history",
+  "currentAmount": "Current amount",
+  "changedTimes": "{count, plural, =0{Not changed · every change is kept} =1{Changed once · every change is kept} other{Changed {count} times · every change is kept}}",
+  "@changedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logCaps": "LOG",
+  "amountChanged": "Amount changed",
+  "noteChanged": "Note changed",
+  "dateChanged": "Date changed",
+  "typeChanged": "Type changed",
+  "dueChanged": "Due date changed",
+  "partyChanged": "Moved to another name",
+  "accountChanged": "Account changed",
+  "photoAdded": "Bill photo added",
+  "detailsChanged": "Details updated",
+  "movedToTrashLog": "Moved to Trash",
+  "restoredLog": "Restored from Trash",
+  "entryCreated": "Entry created",
+  "onThisPhone": "on this phone",
+  "editLogInStatement": "The edit log is also printed at the end of {name}'s statement PDF.",
+  "@editLogInStatement": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreAmount": "Restore {amount}",
+  "@restoreAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceQuick": "Quick entry",
+  "sourceVoice": "Voice entry",
+  "sourceScan": "Scanned bill",
+  "sourceManual": "Added by hand",
+  "sourceImport": "Imported",
+  "sourceList": "Product list"
 }

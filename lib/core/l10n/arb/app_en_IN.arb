@@ -21,5 +21,6 @@
   "homeTipNoParty": "Your khata is ready",
   "boughtMaal": "Bought maal",
   "amountUdhaar": "{amount} · udhaar",
-  "writtenInLedger": "{amount} written in {name}'s khata"
+  "writtenInLedger": "{amount} written in {name}'s khata",
+  "creditCaps": "UDHAAR"
 }

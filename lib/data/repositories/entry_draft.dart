@@ -1,6 +1,6 @@
 import 'package:meta/meta.dart';
 
-import '../db/enums.dart';
+import '../db/app_database.dart';
 
 /// One bill line to save with an entry.
 @immutable
@@ -71,11 +71,32 @@ class EntryDraft {
   /// Null = leave existing items alone on update.
   final List<ItemDraft>? items;
 
+  /// The draft that would write [e] again (start of an edit).
+  factory EntryDraft.fromEntry(Entry e) => EntryDraft(
+    businessId: e.businessId,
+    partyId: e.partyId,
+    kind: e.kind,
+    amount: e.amount,
+    date: e.date,
+    note: e.note,
+    dueDate: e.dueDate,
+    accountId: e.accountId,
+    categoryId: e.categoryId,
+    isSale: e.isSale,
+    photoPath: e.photoPath,
+    thumbPath: e.thumbPath,
+    detailsStatus: e.detailsStatus,
+    source: e.source,
+    voiceText: e.voiceText,
+    billNo: e.billNo,
+  );
+
   EntryDraft copyWith({
     int? partyId,
     EntryKind? kind,
     int? amount,
     String? note,
+    bool clearNote = false,
     DateTime? date,
     DateTime? dueDate,
     bool clearDueDate = false,
@@ -88,7 +109,7 @@ class EntryDraft {
     partyId: partyId ?? this.partyId,
     kind: kind ?? this.kind,
     amount: amount ?? this.amount,
-    note: note ?? this.note,
+    note: clearNote ? null : (note ?? this.note),
     date: date ?? this.date,
     dueDate: clearDueDate ? null : (dueDate ?? this.dueDate),
     accountId: clearAccount ? null : (accountId ?? this.accountId),

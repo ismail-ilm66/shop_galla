@@ -934,6 +934,226 @@ class AppLocalizationsEn extends AppLocalizations {
   String slipText(String shop, String what, String amount, String balance) {
     return '$shop: $what $amount. Balance: $balance.';
   }
+
+  @override
+  String get creditCaps => 'CREDIT';
+
+  @override
+  String get paymentCaps => 'PAYMENT';
+
+  @override
+  String get openingCaps => 'OPENING BALANCE';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get dueBy => 'Due by';
+
+  @override
+  String get billPhoto => 'Bill photo';
+
+  @override
+  String get photoAttached => '1 photo attached';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String editedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Edited $count times',
+      one: 'Edited once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountWas(String amount) {
+    return 'amount was $amount';
+  }
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get shareSlip => 'Share slip';
+
+  @override
+  String get move => 'Move';
+
+  @override
+  String movedTo(String name) {
+    return 'Moved to $name';
+  }
+
+  @override
+  String get editEntry => 'Edit entry';
+
+  @override
+  String get was => 'was';
+
+  @override
+  String partysBalance(String name) {
+    return '$name\'s balance';
+  }
+
+  @override
+  String sendUpdatedSlip(String name) {
+    return 'Send updated slip to $name';
+  }
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get changesSaved => 'Changes saved';
+
+  @override
+  String get deleteEntryTitle => 'Delete this entry?';
+
+  @override
+  String balanceNowOf(String name) {
+    return '$name\'s balance now';
+  }
+
+  @override
+  String get afterDelete => 'After delete';
+
+  @override
+  String get goesToTrash => 'It goes to Trash for 30 days. Undo any time.';
+
+  @override
+  String get pinNeededToDelete =>
+      'Your PIN is needed to delete (App lock is on).';
+
+  @override
+  String entryDeletedBalance(String name, String amount) {
+    return 'Entry deleted · $name\'s balance is now $amount';
+  }
+
+  @override
+  String get entryDeleted => 'Entry deleted';
+
+  @override
+  String get trash => 'Trash';
+
+  @override
+  String get trashSub => 'Kept for 30 days, then removed for good';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'removed today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get entryRestored => 'Entry restored';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get editHistory => 'Edit history';
+
+  @override
+  String get currentAmount => 'Current amount';
+
+  @override
+  String changedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Changed $count times · every change is kept',
+      one: 'Changed once · every change is kept',
+      zero: 'Not changed · every change is kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCaps => 'LOG';
+
+  @override
+  String get amountChanged => 'Amount changed';
+
+  @override
+  String get noteChanged => 'Note changed';
+
+  @override
+  String get dateChanged => 'Date changed';
+
+  @override
+  String get typeChanged => 'Type changed';
+
+  @override
+  String get dueChanged => 'Due date changed';
+
+  @override
+  String get partyChanged => 'Moved to another name';
+
+  @override
+  String get accountChanged => 'Account changed';
+
+  @override
+  String get photoAdded => 'Bill photo added';
+
+  @override
+  String get detailsChanged => 'Details updated';
+
+  @override
+  String get movedToTrashLog => 'Moved to Trash';
+
+  @override
+  String get restoredLog => 'Restored from Trash';
+
+  @override
+  String get entryCreated => 'Entry created';
+
+  @override
+  String get onThisPhone => 'on this phone';
+
+  @override
+  String editLogInStatement(String name) {
+    return 'The edit log is also printed at the end of $name\'s statement PDF.';
+  }
+
+  @override
+  String restoreAmount(String amount) {
+    return 'Restore $amount';
+  }
+
+  @override
+  String get sourceQuick => 'Quick entry';
+
+  @override
+  String get sourceVoice => 'Voice entry';
+
+  @override
+  String get sourceScan => 'Scanned bill';
+
+  @override
+  String get sourceManual => 'Added by hand';
+
+  @override
+  String get sourceImport => 'Imported';
+
+  @override
+  String get sourceList => 'Product list';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -1014,6 +1234,9 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
   String writtenInLedger(String amount, String name) {
     return '$amount written in $name\'s khata';
   }
+
+  @override
+  String get creditCaps => 'UDHAAR';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1094,6 +1317,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String writtenInLedger(String amount, String name) {
     return '$amount written in $name\'s khata';
   }
+
+  @override
+  String get creditCaps => 'UDHAAR';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -1174,4 +1400,7 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
   String writtenInLedger(String amount, String name) {
     return '$amount written in $name\'s khata';
   }
+
+  @override
+  String get creditCaps => 'UDHAAR';
 }

@@ -1694,6 +1694,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{shop}: {what} {amount}. Balance: {balance}.'**
   String slipText(String shop, String what, String amount, String balance);
+
+  /// No description provided for @creditCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CREDIT'**
+  String get creditCaps;
+
+  /// No description provided for @paymentCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'PAYMENT'**
+  String get paymentCaps;
+
+  /// No description provided for @openingCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'OPENING BALANCE'**
+  String get openingCaps;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @dueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Due by'**
+  String get dueBy;
+
+  /// No description provided for @billPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill photo'**
+  String get billPhoto;
+
+  /// No description provided for @photoAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'1 photo attached'**
+  String get photoAttached;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @editedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Edited once} other{Edited {count} times}}'**
+  String editedTimes(int count);
+
+  /// No description provided for @amountWas.
+  ///
+  /// In en, this message translates to:
+  /// **'amount was {amount}'**
+  String amountWas(String amount);
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @shareSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share slip'**
+  String get shareSlip;
+
+  /// No description provided for @move.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get move;
+
+  /// No description provided for @movedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {name}'**
+  String movedTo(String name);
+
+  /// No description provided for @editEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get editEntry;
+
+  /// No description provided for @was.
+  ///
+  /// In en, this message translates to:
+  /// **'was'**
+  String get was;
+
+  /// No description provided for @partysBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s balance'**
+  String partysBalance(String name);
+
+  /// No description provided for @sendUpdatedSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send updated slip to {name}'**
+  String sendUpdatedSlip(String name);
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get changesSaved;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get deleteEntryTitle;
+
+  /// No description provided for @balanceNowOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s balance now'**
+  String balanceNowOf(String name);
+
+  /// No description provided for @afterDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'After delete'**
+  String get afterDelete;
+
+  /// No description provided for @goesToTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes to Trash for 30 days. Undo any time.'**
+  String get goesToTrash;
+
+  /// No description provided for @pinNeededToDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN is needed to delete (App lock is on).'**
+  String get pinNeededToDelete;
+
+  /// No description provided for @entryDeletedBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted · {name}\'s balance is now {amount}'**
+  String entryDeletedBalance(String name, String amount);
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @trashSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept for 30 days, then removed for good'**
+  String get trashSub;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{removed today} =1{1 day left} other{{count} days left}}'**
+  String daysLeft(int count);
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @entryRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry restored'**
+  String get entryRestored;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash is empty'**
+  String get trashEmpty;
+
+  /// No description provided for @editHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit history'**
+  String get editHistory;
+
+  /// No description provided for @currentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Current amount'**
+  String get currentAmount;
+
+  /// No description provided for @changedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not changed · every change is kept} =1{Changed once · every change is kept} other{Changed {count} times · every change is kept}}'**
+  String changedTimes(int count);
+
+  /// No description provided for @logCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'LOG'**
+  String get logCaps;
+
+  /// No description provided for @amountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount changed'**
+  String get amountChanged;
+
+  /// No description provided for @noteChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Note changed'**
+  String get noteChanged;
+
+  /// No description provided for @dateChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Date changed'**
+  String get dateChanged;
+
+  /// No description provided for @typeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Type changed'**
+  String get typeChanged;
+
+  /// No description provided for @dueChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date changed'**
+  String get dueChanged;
+
+  /// No description provided for @partyChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to another name'**
+  String get partyChanged;
+
+  /// No description provided for @accountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Account changed'**
+  String get accountChanged;
+
+  /// No description provided for @photoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill photo added'**
+  String get photoAdded;
+
+  /// No description provided for @detailsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Details updated'**
+  String get detailsChanged;
+
+  /// No description provided for @movedToTrashLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to Trash'**
+  String get movedToTrashLog;
+
+  /// No description provided for @restoredLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from Trash'**
+  String get restoredLog;
+
+  /// No description provided for @entryCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry created'**
+  String get entryCreated;
+
+  /// No description provided for @onThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'on this phone'**
+  String get onThisPhone;
+
+  /// No description provided for @editLogInStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'The edit log is also printed at the end of {name}\'s statement PDF.'**
+  String editLogInStatement(String name);
+
+  /// No description provided for @restoreAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {amount}'**
+  String restoreAmount(String amount);
+
+  /// No description provided for @sourceQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick entry'**
+  String get sourceQuick;
+
+  /// No description provided for @sourceVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice entry'**
+  String get sourceVoice;
+
+  /// No description provided for @sourceScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned bill'**
+  String get sourceScan;
+
+  /// No description provided for @sourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by hand'**
+  String get sourceManual;
+
+  /// No description provided for @sourceImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get sourceImport;
+
+  /// No description provided for @sourceList.
+  ///
+  /// In en, this message translates to:
+  /// **'Product list'**
+  String get sourceList;
 }
 
 class _AppLocalizationsDelegate
