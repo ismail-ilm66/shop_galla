@@ -113,5 +113,135 @@
   "name": "Name",
   "mobileNumber": "Mobile number",
   "optional": "optional",
-  "add": "Add"
+  "add": "Add",
+  "myBusiness": "My business",
+  "addBusiness": "Add another business",
+  "remindersToday": "Reminders, {count} today",
+  "@remindersToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youWillGet": "You'll get",
+  "youWillGive": "You'll give",
+  "fromCustomers": "{count, plural, =1{from 1 customer} other{from {count} customers}}",
+  "@fromCustomers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toSuppliers": "{count, plural, =1{to 1 supplier} other{to {count} suppliers}}",
+  "@toSuppliers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdue30": "{amount} overdue for 30+ days",
+  "@overdue30": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customersCount": "Customers · {count}",
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppliersCount": "Suppliers · {count}",
+  "@suppliersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCustomer": "Search customer or phone",
+  "searchSupplier": "Search supplier or phone",
+  "filterAndSort": "Filter and sort",
+  "sortRecent": "Most recent",
+  "sortHighest": "Highest amount",
+  "sortName": "Name A–Z",
+  "sortOldestDue": "Oldest due date",
+  "filterAll": "All",
+  "filterAdvance": "Advance",
+  "filterSettled": "Clear",
+  "sortBy": "Sort by",
+  "show": "Show",
+  "due": "Due",
+  "toPay": "To pay",
+  "advance": "Advance",
+  "settled": "Clear",
+  "lastGave": "Gave {amount}",
+  "@lastGave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lastGot": "Got {amount}",
+  "@lastGot": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lastBought": "Bought {amount}",
+  "@lastBought": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lastPaid": "Paid {amount}",
+  "@lastPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "openingBalance": "Opening balance",
+  "noEntriesYet": "No entries yet",
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickEntry": "Quick entry",
+  "speakAnEntry": "Speak an entry",
+  "addCustomer": "Add customer",
+  "addSupplier": "Add supplier",
+  "noCustomersYet": "No customers yet",
+  "noSuppliersYet": "No suppliers yet",
+  "noMatches": "Nothing matches your search",
+  "addFirstPartyHint": "Tap + to add one, or use Quick entry.",
+  "partyAdded": "{name} is added",
+  "@partyAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTipBody": "Now write the first credit entry. It takes 3 taps.",
+  "homeTipSteps": "Tap Quick entry → type the amount → tap the name → tap You gave",
+  "homeTipNoParty": "Your ledger is ready",
+  "gotIt": "Got it"
 }

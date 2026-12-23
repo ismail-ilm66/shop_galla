@@ -16,5 +16,7 @@
   "driveBackupSub": "If your phone is lost, your khata isn't",
   "addFirstCustomerSub": "The person who takes udhaar from you most often",
   "importFromExcel": "Import from Excel or another khata app",
-  "scanPaperPage": "Scan a page of your paper khata"
+  "scanPaperPage": "Scan a page of your paper khata",
+  "homeTipBody": "Now write the first udhaar. It takes 3 taps.",
+  "homeTipNoParty": "Your khata is ready"
 }

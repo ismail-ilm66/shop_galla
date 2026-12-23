@@ -314,4 +314,168 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get add => 'जोड़ें';
+
+  @override
+  String get myBusiness => 'मेरा कारोबार';
+
+  @override
+  String get addBusiness => 'एक और कारोबार जोड़ें';
+
+  @override
+  String remindersToday(int count) {
+    return 'रिमाइंडर, आज $count';
+  }
+
+  @override
+  String get youWillGet => 'आपको मिलेंगे';
+
+  @override
+  String get youWillGive => 'आप देंगे';
+
+  @override
+  String fromCustomers(int count) {
+    return '$count ग्राहकों से';
+  }
+
+  @override
+  String toSuppliers(int count) {
+    return '$count सप्लायरों को';
+  }
+
+  @override
+  String overdue30(String amount) {
+    return '$amount 30+ दिन से बकाया';
+  }
+
+  @override
+  String customersCount(int count) {
+    return 'ग्राहक · $count';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    return 'सप्लायर · $count';
+  }
+
+  @override
+  String get searchCustomer => 'ग्राहक या फ़ोन खोजें';
+
+  @override
+  String get searchSupplier => 'सप्लायर या फ़ोन खोजें';
+
+  @override
+  String get filterAndSort => 'फ़िल्टर और क्रम';
+
+  @override
+  String get sortRecent => 'सबसे हाल का';
+
+  @override
+  String get sortHighest => 'सबसे ज़्यादा रकम';
+
+  @override
+  String get sortName => 'नाम अ–ज्ञ';
+
+  @override
+  String get sortOldestDue => 'सबसे पुरानी तारीख';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get filterAdvance => 'एडवांस';
+
+  @override
+  String get filterSettled => 'साफ़';
+
+  @override
+  String get sortBy => 'क्रम';
+
+  @override
+  String get show => 'दिखाएँ';
+
+  @override
+  String get due => 'बकाया';
+
+  @override
+  String get toPay => 'देना है';
+
+  @override
+  String get advance => 'एडवांस';
+
+  @override
+  String get settled => 'साफ़';
+
+  @override
+  String lastGave(String amount) {
+    return 'दिया $amount';
+  }
+
+  @override
+  String lastGot(String amount) {
+    return 'मिला $amount';
+  }
+
+  @override
+  String lastBought(String amount) {
+    return 'खरीदा $amount';
+  }
+
+  @override
+  String lastPaid(String amount) {
+    return 'चुकाया $amount';
+  }
+
+  @override
+  String get openingBalance => 'पुराना बैलेंस';
+
+  @override
+  String get noEntriesYet => 'अभी कोई एंट्री नहीं';
+
+  @override
+  String daysAgo(int count) {
+    return '$count दिन पहले';
+  }
+
+  @override
+  String get quickEntry => 'क्विक एंट्री';
+
+  @override
+  String get speakAnEntry => 'बोलकर लिखें';
+
+  @override
+  String get addCustomer => 'ग्राहक जोड़ें';
+
+  @override
+  String get addSupplier => 'सप्लायर जोड़ें';
+
+  @override
+  String get noCustomersYet => 'अभी कोई ग्राहक नहीं';
+
+  @override
+  String get noSuppliersYet => 'अभी कोई सप्लायर नहीं';
+
+  @override
+  String get noMatches => 'खोज से कुछ नहीं मिला';
+
+  @override
+  String get addFirstPartyHint =>
+      'जोड़ने के लिए + दबाएँ, या क्विक एंट्री इस्तेमाल करें।';
+
+  @override
+  String partyAdded(String name) {
+    return '$name जुड़ गए';
+  }
+
+  @override
+  String get homeTipBody => 'अब पहला उधार लिखें। सिर्फ़ 3 टैप।';
+
+  @override
+  String get homeTipSteps =>
+      'क्विक एंट्री दबाएँ → रकम लिखें → नाम दबाएँ → आपने दिया दबाएँ';
+
+  @override
+  String get homeTipNoParty => 'आपका खाता तैयार है';
+
+  @override
+  String get gotIt => 'समझ गया';
 }

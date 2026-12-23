@@ -704,6 +704,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get add;
+
+  /// No description provided for @myBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'My business'**
+  String get myBusiness;
+
+  /// No description provided for @addBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another business'**
+  String get addBusiness;
+
+  /// No description provided for @remindersToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, {count} today'**
+  String remindersToday(int count);
+
+  /// No description provided for @youWillGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get'**
+  String get youWillGet;
+
+  /// No description provided for @youWillGive.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll give'**
+  String get youWillGive;
+
+  /// No description provided for @fromCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{from 1 customer} other{from {count} customers}}'**
+  String fromCustomers(int count);
+
+  /// No description provided for @toSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{to 1 supplier} other{to {count} suppliers}}'**
+  String toSuppliers(int count);
+
+  /// No description provided for @overdue30.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} overdue for 30+ days'**
+  String overdue30(String amount);
+
+  /// No description provided for @customersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers · {count}'**
+  String customersCount(int count);
+
+  /// No description provided for @suppliersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers · {count}'**
+  String suppliersCount(int count);
+
+  /// No description provided for @searchCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Search customer or phone'**
+  String get searchCustomer;
+
+  /// No description provided for @searchSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplier or phone'**
+  String get searchSupplier;
+
+  /// No description provided for @filterAndSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter and sort'**
+  String get filterAndSort;
+
+  /// No description provided for @sortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent'**
+  String get sortRecent;
+
+  /// No description provided for @sortHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest amount'**
+  String get sortHighest;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A–Z'**
+  String get sortName;
+
+  /// No description provided for @sortOldestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest due date'**
+  String get sortOldestDue;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get filterAdvance;
+
+  /// No description provided for @filterSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get filterSettled;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get show;
+
+  /// No description provided for @due.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get due;
+
+  /// No description provided for @toPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get toPay;
+
+  /// No description provided for @advance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get advance;
+
+  /// No description provided for @settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get settled;
+
+  /// No description provided for @lastGave.
+  ///
+  /// In en, this message translates to:
+  /// **'Gave {amount}'**
+  String lastGave(String amount);
+
+  /// No description provided for @lastGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Got {amount}'**
+  String lastGot(String amount);
+
+  /// No description provided for @lastBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought {amount}'**
+  String lastBought(String amount);
+
+  /// No description provided for @lastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount}'**
+  String lastPaid(String amount);
+
+  /// No description provided for @openingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get openingBalance;
+
+  /// No description provided for @noEntriesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet'**
+  String get noEntriesYet;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
+
+  /// No description provided for @quickEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick entry'**
+  String get quickEntry;
+
+  /// No description provided for @speakAnEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak an entry'**
+  String get speakAnEntry;
+
+  /// No description provided for @addCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add customer'**
+  String get addCustomer;
+
+  /// No description provided for @addSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supplier'**
+  String get addSupplier;
+
+  /// No description provided for @noCustomersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No customers yet'**
+  String get noCustomersYet;
+
+  /// No description provided for @noSuppliersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No suppliers yet'**
+  String get noSuppliersYet;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches your search'**
+  String get noMatches;
+
+  /// No description provided for @addFirstPartyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add one, or use Quick entry.'**
+  String get addFirstPartyHint;
+
+  /// No description provided for @partyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is added'**
+  String partyAdded(String name);
+
+  /// No description provided for @homeTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Now write the first credit entry. It takes 3 taps.'**
+  String get homeTipBody;
+
+  /// No description provided for @homeTipSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Quick entry → type the amount → tap the name → tap You gave'**
+  String get homeTipSteps;
+
+  /// No description provided for @homeTipNoParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ledger is ready'**
+  String get homeTipNoParty;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
 }
 
 class _AppLocalizationsDelegate

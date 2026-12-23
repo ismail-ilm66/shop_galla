@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/domain/party_kind.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
 import '../features/reports/presentation/reports_screen.dart';
 import '../features/splash/splash_screen.dart';
+import '../shared/widgets/coming_soon_screen.dart';
 import 'app_shell.dart';
 import 'prefs.dart';
 
@@ -19,6 +21,16 @@ abstract final class Routes {
   static const cashBook = '/cash';
   static const reports = '/reports';
   static const more = '/more';
+  static const reminders = '/reminders';
+  static const voiceEntryPath = '/voice';
+  static const voiceEntry = voiceEntryPath;
+  static const partyPath = '/party/:id';
+  static const addPartyPath = '/add-party/:kind';
+  static const quickEntryPath = '/quick/:kind';
+
+  static String party(int id) => '/party/$id';
+  static String addParty(PartyKind kind) => '/add-party/${kind.name}';
+  static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -71,6 +83,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.onboarding,
         builder: (context, state) => const OnboardingFlow(),
       ),
+      for (final path in [
+        Routes.reminders,
+        Routes.voiceEntryPath,
+        Routes.partyPath,
+        Routes.addPartyPath,
+        Routes.quickEntryPath,
+      ])
+        GoRoute(
+          path: path,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => const ComingSoonScreen(),
+        ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [

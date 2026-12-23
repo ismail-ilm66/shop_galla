@@ -313,4 +313,168 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get add => 'যোগ করুন';
+
+  @override
+  String get myBusiness => 'আমার ব্যবসা';
+
+  @override
+  String get addBusiness => 'আরেকটি ব্যবসা যোগ করুন';
+
+  @override
+  String remindersToday(int count) {
+    return 'রিমাইন্ডার, আজ $count';
+  }
+
+  @override
+  String get youWillGet => 'আপনি পাবেন';
+
+  @override
+  String get youWillGive => 'আপনি দেবেন';
+
+  @override
+  String fromCustomers(int count) {
+    return '$count জন ক্রেতার কাছ থেকে';
+  }
+
+  @override
+  String toSuppliers(int count) {
+    return '$count জন সাপ্লায়ারকে';
+  }
+
+  @override
+  String overdue30(String amount) {
+    return '$amount ৩০+ দিন ধরে বাকি';
+  }
+
+  @override
+  String customersCount(int count) {
+    return 'ক্রেতা · $count';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    return 'সাপ্লায়ার · $count';
+  }
+
+  @override
+  String get searchCustomer => 'ক্রেতা বা ফোন খুঁজুন';
+
+  @override
+  String get searchSupplier => 'সাপ্লায়ার বা ফোন খুঁজুন';
+
+  @override
+  String get filterAndSort => 'ফিল্টার ও সাজান';
+
+  @override
+  String get sortRecent => 'সাম্প্রতিক';
+
+  @override
+  String get sortHighest => 'সবচেয়ে বেশি টাকা';
+
+  @override
+  String get sortName => 'নাম অ–ঁ';
+
+  @override
+  String get sortOldestDue => 'সবচেয়ে পুরনো তারিখ';
+
+  @override
+  String get filterAll => 'সব';
+
+  @override
+  String get filterAdvance => 'অগ্রিম';
+
+  @override
+  String get filterSettled => 'পরিষ্কার';
+
+  @override
+  String get sortBy => 'সাজান';
+
+  @override
+  String get show => 'দেখান';
+
+  @override
+  String get due => 'বাকি';
+
+  @override
+  String get toPay => 'দিতে হবে';
+
+  @override
+  String get advance => 'অগ্রিম';
+
+  @override
+  String get settled => 'পরিষ্কার';
+
+  @override
+  String lastGave(String amount) {
+    return 'দিলেন $amount';
+  }
+
+  @override
+  String lastGot(String amount) {
+    return 'পেলেন $amount';
+  }
+
+  @override
+  String lastBought(String amount) {
+    return 'কিনলেন $amount';
+  }
+
+  @override
+  String lastPaid(String amount) {
+    return 'দিলেন $amount';
+  }
+
+  @override
+  String get openingBalance => 'আগের বাকি';
+
+  @override
+  String get noEntriesYet => 'এখনও কোনো এন্ট্রি নেই';
+
+  @override
+  String daysAgo(int count) {
+    return '$count দিন আগে';
+  }
+
+  @override
+  String get quickEntry => 'দ্রুত এন্ট্রি';
+
+  @override
+  String get speakAnEntry => 'বলে লিখুন';
+
+  @override
+  String get addCustomer => 'ক্রেতা যোগ করুন';
+
+  @override
+  String get addSupplier => 'সাপ্লায়ার যোগ করুন';
+
+  @override
+  String get noCustomersYet => 'এখনও কোনো ক্রেতা নেই';
+
+  @override
+  String get noSuppliersYet => 'এখনও কোনো সাপ্লায়ার নেই';
+
+  @override
+  String get noMatches => 'খোঁজে কিছু পাওয়া যায়নি';
+
+  @override
+  String get addFirstPartyHint =>
+      'যোগ করতে + চাপুন, বা দ্রুত এন্ট্রি ব্যবহার করুন।';
+
+  @override
+  String partyAdded(String name) {
+    return '$name যোগ হয়েছে';
+  }
+
+  @override
+  String get homeTipBody => 'এবার প্রথম বাকি লিখুন। মাত্র ৩ ট্যাপ।';
+
+  @override
+  String get homeTipSteps =>
+      'দ্রুত এন্ট্রি চাপুন → টাকা লিখুন → নাম চাপুন → আপনি দিলেন চাপুন';
+
+  @override
+  String get homeTipNoParty => 'আপনার খাতা তৈরি';
+
+  @override
+  String get gotIt => 'বুঝেছি';
 }

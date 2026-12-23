@@ -315,6 +315,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get add => 'Add';
+
+  @override
+  String get myBusiness => 'My business';
+
+  @override
+  String get addBusiness => 'Add another business';
+
+  @override
+  String remindersToday(int count) {
+    return 'Reminders, $count today';
+  }
+
+  @override
+  String get youWillGet => 'You\'ll get';
+
+  @override
+  String get youWillGive => 'You\'ll give';
+
+  @override
+  String fromCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'from $count customers',
+      one: 'from 1 customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toSuppliers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'to $count suppliers',
+      one: 'to 1 supplier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String overdue30(String amount) {
+    return '$amount overdue for 30+ days';
+  }
+
+  @override
+  String customersCount(int count) {
+    return 'Customers · $count';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    return 'Suppliers · $count';
+  }
+
+  @override
+  String get searchCustomer => 'Search customer or phone';
+
+  @override
+  String get searchSupplier => 'Search supplier or phone';
+
+  @override
+  String get filterAndSort => 'Filter and sort';
+
+  @override
+  String get sortRecent => 'Most recent';
+
+  @override
+  String get sortHighest => 'Highest amount';
+
+  @override
+  String get sortName => 'Name A–Z';
+
+  @override
+  String get sortOldestDue => 'Oldest due date';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterAdvance => 'Advance';
+
+  @override
+  String get filterSettled => 'Clear';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get show => 'Show';
+
+  @override
+  String get due => 'Due';
+
+  @override
+  String get toPay => 'To pay';
+
+  @override
+  String get advance => 'Advance';
+
+  @override
+  String get settled => 'Clear';
+
+  @override
+  String lastGave(String amount) {
+    return 'Gave $amount';
+  }
+
+  @override
+  String lastGot(String amount) {
+    return 'Got $amount';
+  }
+
+  @override
+  String lastBought(String amount) {
+    return 'Bought $amount';
+  }
+
+  @override
+  String lastPaid(String amount) {
+    return 'Paid $amount';
+  }
+
+  @override
+  String get openingBalance => 'Opening balance';
+
+  @override
+  String get noEntriesYet => 'No entries yet';
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickEntry => 'Quick entry';
+
+  @override
+  String get speakAnEntry => 'Speak an entry';
+
+  @override
+  String get addCustomer => 'Add customer';
+
+  @override
+  String get addSupplier => 'Add supplier';
+
+  @override
+  String get noCustomersYet => 'No customers yet';
+
+  @override
+  String get noSuppliersYet => 'No suppliers yet';
+
+  @override
+  String get noMatches => 'Nothing matches your search';
+
+  @override
+  String get addFirstPartyHint => 'Tap + to add one, or use Quick entry.';
+
+  @override
+  String partyAdded(String name) {
+    return '$name is added';
+  }
+
+  @override
+  String get homeTipBody =>
+      'Now write the first credit entry. It takes 3 taps.';
+
+  @override
+  String get homeTipSteps =>
+      'Tap Quick entry → type the amount → tap the name → tap You gave';
+
+  @override
+  String get homeTipNoParty => 'Your ledger is ready';
+
+  @override
+  String get gotIt => 'Got it';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -376,6 +558,12 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get scanPaperPage => 'Scan a page of your paper khata';
+
+  @override
+  String get homeTipBody => 'Now write the first udhaar. It takes 3 taps.';
+
+  @override
+  String get homeTipNoParty => 'Your khata is ready';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -437,6 +625,12 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get scanPaperPage => 'Scan a page of your paper khata';
+
+  @override
+  String get homeTipBody => 'Now write the first udhaar. It takes 3 taps.';
+
+  @override
+  String get homeTipNoParty => 'Your khata is ready';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -498,4 +692,10 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get scanPaperPage => 'Scan a page of your paper khata';
+
+  @override
+  String get homeTipBody => 'Now write the first udhaar. It takes 3 taps.';
+
+  @override
+  String get homeTipNoParty => 'Your khata is ready';
 }
