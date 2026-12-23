@@ -477,4 +477,72 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gotIt => 'বুঝেছি';
+
+  @override
+  String get editCustomer => 'ক্রেতা এডিট করুন';
+
+  @override
+  String get editSupplier => 'সাপ্লায়ার এডিট করুন';
+
+  @override
+  String get nameFillsItself => 'নাম ও নম্বর নিজেই ভরে যাবে';
+
+  @override
+  String get oldBalanceOptional => 'আগের বাকি (ঐচ্ছিক)';
+
+  @override
+  String get theyOweYou => 'উনি দেবেন';
+
+  @override
+  String get youOweThem => 'আপনি দেবেন';
+
+  @override
+  String get none => 'নেই';
+
+  @override
+  String get other => 'অন্য';
+
+  @override
+  String get limitWarnHint => 'এর বেশি দেওয়ার আগে গাল্লা সতর্ক করবে';
+
+  @override
+  String get tag => 'ট্যাগ';
+
+  @override
+  String get tagRegular => 'নিয়মিত';
+
+  @override
+  String get tagGoodPayer => 'ভালো পরিশোধকারী';
+
+  @override
+  String get tagLatePayer => 'দেরিতে পরিশোধকারী';
+
+  @override
+  String get saveCustomer => 'ক্রেতা সেভ করুন';
+
+  @override
+  String get saveSupplier => 'সাপ্লায়ার সেভ করুন';
+
+  @override
+  String get enterName => 'নাম লিখুন';
+
+  @override
+  String get amount => 'টাকার পরিমাণ';
+
+  @override
+  String get contactNoNumber => 'এই কন্টাক্টে কোনো ফোন নম্বর নেই';
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '$name আগে থেকেই তালিকায় আছে';
+  }
+
+  @override
+  String get addAnyway => 'তবুও যোগ করুন';
+
+  @override
+  String get discardChangesTitle => 'পরিবর্তন বাতিল করবেন?';
+
+  @override
+  String get discardChangesBody => 'যা লিখেছেন তা মুছে যাবে।';
 }

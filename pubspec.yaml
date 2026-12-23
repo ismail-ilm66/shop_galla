@@ -48,6 +48,7 @@ dependencies:
   meta: ^1.17.0
   collection: ^1.19.1
   flutter_native_splash: ^2.4.7
+  flutter_native_contact_picker: ^0.0.11
 
 dev_dependencies:
   flutter_test:

@@ -8,6 +8,7 @@ import '../features/cashbook/presentation/cash_book_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
+import '../features/parties/presentation/add_party_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
@@ -28,7 +29,10 @@ abstract final class Routes {
   static const addPartyPath = '/add-party/:kind';
   static const quickEntryPath = '/quick/:kind';
 
+  static const editPartyPath = '/party/:id/edit';
+
   static String party(int id) => '/party/$id';
+  static String editParty(int id) => '/party/$id/edit';
   static String addParty(PartyKind kind) => '/add-party/${kind.name}';
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
 }
@@ -87,7 +91,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         Routes.reminders,
         Routes.voiceEntryPath,
         Routes.partyPath,
-        Routes.addPartyPath,
         Routes.quickEntryPath,
       ])
         GoRoute(
@@ -95,6 +98,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           parentNavigatorKey: rootNavigatorKey,
           builder: (context, state) => const ComingSoonScreen(),
         ),
+      GoRoute(
+        path: Routes.addPartyPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => AddPartyScreen(
+          kind: PartyKind.values.byName(state.pathParameters['kind']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.editPartyPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => AddPartyScreen(
+          kind: PartyKind.customer,
+          editId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [

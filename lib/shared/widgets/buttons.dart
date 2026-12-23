@@ -45,6 +45,7 @@ class BigButton extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               child: Center(
+                heightFactor: 1,
                 child: subtitle == null
                     ? Row(
                         mainAxisSize: MainAxisSize.min,

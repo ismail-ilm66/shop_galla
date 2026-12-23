@@ -5,6 +5,7 @@ import '../../../../app/prefs.dart';
 import '../../../../app/providers.dart';
 import '../../../../core/domain/party_kind.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/platform/contact_picker.dart';
 import '../../../../core/region/phone.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_card.dart';
@@ -26,6 +27,23 @@ class CustomerStep extends ConsumerWidget {
       builder: (_) => const _QuickCustomerSheet(),
     );
     if (added ?? false) await onDone();
+  }
+
+  Future<void> _fromContacts(BuildContext context, WidgetRef ref) async {
+    final c = await ref.read(contactPickerProvider).pick();
+    if (c == null || c.name.isEmpty) return;
+    final prefs = ref.read(appPrefsProvider);
+    await ref
+        .read(shopRepositoryProvider)
+        .addParty(
+          businessId: prefs.businessId!,
+          kind: PartyKind.customer,
+          name: c.name,
+          phone: c.phone == null
+              ? null
+              : Phone.toE164(c.phone!, prefs.country.dialCode),
+        );
+    await onDone();
   }
 
   @override
@@ -53,8 +71,7 @@ class CustomerStep extends ConsumerWidget {
                 icon: Icons.contacts_rounded,
                 title: l10n.pickFromContacts,
                 subtitle: l10n.fastestWay,
-                // Native contact picker arrives with Add customer (M2.2).
-                onTap: () => _typeName(context, ref),
+                onTap: () => _fromContacts(context, ref),
               ),
               const Divider(indent: 72),
               OptionTile(

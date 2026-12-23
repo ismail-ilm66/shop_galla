@@ -243,5 +243,34 @@
   "homeTipBody": "Now write the first credit entry. It takes 3 taps.",
   "homeTipSteps": "Tap Quick entry → type the amount → tap the name → tap You gave",
   "homeTipNoParty": "Your ledger is ready",
-  "gotIt": "Got it"
+  "gotIt": "Got it",
+  "editCustomer": "Edit customer",
+  "editSupplier": "Edit supplier",
+  "nameFillsItself": "Name and number fill in by themselves",
+  "oldBalanceOptional": "Old balance (optional)",
+  "theyOweYou": "They owe you",
+  "youOweThem": "You owe them",
+  "none": "None",
+  "other": "Other",
+  "limitWarnHint": "Galla warns you before giving more than this",
+  "tag": "Tag",
+  "tagRegular": "Regular",
+  "tagGoodPayer": "Good payer",
+  "tagLatePayer": "Late payer",
+  "saveCustomer": "Save customer",
+  "saveSupplier": "Save supplier",
+  "enterName": "Enter a name",
+  "amount": "Amount",
+  "contactNoNumber": "This contact has no phone number",
+  "nameAlreadyExists": "{name} is already in your list",
+  "@nameAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAnyway": "Add anyway",
+  "discardChangesTitle": "Discard changes?",
+  "discardChangesBody": "What you typed will be lost."
 }

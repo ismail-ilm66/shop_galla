@@ -497,6 +497,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gotIt => 'Got it';
+
+  @override
+  String get editCustomer => 'Edit customer';
+
+  @override
+  String get editSupplier => 'Edit supplier';
+
+  @override
+  String get nameFillsItself => 'Name and number fill in by themselves';
+
+  @override
+  String get oldBalanceOptional => 'Old balance (optional)';
+
+  @override
+  String get theyOweYou => 'They owe you';
+
+  @override
+  String get youOweThem => 'You owe them';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get limitWarnHint => 'Galla warns you before giving more than this';
+
+  @override
+  String get tag => 'Tag';
+
+  @override
+  String get tagRegular => 'Regular';
+
+  @override
+  String get tagGoodPayer => 'Good payer';
+
+  @override
+  String get tagLatePayer => 'Late payer';
+
+  @override
+  String get saveCustomer => 'Save customer';
+
+  @override
+  String get saveSupplier => 'Save supplier';
+
+  @override
+  String get enterName => 'Enter a name';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get contactNoNumber => 'This contact has no phone number';
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '$name is already in your list';
+  }
+
+  @override
+  String get addAnyway => 'Add anyway';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesBody => 'What you typed will be lost.';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

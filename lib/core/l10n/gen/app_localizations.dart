@@ -980,6 +980,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get gotIt;
+
+  /// No description provided for @editCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer'**
+  String get editCustomer;
+
+  /// No description provided for @editSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supplier'**
+  String get editSupplier;
+
+  /// No description provided for @nameFillsItself.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and number fill in by themselves'**
+  String get nameFillsItself;
+
+  /// No description provided for @oldBalanceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Old balance (optional)'**
+  String get oldBalanceOptional;
+
+  /// No description provided for @theyOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'They owe you'**
+  String get theyOweYou;
+
+  /// No description provided for @youOweThem.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe them'**
+  String get youOweThem;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @limitWarnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla warns you before giving more than this'**
+  String get limitWarnHint;
+
+  /// No description provided for @tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get tag;
+
+  /// No description provided for @tagRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get tagRegular;
+
+  /// No description provided for @tagGoodPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Good payer'**
+  String get tagGoodPayer;
+
+  /// No description provided for @tagLatePayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Late payer'**
+  String get tagLatePayer;
+
+  /// No description provided for @saveCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Save customer'**
+  String get saveCustomer;
+
+  /// No description provided for @saveSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Save supplier'**
+  String get saveSupplier;
+
+  /// No description provided for @enterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get enterName;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @contactNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact has no phone number'**
+  String get contactNoNumber;
+
+  /// No description provided for @nameAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already in your list'**
+  String nameAlreadyExists(String name);
+
+  /// No description provided for @addAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get addAnyway;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed will be lost.'**
+  String get discardChangesBody;
 }
 
 class _AppLocalizationsDelegate

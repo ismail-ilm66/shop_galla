@@ -476,4 +476,73 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get gotIt => 'سمجھ گیا';
+
+  @override
+  String get editCustomer => 'گاہک تبدیل کریں';
+
+  @override
+  String get editSupplier => 'سپلائر تبدیل کریں';
+
+  @override
+  String get nameFillsItself => 'نام اور نمبر خود بھر جائیں گے';
+
+  @override
+  String get oldBalanceOptional => 'پرانا بیلنس (اختیاری)';
+
+  @override
+  String get theyOweYou => 'انہوں نے دینا ہے';
+
+  @override
+  String get youOweThem => 'آپ نے دینا ہے';
+
+  @override
+  String get none => 'کوئی نہیں';
+
+  @override
+  String get other => 'دیگر';
+
+  @override
+  String get limitWarnHint =>
+      'اس سے زیادہ دینے سے پہلے گلہ آپ کو خبردار کرے گا';
+
+  @override
+  String get tag => 'ٹیگ';
+
+  @override
+  String get tagRegular => 'مستقل';
+
+  @override
+  String get tagGoodPayer => 'وقت پر دینے والا';
+
+  @override
+  String get tagLatePayer => 'دیر سے دینے والا';
+
+  @override
+  String get saveCustomer => 'گاہک محفوظ کریں';
+
+  @override
+  String get saveSupplier => 'سپلائر محفوظ کریں';
+
+  @override
+  String get enterName => 'نام لکھیں';
+
+  @override
+  String get amount => 'رقم';
+
+  @override
+  String get contactNoNumber => 'اس رابطے کا کوئی فون نمبر نہیں';
+
+  @override
+  String nameAlreadyExists(String name) {
+    return '$name پہلے سے فہرست میں ہے';
+  }
+
+  @override
+  String get addAnyway => 'پھر بھی شامل کریں';
+
+  @override
+  String get discardChangesTitle => 'تبدیلیاں ختم کر دیں؟';
+
+  @override
+  String get discardChangesBody => 'جو آپ نے لکھا وہ ختم ہو جائے گا۔';
 }
