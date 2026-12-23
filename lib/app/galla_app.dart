@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/l10n/l10n.dart';
+import '../core/theme/app_theme.dart';
+import 'prefs.dart';
+import 'router.dart';
+
+class GallaApp extends ConsumerWidget {
+  const GallaApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    final language = ref.watch(appPrefsProvider.select((p) => p.language));
+    final country = ref.watch(appPrefsProvider.select((p) => p.country));
+    return MaterialApp.router(
+      onGenerateTitle: (context) => context.l10n.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      locale: language.localeFor(country),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: router,
+      builder: (context, child) => TextScaleClamp(child: child!),
+    );
+  }
+}

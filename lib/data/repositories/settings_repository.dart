@@ -1,4 +1,3 @@
-
 import '../db/app_database.dart';
 
 /// Key / value settings stored in the database (travel with backups).

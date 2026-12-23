@@ -1,0 +1,83 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/l10n/l10n.dart';
+import '../core/region/country.dart';
+import '../data/db/app_database.dart';
+import 'providers.dart';
+
+/// Setting keys (stored in the `settings` table).
+abstract final class PrefKeys {
+  static const onboarded = 'onboarded';
+  static const businessId = 'businessId';
+  static const language = 'language';
+  static const country = 'country';
+  static const firstUseAt = 'firstUseAt';
+  static const homeTipShown = 'homeTipShown';
+  static const sounds = 'sounds';
+}
+
+/// Typed, synchronous view of the settings table.
+@immutable
+class AppPrefs {
+  const AppPrefs(this.raw);
+
+  final Map<String, String> raw;
+
+  bool get onboarded => raw[PrefKeys.onboarded] == 'true';
+  int? get businessId => int.tryParse(raw[PrefKeys.businessId] ?? '');
+  AppLanguage get language => AppLanguage.fromCode(raw[PrefKeys.language]);
+  Country get country => Country.of(raw[PrefKeys.country] ?? 'PK');
+  bool get hasCountry => raw[PrefKeys.country] != null;
+  bool flag(String key) => raw[key] == 'true';
+  String? operator [](String key) => raw[key];
+}
+
+/// Settings loaded before the first frame (overridden in bootstrap).
+final initialPrefsProvider = Provider<Map<String, String>>((ref) => const {});
+
+class AppPrefsNotifier extends Notifier<AppPrefs> {
+  StreamSubscription<Map<String, String>>? _sub;
+
+  @override
+  AppPrefs build() {
+    final repo = ref.watch(settingsRepositoryProvider);
+    _sub = repo.watchAll().listen((m) => state = AppPrefs(m));
+    ref.onDispose(() => _sub?.cancel());
+    return AppPrefs(ref.read(initialPrefsProvider));
+  }
+
+  Future<void> set(String key, String? value) async {
+    final next = Map<String, String>.of(state.raw);
+    if (value == null) {
+      next.remove(key);
+    } else {
+      next[key] = value;
+    }
+    state = AppPrefs(next);
+    await ref.read(settingsRepositoryProvider).set(key, value);
+  }
+
+  Future<void> setFlag(String key, bool on) => set(key, on ? 'true' : 'false');
+}
+
+final appPrefsProvider = NotifierProvider<AppPrefsNotifier, AppPrefs>(
+  AppPrefsNotifier.new,
+);
+
+/// The business the user is working in (Home switcher).
+final currentBusinessProvider = StreamProvider<Business?>((ref) {
+  final id = ref.watch(appPrefsProvider.select((p) => p.businessId));
+  if (id == null) return Stream.value(null);
+  final db = ref.watch(databaseProvider);
+  return (db.select(
+    db.businesses,
+  )..where((b) => b.id.equals(id))).watchSingleOrNull();
+});
+
+/// Current business id; most screens are scoped by it.
+final businessIdProvider = Provider<int>(
+  (ref) => ref.watch(appPrefsProvider.select((p) => p.businessId)) ?? 0,
+);

@@ -1,10 +1,42 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shop_galla/main.dart';
+import 'package:shop_galla/features/khata/presentation/khata_screen.dart';
+import 'package:shop_galla/features/splash/splash_screen.dart';
+
+import 'helpers/harness.dart';
 
 void main() {
-  testWidgets('app boots', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: GallaApp()));
-    expect(find.text('Galla'), findsOneWidget);
+  testWidgets('splash shows SWTNOA, then onboarding on first launch', (
+    tester,
+  ) async {
+    final h = await Harness.pumpNew(tester, onboarded: false);
+    await tester.pumpWidget(h.app());
+    await tester.pump();
+    expect(find.text('SWTNOA'), findsOneWidget);
+    expect(find.byType(SplashScreen), findsOneWidget);
+    await tester.pump(SplashScreen.duration);
+    await tester.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.byType(KhataScreen), findsNothing);
+    await h.dispose(tester);
+  });
+
+  testWidgets('back: other tab → Khata; Khata asks before exit', (
+    tester,
+  ) async {
+    final h = await Harness.pumpNew(tester);
+    await h.start(tester);
+    expect(find.byType(KhataScreen), findsOneWidget);
+    await tester.tap(find.text('Reports'));
+    await tester.pumpAndSettle();
+    expect(find.byType(KhataScreen), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(KhataScreen), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.text('Press back again to exit'), findsOneWidget);
+    await h.dispose(tester);
   });
 }

@@ -1,0 +1,115 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/cashbook/presentation/cash_book_screen.dart';
+import '../features/khata/presentation/khata_screen.dart';
+import '../features/more/presentation/more_screen.dart';
+import '../features/onboarding/presentation/onboarding_flow.dart';
+import '../features/reports/presentation/reports_screen.dart';
+import '../features/splash/splash_screen.dart';
+import 'app_shell.dart';
+import 'prefs.dart';
+
+abstract final class Routes {
+  static const splash = '/splash';
+  static const onboarding = '/welcome';
+  static const khata = '/khata';
+  static const cashBook = '/cash';
+  static const reports = '/reports';
+  static const more = '/more';
+}
+
+final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Re-runs redirects when onboarding finishes or the splash is done.
+class _RouterRefresh extends ChangeNotifier {
+  bool splashDone = false;
+
+  void notify() => notifyListeners();
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = _RouterRefresh();
+  ref.listen(
+    appPrefsProvider.select((p) => p.onboarded),
+    (_, _) => refresh.notify(),
+  );
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    debugLogDiagnostics: kDebugMode,
+    redirect: (context, state) {
+      final loc = state.matchedLocation;
+      if (!refresh.splashDone) {
+        return loc == Routes.splash ? null : Routes.splash;
+      }
+      final onboarded = ref.read(appPrefsProvider).onboarded;
+      if (!onboarded) {
+        return loc.startsWith(Routes.onboarding) ? null : Routes.onboarding;
+      }
+      if (loc == Routes.splash || loc.startsWith(Routes.onboarding)) {
+        return Routes.khata;
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: Routes.splash,
+        builder: (context, state) => SplashScreen(
+          onDone: () {
+            refresh.splashDone = true;
+            refresh.notify();
+          },
+        ),
+      ),
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) => const OnboardingFlow(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.khata,
+                builder: (context, state) => const KhataScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.cashBook,
+                builder: (context, state) => const CashBookScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.reports,
+                builder: (context, state) => const ReportsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.more,
+                builder: (context, state) => const MoreScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});
