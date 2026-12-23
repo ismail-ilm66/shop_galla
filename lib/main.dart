@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/theme/app_theme.dart';
+
 void main() {
   runApp(const ProviderScope(child: GallaApp()));
 }
@@ -10,9 +12,11 @@ class GallaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Galla',
-      home: Scaffold(body: Center(child: Text('Galla'))),
+      theme: AppTheme.light(),
+      builder: (context, child) => TextScaleClamp(child: child!),
+      home: const Scaffold(body: Center(child: Text('Galla'))),
     );
   }
 }
