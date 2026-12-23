@@ -13,6 +13,11 @@ void main() {
     await tester.pump();
     expect(find.text('SWTNOA'), findsOneWidget);
     expect(find.byType(SplashScreen), findsOneWidget);
+    // Centred on screen (a shrink-wrapped column once sat at the left).
+    final screenMid =
+        tester.view.physicalSize.width / tester.view.devicePixelRatio / 2;
+    expect(tester.getCenter(find.text('SWTNOA')).dx, closeTo(screenMid, 1));
+    expect(tester.getCenter(find.text('Galla')).dx, closeTo(screenMid, 1));
     await tester.pump(SplashScreen.duration);
     await tester.pumpAndSettle();
     expect(find.byType(SplashScreen), findsNothing);

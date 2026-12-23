@@ -804,4 +804,114 @@ class AppLocalizationsUr extends AppLocalizations {
   String reminderMessage(String name, String shop, String amount) {
     return 'السلام علیکم $name، $shop پر آپ کا بقایا $amount ہے۔ مہربانی کر کے جلد ادا کر دیں۔ شکریہ۔';
   }
+
+  @override
+  String get quickEntryHint => 'رقم ← کون ← دیا یا ملا';
+
+  @override
+  String toName(String name) {
+    return '$name کو';
+  }
+
+  @override
+  String get recentCustomers => 'حالیہ گاہک';
+
+  @override
+  String get recentSuppliers => 'حالیہ سپلائر';
+
+  @override
+  String get newParty => 'نیا';
+
+  @override
+  String get findOrAdd => 'تلاش یا شامل';
+
+  @override
+  String get note => 'نوٹ';
+
+  @override
+  String get pickAName => 'پہلے نام چنیں';
+
+  @override
+  String addNamed(String name) {
+    return '\"$name\" شامل کریں';
+  }
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · ادھار';
+  }
+
+  @override
+  String amountPayment(String amount) {
+    return '$amount · ادائیگی';
+  }
+
+  @override
+  String amountPurchase(String amount) {
+    return '$amount · خریداری';
+  }
+
+  @override
+  String get purchaseSaved => 'خریداری محفوظ';
+
+  @override
+  String get paymentReceived => 'ادائیگی مل گئی!';
+
+  @override
+  String get paymentSaved => 'ادائیگی محفوظ';
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount $name کے کھاتے میں لکھ دیا';
+  }
+
+  @override
+  String partyPaidAmount(String name, String amount) {
+    return '$name نے $amount ادا کیے';
+  }
+
+  @override
+  String youPaidAmount(String name, String amount) {
+    return 'آپ نے $name کو $amount ادا کیے';
+  }
+
+  @override
+  String get balanceLeft => 'باقی بیلنس';
+
+  @override
+  String get pleasePayBy => 'ادائیگی کی تاریخ';
+
+  @override
+  String get addedTo => 'جمع ہوا';
+
+  @override
+  String get takenFrom => 'یہاں سے ادا';
+
+  @override
+  String sendSlipTo(String name) {
+    return '$name کو واٹس ایپ پر پرچی بھیجیں';
+  }
+
+  @override
+  String get sendThankYouSlip => 'شکریہ کی پرچی بھیجیں';
+
+  @override
+  String get addAnother => 'ایک اور';
+
+  @override
+  String get closesByItself =>
+      '3 سیکنڈ میں خود بند ہو گا · آگے بڑھنے کے لیے کہیں بھی دبائیں';
+
+  @override
+  String amountSaved(String amount) {
+    return '✓ $amount محفوظ';
+  }
+
+  @override
+  String get entryRemoved => 'اندراج ہٹا دیا';
+
+  @override
+  String slipText(String shop, String what, String amount, String balance) {
+    return '$shop: $what $amount۔ بیلنس: $balance۔';
+  }
 }

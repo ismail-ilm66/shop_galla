@@ -824,6 +824,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String reminderMessage(String name, String shop, String amount) {
     return 'Hello $name, your balance at $shop is $amount. Please pay when you can. Thank you.';
   }
+
+  @override
+  String get quickEntryHint => 'Amount → who → Gave or Got';
+
+  @override
+  String toName(String name) {
+    return 'to $name';
+  }
+
+  @override
+  String get recentCustomers => 'RECENT CUSTOMERS';
+
+  @override
+  String get recentSuppliers => 'RECENT SUPPLIERS';
+
+  @override
+  String get newParty => 'New';
+
+  @override
+  String get findOrAdd => 'Find or add';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get pickAName => 'Tap a name first';
+
+  @override
+  String addNamed(String name) {
+    return 'Add \"$name\"';
+  }
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · credit';
+  }
+
+  @override
+  String amountPayment(String amount) {
+    return '$amount · payment';
+  }
+
+  @override
+  String amountPurchase(String amount) {
+    return '$amount · purchase';
+  }
+
+  @override
+  String get purchaseSaved => 'Purchase saved';
+
+  @override
+  String get paymentReceived => 'Payment received!';
+
+  @override
+  String get paymentSaved => 'Payment saved';
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount written in $name\'s ledger';
+  }
+
+  @override
+  String partyPaidAmount(String name, String amount) {
+    return '$name paid $amount';
+  }
+
+  @override
+  String youPaidAmount(String name, String amount) {
+    return 'You paid $amount to $name';
+  }
+
+  @override
+  String get balanceLeft => 'Balance left';
+
+  @override
+  String get pleasePayBy => 'Please pay by';
+
+  @override
+  String get addedTo => 'Added to';
+
+  @override
+  String get takenFrom => 'Paid from';
+
+  @override
+  String sendSlipTo(String name) {
+    return 'Send slip to $name on WhatsApp';
+  }
+
+  @override
+  String get sendThankYouSlip => 'Send thank-you slip';
+
+  @override
+  String get addAnother => 'Add another';
+
+  @override
+  String get closesByItself =>
+      'Closes by itself in 3 s · tap anywhere to continue';
+
+  @override
+  String amountSaved(String amount) {
+    return '✓ $amount saved';
+  }
+
+  @override
+  String get entryRemoved => 'Entry removed';
+
+  @override
+  String slipText(String shop, String what, String amount, String balance) {
+    return '$shop: $what $amount. Balance: $balance.';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -894,6 +1004,16 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get boughtMaal => 'Bought maal';
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · udhaar';
+  }
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount written in $name\'s khata';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -964,6 +1084,16 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get boughtMaal => 'Bought maal';
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · udhaar';
+  }
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount written in $name\'s khata';
+  }
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -1034,4 +1164,14 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get boughtMaal => 'Bought maal';
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · udhaar';
+  }
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount written in $name\'s khata';
+  }
 }

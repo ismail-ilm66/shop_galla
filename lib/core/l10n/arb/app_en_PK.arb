@@ -19,5 +19,7 @@
   "scanPaperPage": "Scan a page of your paper khata",
   "homeTipBody": "Now write the first udhaar. It takes 3 taps.",
   "homeTipNoParty": "Your khata is ready",
-  "boughtMaal": "Bought maal"
+  "boughtMaal": "Bought maal",
+  "amountUdhaar": "{amount} · udhaar",
+  "writtenInLedger": "{amount} written in {name}'s khata"
 }

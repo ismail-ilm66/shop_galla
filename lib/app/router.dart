@@ -6,7 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../core/domain/party_kind.dart';
 import '../data/db/enums.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
+import '../features/entries/application/saved_entry.dart';
 import '../features/entries/presentation/add_entry_screen.dart';
+import '../features/entries/presentation/quick_entry_screen.dart';
+import '../features/entries/presentation/success_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
@@ -35,6 +38,7 @@ abstract final class Routes {
   static const editPartyPath = '/party/:id/edit';
   static const addEntryPath = '/party/:id/add/:kind';
   static const entryPath = '/entry/:id';
+  static const saved = '/saved';
 
   static String party(int id) => '/party/$id';
   static String editParty(int id) => '/party/$id/edit';
@@ -98,7 +102,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final path in [
         Routes.reminders,
         Routes.voiceEntryPath,
-        Routes.quickEntryPath,
         Routes.entryPath,
       ])
         GoRoute(
@@ -111,6 +114,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) =>
             LedgerScreen(partyId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.quickEntryPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => QuickEntryScreen(
+          kind: PartyKind.values.byName(state.pathParameters['kind']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.saved,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => switch (state.extra) {
+          final SavedEntry s => SuccessScreen(saved: s),
+          // Rebuilt without its data (process restart): nothing to show.
+          _ => const ComingSoonScreen(),
+        },
       ),
       GoRoute(
         path: Routes.addEntryPath,

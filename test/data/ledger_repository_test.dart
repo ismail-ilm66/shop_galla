@@ -96,6 +96,27 @@ void main() {
     expect(p.lastEntryAt, DateTime(2026, 12, 22));
   });
 
+  test('undo right after saving removes the entry for good', () async {
+    final imran = await shop.addParty(
+      businessId: biz,
+      kind: PartyKind.customer,
+      name: 'Imran Butt',
+    );
+    final id = await ledger.addEntry(
+      draft(EntryKind.got, 50000, party: imran, account: cash),
+    );
+    expect(await partyBalance(imran), -50000);
+    expect(await accountBalance(cash), 50000);
+    await ledger.discardNew(id);
+    expect(await partyBalance(imran), 0);
+    expect(await accountBalance(cash), 0);
+    expect(await db.select(db.entries).get(), isEmpty);
+    final p = await (db.select(
+      db.parties,
+    )..where((x) => x.id.equals(imran))).getSingle();
+    expect(p.lastEntryAt, isNull);
+  });
+
   test('due date clears when the khata is clear', () async {
     final s = await shop.addParty(
       businessId: biz,

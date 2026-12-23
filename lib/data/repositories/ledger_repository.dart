@@ -148,6 +148,17 @@ class LedgerRepository {
     return [for (final e in group) e.id];
   });
 
+  /// Undo right after saving: reverses and removes a new entry for good
+  /// (it never reaches Trash, and it has no history yet).
+  Future<void> discardNew(int id) => db.transaction(() async {
+    final e = await _entry(id);
+    if (e.deletedAt == null) await _apply(e, -1);
+    await (db.delete(db.entryItems)..where((i) => i.entryId.equals(id))).go();
+    await (db.delete(db.entryHistory)..where((h) => h.entryId.equals(id))).go();
+    await (db.delete(db.entries)..where((x) => x.id.equals(id))).go();
+    await _refreshParty(e.partyId);
+  });
+
   /// Brings entries back from Trash (Undo or Restore).
   Future<void> restoreEntries(Iterable<int> ids) => db.transaction(() async {
     final all = <int>{};

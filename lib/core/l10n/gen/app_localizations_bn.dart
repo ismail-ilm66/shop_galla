@@ -804,4 +804,114 @@ class AppLocalizationsBn extends AppLocalizations {
   String reminderMessage(String name, String shop, String amount) {
     return 'নমস্কার $name, $shop-এ আপনার বাকি $amount। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন। ধন্যবাদ।';
   }
+
+  @override
+  String get quickEntryHint => 'টাকা → কে → দিলেন বা পেলেন';
+
+  @override
+  String toName(String name) {
+    return '$name-কে';
+  }
+
+  @override
+  String get recentCustomers => 'সাম্প্রতিক ক্রেতা';
+
+  @override
+  String get recentSuppliers => 'সাম্প্রতিক সাপ্লায়ার';
+
+  @override
+  String get newParty => 'নতুন';
+
+  @override
+  String get findOrAdd => 'খুঁজুন বা যোগ';
+
+  @override
+  String get note => 'নোট';
+
+  @override
+  String get pickAName => 'আগে নাম বাছুন';
+
+  @override
+  String addNamed(String name) {
+    return '\"$name\" যোগ করুন';
+  }
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · বাকি';
+  }
+
+  @override
+  String amountPayment(String amount) {
+    return '$amount · পেমেন্ট';
+  }
+
+  @override
+  String amountPurchase(String amount) {
+    return '$amount · কেনা';
+  }
+
+  @override
+  String get purchaseSaved => 'কেনা সেভ হয়েছে';
+
+  @override
+  String get paymentReceived => 'পেমেন্ট পাওয়া গেছে!';
+
+  @override
+  String get paymentSaved => 'পেমেন্ট সেভ হয়েছে';
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount $name-এর খাতায় লেখা হয়েছে';
+  }
+
+  @override
+  String partyPaidAmount(String name, String amount) {
+    return '$name $amount দিলেন';
+  }
+
+  @override
+  String youPaidAmount(String name, String amount) {
+    return 'আপনি $name-কে $amount দিলেন';
+  }
+
+  @override
+  String get balanceLeft => 'বাকি ব্যালেন্স';
+
+  @override
+  String get pleasePayBy => 'পরিশোধের তারিখ';
+
+  @override
+  String get addedTo => 'জমা হলো';
+
+  @override
+  String get takenFrom => 'এখান থেকে দেওয়া';
+
+  @override
+  String sendSlipTo(String name) {
+    return '$name-কে হোয়াটসঅ্যাপে স্লিপ পাঠান';
+  }
+
+  @override
+  String get sendThankYouSlip => 'ধন্যবাদ স্লিপ পাঠান';
+
+  @override
+  String get addAnother => 'আরও একটি';
+
+  @override
+  String get closesByItself =>
+      '৩ সেকেন্ডে নিজেই বন্ধ হবে · এগোতে যেকোনো জায়গায় চাপুন';
+
+  @override
+  String amountSaved(String amount) {
+    return '✓ $amount সেভ';
+  }
+
+  @override
+  String get entryRemoved => 'এন্ট্রি সরানো হয়েছে';
+
+  @override
+  String slipText(String shop, String what, String amount, String balance) {
+    return '$shop: $what $amount। ব্যালেন্স: $balance।';
+  }
 }

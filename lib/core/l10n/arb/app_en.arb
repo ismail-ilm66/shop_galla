@@ -507,5 +507,129 @@
         "type": "String"
       }
     }
+  },
+  "quickEntryHint": "Amount → who → Gave or Got",
+  "toName": "to {name}",
+  "@toName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recentCustomers": "RECENT CUSTOMERS",
+  "recentSuppliers": "RECENT SUPPLIERS",
+  "newParty": "New",
+  "findOrAdd": "Find or add",
+  "note": "Note",
+  "pickAName": "Tap a name first",
+  "addNamed": "Add \"{name}\"",
+  "@addNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "amountUdhaar": "{amount} · credit",
+  "@amountUdhaar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountPayment": "{amount} · payment",
+  "@amountPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountPurchase": "{amount} · purchase",
+  "@amountPurchase": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseSaved": "Purchase saved",
+  "paymentReceived": "Payment received!",
+  "paymentSaved": "Payment saved",
+  "writtenInLedger": "{amount} written in {name}'s ledger",
+  "@writtenInLedger": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partyPaidAmount": "{name} paid {amount}",
+  "@partyPaidAmount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "youPaidAmount": "You paid {amount} to {name}",
+  "@youPaidAmount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceLeft": "Balance left",
+  "pleasePayBy": "Please pay by",
+  "addedTo": "Added to",
+  "takenFrom": "Paid from",
+  "sendSlipTo": "Send slip to {name} on WhatsApp",
+  "@sendSlipTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendThankYouSlip": "Send thank-you slip",
+  "addAnother": "Add another",
+  "closesByItself": "Closes by itself in 3 s · tap anywhere to continue",
+  "amountSaved": "✓ {amount} saved",
+  "@amountSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "entryRemoved": "Entry removed",
+  "slipText": "{shop}: {what} {amount}. Balance: {balance}.",
+  "@slipText": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
   }
 }

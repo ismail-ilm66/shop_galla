@@ -52,10 +52,9 @@ Future<(Harness, int)> openAddEntry(
 }
 
 Future<void> saveAndSettle(WidgetTester tester, Harness h) async {
-  await tester.runAsync(() async {
-    await tester.tap(find.byKey(const Key('saveEntryButton')));
-    await Future<void>.delayed(const Duration(milliseconds: 150));
-  });
+  await Harness.tapAndSettle(tester, find.byKey(const Key('saveEntryButton')));
+  // Success screen, then it closes by itself after 3 s.
+  await tester.pump(const Duration(seconds: 4));
   await tester.pumpAndSettle();
 }
 

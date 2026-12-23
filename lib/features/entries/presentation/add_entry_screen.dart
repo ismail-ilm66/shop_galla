@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/formatters.dart';
 import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
+import '../../../app/router.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/calculator.dart';
@@ -24,6 +25,7 @@ import '../../../shared/widgets/toast.dart';
 import '../../accounts/application/accounts_providers.dart';
 import '../../parties/application/party_providers.dart';
 import '../application/entry_rules.dart';
+import '../application/saved_entry.dart';
 import 'over_limit_sheet.dart';
 
 /// Add entry (detailed, brief §7.1 #3): amount with + − × =, items/note,
@@ -175,8 +177,9 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
         ? (_accountId ?? _defaultAccount(accounts)?.id)
         : null;
     final note = _note.text.trim();
+    final int id;
     try {
-      await ref
+      id = await ref
           .read(ledgerRepositoryProvider)
           .addEntry(
             EntryDraft(
@@ -195,10 +198,15 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
       if (mounted) setState(() => _saving = false);
       rethrow;
     }
+    final saved = await SavedEntry.load(
+      ref.read(databaseProvider),
+      id,
+      againLocation: Routes.addEntry(party.id, _kind),
+    );
     if (!mounted) return;
-    // The success screen (brief §7.9) replaces this toast.
-    showToast(context, l10n.entrySaved);
-    context.pop(true);
+    // The form is replaced, so Back from the success screen never
+    // re-opens it with the old amount (brief §7.12).
+    context.pushReplacement(Routes.saved, extra: saved);
   }
 
   Future<void> _askToPay(Party party) async {

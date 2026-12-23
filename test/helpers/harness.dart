@@ -72,6 +72,26 @@ class Harness {
   Future<T> run<T>(WidgetTester tester, Future<T> Function() body) async =>
       (await tester.runAsync(body)) as T;
 
+  /// Lets chained real database work (save → read back → navigate) finish:
+  /// alternates real-async waits with frames.
+  static Future<void> settle(WidgetTester tester, {int rounds = 4}) async {
+    for (var i = 0; i < rounds; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 40)),
+      );
+      await tester.pump();
+    }
+  }
+
+  /// Taps with real async so the handler's database work can run.
+  static Future<void> tapAndSettle(WidgetTester tester, Finder f) async {
+    await tester.runAsync(() async {
+      await tester.tap(f);
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+    });
+    await settle(tester);
+  }
+
   Future<void> dispose(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
     await tester.runAsync(db.close);

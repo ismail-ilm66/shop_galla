@@ -805,4 +805,114 @@ class AppLocalizationsHi extends AppLocalizations {
   String reminderMessage(String name, String shop, String amount) {
     return 'नमस्ते $name, $shop पर आपका बकाया $amount है। कृपया जल्द चुका दें। धन्यवाद।';
   }
+
+  @override
+  String get quickEntryHint => 'रकम → कौन → दिया या मिला';
+
+  @override
+  String toName(String name) {
+    return '$name को';
+  }
+
+  @override
+  String get recentCustomers => 'हाल के ग्राहक';
+
+  @override
+  String get recentSuppliers => 'हाल के सप्लायर';
+
+  @override
+  String get newParty => 'नया';
+
+  @override
+  String get findOrAdd => 'खोजें या जोड़ें';
+
+  @override
+  String get note => 'नोट';
+
+  @override
+  String get pickAName => 'पहले नाम चुनें';
+
+  @override
+  String addNamed(String name) {
+    return '\"$name\" जोड़ें';
+  }
+
+  @override
+  String amountUdhaar(String amount) {
+    return '$amount · उधार';
+  }
+
+  @override
+  String amountPayment(String amount) {
+    return '$amount · भुगतान';
+  }
+
+  @override
+  String amountPurchase(String amount) {
+    return '$amount · खरीद';
+  }
+
+  @override
+  String get purchaseSaved => 'खरीद सेव हुई';
+
+  @override
+  String get paymentReceived => 'भुगतान मिल गया!';
+
+  @override
+  String get paymentSaved => 'भुगतान सेव हुआ';
+
+  @override
+  String writtenInLedger(String amount, String name) {
+    return '$amount $name के खाते में लिखा';
+  }
+
+  @override
+  String partyPaidAmount(String name, String amount) {
+    return '$name ने $amount दिए';
+  }
+
+  @override
+  String youPaidAmount(String name, String amount) {
+    return 'आपने $name को $amount दिए';
+  }
+
+  @override
+  String get balanceLeft => 'बाकी बैलेंस';
+
+  @override
+  String get pleasePayBy => 'चुकाने की तारीख़';
+
+  @override
+  String get addedTo => 'जमा हुआ';
+
+  @override
+  String get takenFrom => 'यहाँ से दिया';
+
+  @override
+  String sendSlipTo(String name) {
+    return '$name को व्हाट्सऐप पर पर्ची भेजें';
+  }
+
+  @override
+  String get sendThankYouSlip => 'धन्यवाद पर्ची भेजें';
+
+  @override
+  String get addAnother => 'एक और';
+
+  @override
+  String get closesByItself =>
+      '3 सेकंड में अपने आप बंद होगा · आगे बढ़ने के लिए कहीं भी दबाएँ';
+
+  @override
+  String amountSaved(String amount) {
+    return '✓ $amount सेव';
+  }
+
+  @override
+  String get entryRemoved => 'एंट्री हटा दी';
+
+  @override
+  String slipText(String shop, String what, String amount, String balance) {
+    return '$shop: $what $amount। बैलेंस: $balance।';
+  }
 }

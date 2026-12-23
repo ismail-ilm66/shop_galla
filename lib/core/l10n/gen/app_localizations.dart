@@ -1520,6 +1520,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hello {name}, your balance at {shop} is {amount}. Please pay when you can. Thank you.'**
   String reminderMessage(String name, String shop, String amount);
+
+  /// No description provided for @quickEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount → who → Gave or Got'**
+  String get quickEntryHint;
+
+  /// No description provided for @toName.
+  ///
+  /// In en, this message translates to:
+  /// **'to {name}'**
+  String toName(String name);
+
+  /// No description provided for @recentCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'RECENT CUSTOMERS'**
+  String get recentCustomers;
+
+  /// No description provided for @recentSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'RECENT SUPPLIERS'**
+  String get recentSuppliers;
+
+  /// No description provided for @newParty.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newParty;
+
+  /// No description provided for @findOrAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Find or add'**
+  String get findOrAdd;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @pickAName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a name first'**
+  String get pickAName;
+
+  /// No description provided for @addNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{name}\"'**
+  String addNamed(String name);
+
+  /// No description provided for @amountUdhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · credit'**
+  String amountUdhaar(String amount);
+
+  /// No description provided for @amountPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · payment'**
+  String amountPayment(String amount);
+
+  /// No description provided for @amountPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · purchase'**
+  String amountPurchase(String amount);
+
+  /// No description provided for @purchaseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase saved'**
+  String get purchaseSaved;
+
+  /// No description provided for @paymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received!'**
+  String get paymentReceived;
+
+  /// No description provided for @paymentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved'**
+  String get paymentSaved;
+
+  /// No description provided for @writtenInLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} written in {name}\'s ledger'**
+  String writtenInLedger(String amount, String name);
+
+  /// No description provided for @partyPaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount}'**
+  String partyPaidAmount(String name, String amount);
+
+  /// No description provided for @youPaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid {amount} to {name}'**
+  String youPaidAmount(String name, String amount);
+
+  /// No description provided for @balanceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance left'**
+  String get balanceLeft;
+
+  /// No description provided for @pleasePayBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay by'**
+  String get pleasePayBy;
+
+  /// No description provided for @addedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to'**
+  String get addedTo;
+
+  /// No description provided for @takenFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get takenFrom;
+
+  /// No description provided for @sendSlipTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send slip to {name} on WhatsApp'**
+  String sendSlipTo(String name);
+
+  /// No description provided for @sendThankYouSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send thank-you slip'**
+  String get sendThankYouSlip;
+
+  /// No description provided for @addAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get addAnother;
+
+  /// No description provided for @closesByItself.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes by itself in 3 s · tap anywhere to continue'**
+  String get closesByItself;
+
+  /// No description provided for @amountSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ {amount} saved'**
+  String amountSaved(String amount);
+
+  /// No description provided for @entryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry removed'**
+  String get entryRemoved;
+
+  /// No description provided for @slipText.
+  ///
+  /// In en, this message translates to:
+  /// **'{shop}: {what} {amount}. Balance: {balance}.'**
+  String slipText(String shop, String what, String amount, String balance);
 }
 
 class _AppLocalizationsDelegate
