@@ -18,5 +18,6 @@
   "importFromExcel": "Import from Excel or another khata app",
   "scanPaperPage": "Scan a page of your paper khata",
   "homeTipBody": "Now write the first udhaar. It takes 3 taps.",
-  "homeTipNoParty": "Your khata is ready"
+  "homeTipNoParty": "Your khata is ready",
+  "boughtMaal": "Bought maal"
 }

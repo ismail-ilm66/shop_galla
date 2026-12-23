@@ -272,5 +272,112 @@
   },
   "addAnyway": "Add anyway",
   "discardChangesTitle": "Discard changes?",
-  "discardChangesBody": "What you typed will be lost."
+  "discardChangesBody": "What you typed will be lost.",
+  "partyWillGiveYou": "{name} will give you",
+  "@partyWillGiveYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youWillGiveParty": "You'll give {name}",
+  "@youWillGiveParty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "advanceFromParty": "Advance from {name}",
+  "@advanceFromParty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "advancePaidToParty": "Advance paid to {name}",
+  "@advancePaidToParty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "collectBy": "Collect by {date}",
+  "@collectBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payBy": "Pay by {date}",
+  "@payBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setCollectDate": "Set a collect-by date",
+  "setPayDate": "Set a pay-by date",
+  "remind": "Remind",
+  "statement": "Statement",
+  "whatsapp": "WhatsApp",
+  "call": "Call",
+  "payLater": "Pay later",
+  "scanBill": "Scan bill",
+  "entriesCol": "ENTRIES",
+  "youGaveCol": "YOU GAVE",
+  "youGotCol": "YOU GOT",
+  "boughtCol": "BOUGHT",
+  "paidCol": "PAID",
+  "balanceShort": "Bal. {amount}",
+  "@balanceShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentVia": "Payment · {account}",
+  "@paymentVia": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "paidVia": "Paid · {account}",
+  "@paidVia": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "payment": "Payment",
+  "billTag": "Bill",
+  "detailsPending": "Details pending",
+  "moreOptions": "More options",
+  "deletePartyTitle": "Delete {name}?",
+  "@deletePartyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePartyBody": "They leave your list. Their entries stay in your reports and history.",
+  "noPhoneNumber": "No phone number saved",
+  "addPhone": "Add number",
+  "noEntriesHint": "Tap You gave or You got below to write the first entry.",
+  "removeDate": "Remove date",
+  "whatsappNotInstalled": "WhatsApp is not installed",
+  "boughtMaal": "Bought goods",
+  "boughtThisMonth": "Bought this month",
+  "gaveThisMonth": "Given this month",
+  "showOlder": "Show older entries"
 }

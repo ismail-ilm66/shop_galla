@@ -565,6 +565,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardChangesBody => 'What you typed will be lost.';
+
+  @override
+  String partyWillGiveYou(String name) {
+    return '$name will give you';
+  }
+
+  @override
+  String youWillGiveParty(String name) {
+    return 'You\'ll give $name';
+  }
+
+  @override
+  String advanceFromParty(String name) {
+    return 'Advance from $name';
+  }
+
+  @override
+  String advancePaidToParty(String name) {
+    return 'Advance paid to $name';
+  }
+
+  @override
+  String collectBy(String date) {
+    return 'Collect by $date';
+  }
+
+  @override
+  String payBy(String date) {
+    return 'Pay by $date';
+  }
+
+  @override
+  String get setCollectDate => 'Set a collect-by date';
+
+  @override
+  String get setPayDate => 'Set a pay-by date';
+
+  @override
+  String get remind => 'Remind';
+
+  @override
+  String get statement => 'Statement';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get payLater => 'Pay later';
+
+  @override
+  String get scanBill => 'Scan bill';
+
+  @override
+  String get entriesCol => 'ENTRIES';
+
+  @override
+  String get youGaveCol => 'YOU GAVE';
+
+  @override
+  String get youGotCol => 'YOU GOT';
+
+  @override
+  String get boughtCol => 'BOUGHT';
+
+  @override
+  String get paidCol => 'PAID';
+
+  @override
+  String balanceShort(String amount) {
+    return 'Bal. $amount';
+  }
+
+  @override
+  String paymentVia(String account) {
+    return 'Payment · $account';
+  }
+
+  @override
+  String paidVia(String account) {
+    return 'Paid · $account';
+  }
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get billTag => 'Bill';
+
+  @override
+  String get detailsPending => 'Details pending';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String deletePartyTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deletePartyBody =>
+      'They leave your list. Their entries stay in your reports and history.';
+
+  @override
+  String get noPhoneNumber => 'No phone number saved';
+
+  @override
+  String get addPhone => 'Add number';
+
+  @override
+  String get noEntriesHint =>
+      'Tap You gave or You got below to write the first entry.';
+
+  @override
+  String get removeDate => 'Remove date';
+
+  @override
+  String get whatsappNotInstalled => 'WhatsApp is not installed';
+
+  @override
+  String get boughtMaal => 'Bought goods';
+
+  @override
+  String get boughtThisMonth => 'Bought this month';
+
+  @override
+  String get gaveThisMonth => 'Given this month';
+
+  @override
+  String get showOlder => 'Show older entries';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -632,6 +765,9 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get homeTipNoParty => 'Your khata is ready';
+
+  @override
+  String get boughtMaal => 'Bought maal';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -699,6 +835,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get homeTipNoParty => 'Your khata is ready';
+
+  @override
+  String get boughtMaal => 'Bought maal';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -766,4 +905,7 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get homeTipNoParty => 'Your khata is ready';
+
+  @override
+  String get boughtMaal => 'Bought maal';
 }

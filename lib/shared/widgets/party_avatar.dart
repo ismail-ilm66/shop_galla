@@ -9,6 +9,7 @@ class PartyAvatar extends StatelessWidget {
     required this.name,
     this.size = 42,
     this.ring = false,
+    this.borderColor,
   });
 
   final String name;
@@ -16,6 +17,9 @@ class PartyAvatar extends StatelessWidget {
 
   /// Selected state (indigo ring), used by the recent-party picker.
   final bool ring;
+
+  /// White tile with a 2 px border in this colour (ledger header band).
+  final Color? borderColor;
 
   static String initials(String name) {
     final parts = name
@@ -46,8 +50,11 @@ class PartyAvatar extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: bg,
+        color: borderColor == null ? bg : Colors.white,
         borderRadius: radius,
+        border: borderColor == null
+            ? null
+            : Border.all(color: borderColor!, width: 2),
         boxShadow: ring
             ? const [
                 BoxShadow(color: Colors.white, spreadRadius: 3),

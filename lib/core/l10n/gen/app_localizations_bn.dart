@@ -545,4 +545,137 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get discardChangesBody => 'যা লিখেছেন তা মুছে যাবে।';
+
+  @override
+  String partyWillGiveYou(String name) {
+    return '$name আপনাকে দেবেন';
+  }
+
+  @override
+  String youWillGiveParty(String name) {
+    return 'আপনি $name-কে দেবেন';
+  }
+
+  @override
+  String advanceFromParty(String name) {
+    return '$name-এর অগ্রিম';
+  }
+
+  @override
+  String advancePaidToParty(String name) {
+    return '$name-কে দেওয়া অগ্রিম';
+  }
+
+  @override
+  String collectBy(String date) {
+    return '$date-এর মধ্যে আদায় করুন';
+  }
+
+  @override
+  String payBy(String date) {
+    return '$date-এর মধ্যে দিন';
+  }
+
+  @override
+  String get setCollectDate => 'আদায়ের তারিখ দিন';
+
+  @override
+  String get setPayDate => 'পরিশোধের তারিখ দিন';
+
+  @override
+  String get remind => 'মনে করান';
+
+  @override
+  String get statement => 'স্টেটমেন্ট';
+
+  @override
+  String get whatsapp => 'হোয়াটসঅ্যাপ';
+
+  @override
+  String get call => 'কল';
+
+  @override
+  String get payLater => 'পরে দেব';
+
+  @override
+  String get scanBill => 'বিল স্ক্যান';
+
+  @override
+  String get entriesCol => 'এন্ট্রি';
+
+  @override
+  String get youGaveCol => 'আপনি দিলেন';
+
+  @override
+  String get youGotCol => 'আপনি পেলেন';
+
+  @override
+  String get boughtCol => 'কেনা';
+
+  @override
+  String get paidCol => 'পরিশোধ';
+
+  @override
+  String balanceShort(String amount) {
+    return 'ব্যালেন্স $amount';
+  }
+
+  @override
+  String paymentVia(String account) {
+    return 'পেমেন্ট · $account';
+  }
+
+  @override
+  String paidVia(String account) {
+    return 'পরিশোধ · $account';
+  }
+
+  @override
+  String get payment => 'পেমেন্ট';
+
+  @override
+  String get billTag => 'বিল';
+
+  @override
+  String get detailsPending => 'বিবরণ বাকি';
+
+  @override
+  String get moreOptions => 'আরও বিকল্প';
+
+  @override
+  String deletePartyTitle(String name) {
+    return '$name মুছবেন?';
+  }
+
+  @override
+  String get deletePartyBody =>
+      'তালিকা থেকে সরে যাবে। এন্ট্রিগুলো রিপোর্ট ও ইতিহাসে থাকবে।';
+
+  @override
+  String get noPhoneNumber => 'কোনো ফোন নম্বর সেভ নেই';
+
+  @override
+  String get addPhone => 'নম্বর যোগ করুন';
+
+  @override
+  String get noEntriesHint =>
+      'প্রথম এন্ট্রি লিখতে নিচে আপনি দিলেন বা আপনি পেলেন চাপুন।';
+
+  @override
+  String get removeDate => 'তারিখ সরান';
+
+  @override
+  String get whatsappNotInstalled => 'হোয়াটসঅ্যাপ ইনস্টল নেই';
+
+  @override
+  String get boughtMaal => 'মাল কিনলাম';
+
+  @override
+  String get boughtThisMonth => 'এই মাসে কেনা';
+
+  @override
+  String get gaveThisMonth => 'এই মাসে দেওয়া';
+
+  @override
+  String get showOlder => 'পুরনো এন্ট্রি দেখান';
 }

@@ -1112,6 +1112,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you typed will be lost.'**
   String get discardChangesBody;
+
+  /// No description provided for @partyWillGiveYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will give you'**
+  String partyWillGiveYou(String name);
+
+  /// No description provided for @youWillGiveParty.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll give {name}'**
+  String youWillGiveParty(String name);
+
+  /// No description provided for @advanceFromParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance from {name}'**
+  String advanceFromParty(String name);
+
+  /// No description provided for @advancePaidToParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance paid to {name}'**
+  String advancePaidToParty(String name);
+
+  /// No description provided for @collectBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect by {date}'**
+  String collectBy(String date);
+
+  /// No description provided for @payBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by {date}'**
+  String payBy(String date);
+
+  /// No description provided for @setCollectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a collect-by date'**
+  String get setCollectDate;
+
+  /// No description provided for @setPayDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a pay-by date'**
+  String get setPayDate;
+
+  /// No description provided for @remind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get remind;
+
+  /// No description provided for @statement.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get statement;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsapp;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @payLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay later'**
+  String get payLater;
+
+  /// No description provided for @scanBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan bill'**
+  String get scanBill;
+
+  /// No description provided for @entriesCol.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTRIES'**
+  String get entriesCol;
+
+  /// No description provided for @youGaveCol.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU GAVE'**
+  String get youGaveCol;
+
+  /// No description provided for @youGotCol.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU GOT'**
+  String get youGotCol;
+
+  /// No description provided for @boughtCol.
+  ///
+  /// In en, this message translates to:
+  /// **'BOUGHT'**
+  String get boughtCol;
+
+  /// No description provided for @paidCol.
+  ///
+  /// In en, this message translates to:
+  /// **'PAID'**
+  String get paidCol;
+
+  /// No description provided for @balanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Bal. {amount}'**
+  String balanceShort(String amount);
+
+  /// No description provided for @paymentVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment · {account}'**
+  String paymentVia(String account);
+
+  /// No description provided for @paidVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {account}'**
+  String paidVia(String account);
+
+  /// No description provided for @payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payment;
+
+  /// No description provided for @billTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get billTag;
+
+  /// No description provided for @detailsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Details pending'**
+  String get detailsPending;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// No description provided for @deletePartyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deletePartyTitle(String name);
+
+  /// No description provided for @deletePartyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They leave your list. Their entries stay in your reports and history.'**
+  String get deletePartyBody;
+
+  /// No description provided for @noPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number saved'**
+  String get noPhoneNumber;
+
+  /// No description provided for @addPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add number'**
+  String get addPhone;
+
+  /// No description provided for @noEntriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap You gave or You got below to write the first entry.'**
+  String get noEntriesHint;
+
+  /// No description provided for @removeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove date'**
+  String get removeDate;
+
+  /// No description provided for @whatsappNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp is not installed'**
+  String get whatsappNotInstalled;
+
+  /// No description provided for @boughtMaal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought goods'**
+  String get boughtMaal;
+
+  /// No description provided for @boughtThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought this month'**
+  String get boughtThisMonth;
+
+  /// No description provided for @gaveThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Given this month'**
+  String get gaveThisMonth;
+
+  /// No description provided for @showOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older entries'**
+  String get showOlder;
 }
 
 class _AppLocalizationsDelegate

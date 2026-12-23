@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/domain/party_kind.dart';
+import '../data/db/enums.dart';
 import '../features/cashbook/presentation/cash_book_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
 import '../features/parties/presentation/add_party_screen.dart';
+import '../features/parties/presentation/ledger_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
@@ -30,9 +32,14 @@ abstract final class Routes {
   static const quickEntryPath = '/quick/:kind';
 
   static const editPartyPath = '/party/:id/edit';
+  static const addEntryPath = '/party/:id/add/:kind';
+  static const entryPath = '/entry/:id';
 
   static String party(int id) => '/party/$id';
   static String editParty(int id) => '/party/$id/edit';
+  static String addEntry(int partyId, EntryKind kind) =>
+      '/party/$partyId/add/${kind.name}';
+  static String entry(int id) => '/entry/$id';
   static String addParty(PartyKind kind) => '/add-party/${kind.name}';
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
 }
@@ -90,14 +97,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final path in [
         Routes.reminders,
         Routes.voiceEntryPath,
-        Routes.partyPath,
         Routes.quickEntryPath,
+        Routes.addEntryPath,
+        Routes.entryPath,
       ])
         GoRoute(
           path: path,
           parentNavigatorKey: rootNavigatorKey,
           builder: (context, state) => const ComingSoonScreen(),
         ),
+      GoRoute(
+        path: Routes.partyPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            LedgerScreen(partyId: int.parse(state.pathParameters['id']!)),
+      ),
       GoRoute(
         path: Routes.addPartyPath,
         parentNavigatorKey: rootNavigatorKey,
