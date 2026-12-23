@@ -11,7 +11,7 @@ Publisher: SWTNOA · Package: `com.swtnoa.galla` · Flutter (Android-first).
 
 ```sh
 flutter pub get
-dart run build_runner build -d   # Drift code generation
+dart run build_runner build -d --force-jit   # Drift code generation
 flutter test
 flutter run
 ```
