@@ -40,9 +40,7 @@ void main() {
     expect(keys, ['7', '+', Keys.back]);
   });
 
-  testWidgets('core widgets lay out at the largest text scale', (
-    tester,
-  ) async {
+  testWidgets('core widgets lay out at the largest text scale', (tester) async {
     await tester.pumpWidget(
       _host(
         scale: 2,
