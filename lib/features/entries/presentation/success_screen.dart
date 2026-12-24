@@ -6,17 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/formatters.dart';
-import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/money_format.dart';
-import '../../../core/platform/whatsapp.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
 import '../../../shared/widgets/amount_text.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../share/application/slip_actions.dart';
 import '../application/saved_entry.dart';
 
 /// Entry saved (udhaar) / Payment received (brief §7.12 #48–49).
@@ -130,26 +129,9 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen>
   Future<void> _sendSlip() async {
     _timer.stop();
     final l10n = context.l10n;
-    final p = s.party;
-    if (p?.phone == null) return;
-    final fmt = ref.read(moneyFormatProvider);
-    final shop = ref.read(currentBusinessProvider).value?.name ?? '';
-    final what = switch (s.entry.kind) {
-      EntryKind.gave => l10n.youGave,
-      EntryKind.got => l10n.youGot,
-      EntryKind.bought => l10n.boughtMaal,
-      _ => l10n.paid,
-    };
-    final ok = await openWhatsAppChat(
-      p!.phone!,
-      text: l10n.slipText(
-        shop,
-        what,
-        fmt.format(s.entry.amount),
-        fmt.format(p.balance),
-      ),
-    );
-    if (!ok && mounted) showToast(context, l10n.whatsappNotInstalled);
+    if (s.party == null) return;
+    final ok = await shareSlip(context, ref, s.entry.id, SlipTarget.whatsapp);
+    if (!ok && mounted) showToast(context, l10n.sentToOtherApps);
   }
 
   @override

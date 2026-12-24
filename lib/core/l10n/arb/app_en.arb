@@ -1017,5 +1017,57 @@
     }
   },
   "removeBill": "Remove bill",
-  "chooseCategory": "Choose a category"
+  "chooseCategory": "Choose a category",
+  "slipCreditEntry": "CREDIT ENTRY",
+  "slipPaymentReceived": "PAYMENT RECEIVED",
+  "slipPurchase": "PURCHASE",
+  "slipPaymentMade": "PAYMENT MADE",
+  "slipOpening": "OLD BALANCE",
+  "previousBalance": "Previous balance",
+  "totalDueNow": "Total due now",
+  "balanceNow": "Balance now",
+  "advanceNow": "Advance with us",
+  "allSettled": "All settled",
+  "scanToPay": "Scan to pay",
+  "payVia": "Pay via {accounts}",
+  "@payVia": {
+    "placeholders": {
+      "accounts": {
+        "type": "String"
+      }
+    }
+  },
+  "entryNo": "Entry #{no}",
+  "@entryNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "shareThisEntry": "Share this entry",
+  "whatsappDirect": "WhatsApp {name} directly",
+  "@whatsappDirect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappDirectSub": "Opens {name}'s chat with this slip attached",
+  "@whatsappDirectSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappNoPhoneSub": "Add a mobile number to send it straight to their chat",
+  "otherApps": "Other apps",
+  "saveImage": "Save image",
+  "pdf": "PDF",
+  "smsText": "SMS text",
+  "savedCopy": "Saved",
+  "sendSlipOnWhatsapp": "Send slip on WhatsApp",
+  "sentToOtherApps": "WhatsApp not found. Choose an app to send it."
 }

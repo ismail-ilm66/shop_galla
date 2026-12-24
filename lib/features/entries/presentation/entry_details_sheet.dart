@@ -3,13 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/formatters.dart';
-import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/domain/party_kind.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/platform/whatsapp.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/repositories/entry_draft.dart';
@@ -223,9 +221,10 @@ class EntryDetailsSheet extends ConsumerWidget {
                     _Action(
                       icon: Icons.ios_share_rounded,
                       label: l10n.shareSlip,
-                      onTap: party.phone == null
-                          ? () => showToast(context, l10n.noPhoneNumber)
-                          : () => _share(context, ref, e, party),
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push(Routes.shareEntry(e.id));
+                      },
                     ),
                   if (party != null && e.kind != EntryKind.opening)
                     _Action(
@@ -260,27 +259,6 @@ class EntryDetailsSheet extends ConsumerWidget {
       .map((c) => c.changedAt)
       .toSet()
       .length;
-
-  Future<void> _share(
-    BuildContext context,
-    WidgetRef ref,
-    Entry e,
-    Party p,
-  ) async {
-    final l10n = context.l10n;
-    final fmt = ref.read(moneyFormatProvider);
-    final shop = ref.read(currentBusinessProvider).value?.name ?? '';
-    final ok = await openWhatsAppChat(
-      p.phone!,
-      text: l10n.slipText(
-        shop,
-        kindVerb(l10n, e.kind),
-        fmt.format(e.amount),
-        fmt.format(p.balance),
-      ),
-    );
-    if (!ok && context.mounted) showToast(context, l10n.whatsappNotInstalled);
-  }
 
   Future<void> _move(
     BuildContext context,

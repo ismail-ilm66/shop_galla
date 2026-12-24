@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shop_galla/app/galla_app.dart';
 import 'package:shop_galla/app/prefs.dart';
@@ -20,6 +21,9 @@ class Harness {
   late final ledger = LedgerRepository(db);
   late final shop = ShopRepository(db, ledger);
   int businessId = 0;
+
+  /// Extra provider overrides (fakes for platform services).
+  final overrides = <Override>[];
 
   /// Call inside `tester.runAsync` (real async), or use [pumpNew].
   static Future<Harness> create({bool onboarded = true}) async {
@@ -51,6 +55,7 @@ class Harness {
     overrides: [
       databaseProvider.overrideWithValue(db),
       initialPrefsProvider.overrideWithValue(prefs),
+      ...overrides,
     ],
     child: const GallaApp(),
   );

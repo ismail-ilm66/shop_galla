@@ -2702,6 +2702,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a category'**
   String get chooseCategory;
+
+  /// No description provided for @slipCreditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'CREDIT ENTRY'**
+  String get slipCreditEntry;
+
+  /// No description provided for @slipPaymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'PAYMENT RECEIVED'**
+  String get slipPaymentReceived;
+
+  /// No description provided for @slipPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'PURCHASE'**
+  String get slipPurchase;
+
+  /// No description provided for @slipPaymentMade.
+  ///
+  /// In en, this message translates to:
+  /// **'PAYMENT MADE'**
+  String get slipPaymentMade;
+
+  /// No description provided for @slipOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'OLD BALANCE'**
+  String get slipOpening;
+
+  /// No description provided for @previousBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous balance'**
+  String get previousBalance;
+
+  /// No description provided for @totalDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Total due now'**
+  String get totalDueNow;
+
+  /// No description provided for @balanceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance now'**
+  String get balanceNow;
+
+  /// No description provided for @advanceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance with us'**
+  String get advanceNow;
+
+  /// No description provided for @allSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'All settled'**
+  String get allSettled;
+
+  /// No description provided for @scanToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to pay'**
+  String get scanToPay;
+
+  /// No description provided for @payVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay via {accounts}'**
+  String payVia(String accounts);
+
+  /// No description provided for @entryNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry #{no}'**
+  String entryNo(String no);
+
+  /// No description provided for @shareThisEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this entry'**
+  String get shareThisEntry;
+
+  /// No description provided for @whatsappDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp {name} directly'**
+  String whatsappDirect(String name);
+
+  /// No description provided for @whatsappDirectSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {name}\'s chat with this slip attached'**
+  String whatsappDirectSub(String name);
+
+  /// No description provided for @whatsappNoPhoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a mobile number to send it straight to their chat'**
+  String get whatsappNoPhoneSub;
+
+  /// No description provided for @otherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get otherApps;
+
+  /// No description provided for @saveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get saveImage;
+
+  /// No description provided for @pdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get pdf;
+
+  /// No description provided for @smsText.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS text'**
+  String get smsText;
+
+  /// No description provided for @savedCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedCopy;
+
+  /// No description provided for @sendSlipOnWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send slip on WhatsApp'**
+  String get sendSlipOnWhatsapp;
+
+  /// No description provided for @sentToOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp not found. Choose an app to send it.'**
+  String get sentToOtherApps;
 }
 
 class _AppLocalizationsDelegate

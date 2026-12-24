@@ -22,5 +22,6 @@
   "boughtMaal": "Bought maal",
   "amountUdhaar": "{amount} · udhaar",
   "writtenInLedger": "{amount} written in {name}'s khata",
-  "creditCaps": "UDHAAR"
+  "creditCaps": "UDHAAR",
+  "slipCreditEntry": "UDHAAR ENTRY"
 }

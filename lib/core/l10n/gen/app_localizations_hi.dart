@@ -1507,4 +1507,85 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chooseCategory => 'श्रेणी चुनें';
+
+  @override
+  String get slipCreditEntry => 'उधार एंट्री';
+
+  @override
+  String get slipPaymentReceived => 'भुगतान मिला';
+
+  @override
+  String get slipPurchase => 'ख़रीद';
+
+  @override
+  String get slipPaymentMade => 'भुगतान किया';
+
+  @override
+  String get slipOpening => 'पुराना बैलेंस';
+
+  @override
+  String get previousBalance => 'पिछला बैलेंस';
+
+  @override
+  String get totalDueNow => 'अब कुल बकाया';
+
+  @override
+  String get balanceNow => 'अब बैलेंस';
+
+  @override
+  String get advanceNow => 'हमारे पास एडवांस';
+
+  @override
+  String get allSettled => 'हिसाब बराबर';
+
+  @override
+  String get scanToPay => 'भुगतान के लिए स्कैन करें';
+
+  @override
+  String payVia(String accounts) {
+    return 'भुगतान: $accounts';
+  }
+
+  @override
+  String entryNo(String no) {
+    return 'एंट्री #$no';
+  }
+
+  @override
+  String get shareThisEntry => 'यह एंट्री भेजें';
+
+  @override
+  String whatsappDirect(String name) {
+    return '$name को सीधे WhatsApp';
+  }
+
+  @override
+  String whatsappDirectSub(String name) {
+    return '$name की चैट में यह पर्ची खुलेगी';
+  }
+
+  @override
+  String get whatsappNoPhoneSub =>
+      'सीधे चैट में भेजने के लिए मोबाइल नंबर जोड़ें';
+
+  @override
+  String get otherApps => 'दूसरे ऐप';
+
+  @override
+  String get saveImage => 'इमेज सेव करें';
+
+  @override
+  String get pdf => 'PDF';
+
+  @override
+  String get smsText => 'SMS संदेश';
+
+  @override
+  String get savedCopy => 'सेव हो गया';
+
+  @override
+  String get sendSlipOnWhatsapp => 'WhatsApp पर पर्ची भेजें';
+
+  @override
+  String get sentToOtherApps => 'WhatsApp नहीं मिला। भेजने के लिए ऐप चुनें।';
 }

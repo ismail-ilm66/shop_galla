@@ -1527,6 +1527,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseCategory => 'Choose a category';
+
+  @override
+  String get slipCreditEntry => 'CREDIT ENTRY';
+
+  @override
+  String get slipPaymentReceived => 'PAYMENT RECEIVED';
+
+  @override
+  String get slipPurchase => 'PURCHASE';
+
+  @override
+  String get slipPaymentMade => 'PAYMENT MADE';
+
+  @override
+  String get slipOpening => 'OLD BALANCE';
+
+  @override
+  String get previousBalance => 'Previous balance';
+
+  @override
+  String get totalDueNow => 'Total due now';
+
+  @override
+  String get balanceNow => 'Balance now';
+
+  @override
+  String get advanceNow => 'Advance with us';
+
+  @override
+  String get allSettled => 'All settled';
+
+  @override
+  String get scanToPay => 'Scan to pay';
+
+  @override
+  String payVia(String accounts) {
+    return 'Pay via $accounts';
+  }
+
+  @override
+  String entryNo(String no) {
+    return 'Entry #$no';
+  }
+
+  @override
+  String get shareThisEntry => 'Share this entry';
+
+  @override
+  String whatsappDirect(String name) {
+    return 'WhatsApp $name directly';
+  }
+
+  @override
+  String whatsappDirectSub(String name) {
+    return 'Opens $name\'s chat with this slip attached';
+  }
+
+  @override
+  String get whatsappNoPhoneSub =>
+      'Add a mobile number to send it straight to their chat';
+
+  @override
+  String get otherApps => 'Other apps';
+
+  @override
+  String get saveImage => 'Save image';
+
+  @override
+  String get pdf => 'PDF';
+
+  @override
+  String get smsText => 'SMS text';
+
+  @override
+  String get savedCopy => 'Saved';
+
+  @override
+  String get sendSlipOnWhatsapp => 'Send slip on WhatsApp';
+
+  @override
+  String get sentToOtherApps => 'WhatsApp not found. Choose an app to send it.';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -1610,6 +1691,9 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get creditCaps => 'UDHAAR';
+
+  @override
+  String get slipCreditEntry => 'UDHAAR ENTRY';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1693,6 +1777,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get creditCaps => 'UDHAAR';
+
+  @override
+  String get slipCreditEntry => 'UDHAAR ENTRY';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -1776,4 +1863,7 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get creditCaps => 'UDHAAR';
+
+  @override
+  String get slipCreditEntry => 'UDHAAR ENTRY';
 }

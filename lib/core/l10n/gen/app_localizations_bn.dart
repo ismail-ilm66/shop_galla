@@ -1507,4 +1507,84 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chooseCategory => 'ধরন বাছুন';
+
+  @override
+  String get slipCreditEntry => 'বাকির এন্ট্রি';
+
+  @override
+  String get slipPaymentReceived => 'পেমেন্ট পাওয়া গেছে';
+
+  @override
+  String get slipPurchase => 'কেনাকাটা';
+
+  @override
+  String get slipPaymentMade => 'পেমেন্ট করা হয়েছে';
+
+  @override
+  String get slipOpening => 'পুরনো ব্যালেন্স';
+
+  @override
+  String get previousBalance => 'আগের ব্যালেন্স';
+
+  @override
+  String get totalDueNow => 'এখন মোট বাকি';
+
+  @override
+  String get balanceNow => 'এখন ব্যালেন্স';
+
+  @override
+  String get advanceNow => 'আমাদের কাছে অগ্রিম';
+
+  @override
+  String get allSettled => 'হিসাব মিটে গেছে';
+
+  @override
+  String get scanToPay => 'পেমেন্টের জন্য স্ক্যান করুন';
+
+  @override
+  String payVia(String accounts) {
+    return 'পেমেন্ট: $accounts';
+  }
+
+  @override
+  String entryNo(String no) {
+    return 'এন্ট্রি #$no';
+  }
+
+  @override
+  String get shareThisEntry => 'এই এন্ট্রি পাঠান';
+
+  @override
+  String whatsappDirect(String name) {
+    return '$name-কে সরাসরি WhatsApp';
+  }
+
+  @override
+  String whatsappDirectSub(String name) {
+    return '$name-এর চ্যাটে এই স্লিপ খুলবে';
+  }
+
+  @override
+  String get whatsappNoPhoneSub => 'সরাসরি চ্যাটে পাঠাতে মোবাইল নম্বর যোগ করুন';
+
+  @override
+  String get otherApps => 'অন্য অ্যাপ';
+
+  @override
+  String get saveImage => 'ছবি সেভ করুন';
+
+  @override
+  String get pdf => 'PDF';
+
+  @override
+  String get smsText => 'SMS বার্তা';
+
+  @override
+  String get savedCopy => 'সেভ হয়েছে';
+
+  @override
+  String get sendSlipOnWhatsapp => 'WhatsApp-এ স্লিপ পাঠান';
+
+  @override
+  String get sentToOtherApps => 'WhatsApp পাওয়া যায়নি। পাঠাতে অ্যাপ বাছুন।';
 }

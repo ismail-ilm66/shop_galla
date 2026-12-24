@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slips and PDFs are written to cache/share/ before they are handed to
+     WhatsApp or another app. -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

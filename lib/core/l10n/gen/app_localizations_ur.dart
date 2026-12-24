@@ -1506,4 +1506,85 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chooseCategory => 'قسم چنیں';
+
+  @override
+  String get slipCreditEntry => 'ادھار اندراج';
+
+  @override
+  String get slipPaymentReceived => 'ادائیگی وصول';
+
+  @override
+  String get slipPurchase => 'خریداری';
+
+  @override
+  String get slipPaymentMade => 'ادائیگی کی گئی';
+
+  @override
+  String get slipOpening => 'پرانا بیلنس';
+
+  @override
+  String get previousBalance => 'پچھلا بیلنس';
+
+  @override
+  String get totalDueNow => 'اب کل واجب';
+
+  @override
+  String get balanceNow => 'اب بیلنس';
+
+  @override
+  String get advanceNow => 'ہمارے پاس ایڈوانس';
+
+  @override
+  String get allSettled => 'حساب برابر';
+
+  @override
+  String get scanToPay => 'ادائیگی کے لیے اسکین کریں';
+
+  @override
+  String payVia(String accounts) {
+    return 'ادائیگی: $accounts';
+  }
+
+  @override
+  String entryNo(String no) {
+    return 'اندراج #$no';
+  }
+
+  @override
+  String get shareThisEntry => 'یہ اندراج بھیجیں';
+
+  @override
+  String whatsappDirect(String name) {
+    return '$name کو سیدھا واٹس ایپ';
+  }
+
+  @override
+  String whatsappDirectSub(String name) {
+    return '$name کی چیٹ میں یہ پرچی کھلے گی';
+  }
+
+  @override
+  String get whatsappNoPhoneSub =>
+      'سیدھا چیٹ میں بھیجنے کے لیے موبائل نمبر شامل کریں';
+
+  @override
+  String get otherApps => 'دوسری ایپس';
+
+  @override
+  String get saveImage => 'تصویر محفوظ کریں';
+
+  @override
+  String get pdf => 'PDF';
+
+  @override
+  String get smsText => 'SMS پیغام';
+
+  @override
+  String get savedCopy => 'محفوظ ہو گیا';
+
+  @override
+  String get sendSlipOnWhatsapp => 'واٹس ایپ پر پرچی بھیجیں';
+
+  @override
+  String get sentToOtherApps => 'واٹس ایپ نہیں ملا۔ بھیجنے کے لیے ایپ چنیں۔';
 }

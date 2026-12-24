@@ -4,12 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/formatters.dart';
-import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/calculator.dart';
-import '../../../core/platform/whatsapp.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_fonts.dart';
 import '../../../data/db/app_database.dart';
@@ -21,6 +19,7 @@ import '../../../shared/widgets/discard_guard.dart';
 import '../../../shared/widgets/kind_widgets.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../share/application/slip_actions.dart';
 import '../../../shared/widgets/text_prompt.dart';
 import '../../parties/application/party_providers.dart';
 import '../application/entry_providers.dart';
@@ -171,19 +170,14 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
     await ref.read(ledgerRepositoryProvider).updateEntry(o.id, draft);
     if (!mounted) return;
     final send = _sendSlip && p?.phone != null;
-    final fmt = ref.read(moneyFormatProvider);
-    final shop = ref.read(currentBusinessProvider).value?.name ?? '';
-    final text = p == null
-        ? null
-        : l10n.slipText(
-            shop,
-            kindVerb(l10n, _kind),
-            fmt.format(_amount),
-            fmt.format(_after(p, o)),
-          );
     showToast(context, l10n.changesSaved);
-    context.pop();
-    if (send && text != null) await openWhatsAppChat(p!.phone!, text: text);
+    if (send) {
+      final router = GoRouter.of(context);
+      await shareSlip(context, ref, o.id, SlipTarget.whatsapp);
+      router.pop();
+    } else {
+      context.pop();
+    }
   }
 
   @override
