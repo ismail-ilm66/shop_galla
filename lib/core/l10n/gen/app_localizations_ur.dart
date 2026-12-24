@@ -1446,4 +1446,64 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get catOther => 'دیگر';
+
+  @override
+  String get spentThisMonth => 'اس مہینے خرچ';
+
+  @override
+  String spentIn(String month) {
+    return '$month میں خرچ';
+  }
+
+  @override
+  String monthAmount(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String get category => 'قسم';
+
+  @override
+  String get newCategory => 'نئی قسم';
+
+  @override
+  String get categoryNameHint => 'مثلاً مرمت';
+
+  @override
+  String get billsComingUp => 'آنے والے بل';
+
+  @override
+  String get noBills => 'کوئی بل نہیں۔ کرایہ، بجلی یا انٹرنیٹ کا بل شامل کریں۔';
+
+  @override
+  String get addBill => 'بل شامل کریں';
+
+  @override
+  String get billName => 'بل کا نام';
+
+  @override
+  String get billNameHint => 'مثلاً بجلی کا بل';
+
+  @override
+  String get everyMonth => 'ہر مہینے';
+
+  @override
+  String get addExpense => 'خرچ شامل کریں';
+
+  @override
+  String get noExpensesMonth => 'اس مہینے کوئی خرچ نہیں';
+
+  @override
+  String get billSaved => 'بل محفوظ';
+
+  @override
+  String billOverdue(String date) {
+    return '$date کو واجب تھا';
+  }
+
+  @override
+  String get removeBill => 'بل ہٹائیں';
+
+  @override
+  String get chooseCategory => 'قسم چنیں';
 }

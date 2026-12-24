@@ -16,6 +16,7 @@ import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/discard_guard.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
+import '../../../shared/widgets/text_prompt.dart';
 import '../../../shared/widgets/toast.dart';
 
 /// Add account + opening balance (brief §7.8 #33): type, bank, name, last
@@ -68,32 +69,8 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
   }
 
   Future<void> _typeBank() async {
-    final l10n = context.l10n;
-    final c = TextEditingController();
-    final v = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.typeBankName),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          onSubmitted: (v) => Navigator.pop(context, v),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, c.text),
-            child: Text(l10n.done),
-          ),
-        ],
-      ),
-    );
-    c.dispose();
-    if (v != null && v.trim().isNotEmpty) _pickProvider(v.trim());
+    final v = await showTextPrompt(context, title: context.l10n.typeBankName);
+    if (v != null) _pickProvider(v);
   }
 
   Future<void> _pickAsOf() async {

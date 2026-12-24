@@ -17,6 +17,7 @@ import '../../accounts/data/account_queries.dart';
 import '../../accounts/presentation/account_text.dart';
 import '../../entries/presentation/entry_details_sheet.dart';
 import '../../expenses/presentation/expense_text.dart';
+import '../../expenses/presentation/shop_expenses_view.dart';
 import '../application/cash_providers.dart';
 
 /// Cash book tab (brief §7.1 #5): Daily cash (cash in hand, in / out,
@@ -31,6 +32,40 @@ class CashBookScreen extends ConsumerStatefulWidget {
 class _CashBookScreenState extends ConsumerState<CashBookScreen> {
   int _tab = 0;
   DateTime _day = dayOf(DateTime.now());
+  DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+
+  Future<void> _pickMonth() async {
+    final l10n = context.l10n;
+    final now = DateTime.now();
+    final months = [
+      for (var i = 0; i < 12; i++) DateTime(now.year, now.month - i),
+    ];
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      useRootNavigator: true,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.6,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final m in months)
+                ListTile(
+                  title: Text(monthLabel(l10n, m)),
+                  selected: m == _month,
+                  onTap: () => Navigator.pop(context, m),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null) setState(() => _month = picked);
+  }
 
   Future<void> _pickDay() async {
     final now = DateTime.now();
@@ -72,6 +107,13 @@ class _CashBookScreenState extends ConsumerState<CashBookScreen> {
                       icon: Icons.calendar_today_outlined,
                       label: dayLabel,
                       onPressed: _pickDay,
+                    )
+                  else
+                    PillButton(
+                      key: const Key('expenseMonthPill'),
+                      icon: Icons.calendar_month_outlined,
+                      label: monthLabel(l10n, _month),
+                      onPressed: _pickMonth,
                     ),
                 ],
               ),
@@ -87,16 +129,7 @@ class _CashBookScreenState extends ConsumerState<CashBookScreen> {
             Expanded(
               child: _tab == 0
                   ? _DailyCash(day: _day, isToday: _day == today)
-                  : Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Text(
-                          l10n.expensesComing,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.muted),
-                        ),
-                      ),
-                    ),
+                  : ShopExpensesView(month: _month),
             ),
           ],
         ),

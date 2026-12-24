@@ -173,6 +173,20 @@ class ShopRepository {
             ..limit(1))
           .getSingle();
 
+  Future<int> addCategory({
+    required int businessId,
+    required String name,
+    String icon = 'receipt',
+  }) => db
+      .into(db.expenseCategories)
+      .insert(
+        ExpenseCategoriesCompanion.insert(
+          businessId: businessId,
+          name: name.trim(),
+          icon: Value(icon),
+        ),
+      );
+
   Future<ExpenseCategory?> systemCategory(int businessId, String key) =>
       (db.select(db.expenseCategories)..where(
             (c) => c.businessId.equals(businessId) & c.systemKey.equals(key),

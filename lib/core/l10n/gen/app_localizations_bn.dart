@@ -1446,4 +1446,65 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get catOther => 'অন্যান্য';
+
+  @override
+  String get spentThisMonth => 'এই মাসে খরচ';
+
+  @override
+  String spentIn(String month) {
+    return '$month-এ খরচ';
+  }
+
+  @override
+  String monthAmount(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String get category => 'ধরন';
+
+  @override
+  String get newCategory => 'নতুন ধরন';
+
+  @override
+  String get categoryNameHint => 'যেমন মেরামত';
+
+  @override
+  String get billsComingUp => 'আসন্ন বিল';
+
+  @override
+  String get noBills =>
+      'কোনো বিল নেই। ভাড়া, বিদ্যুৎ বা ইন্টারনেট বিল যোগ করুন।';
+
+  @override
+  String get addBill => 'বিল যোগ করুন';
+
+  @override
+  String get billName => 'বিলের নাম';
+
+  @override
+  String get billNameHint => 'যেমন বিদ্যুৎ বিল';
+
+  @override
+  String get everyMonth => 'প্রতি মাসে';
+
+  @override
+  String get addExpense => 'খরচ যোগ করুন';
+
+  @override
+  String get noExpensesMonth => 'এই মাসে কোনো খরচ নেই';
+
+  @override
+  String get billSaved => 'বিল সেভ হয়েছে';
+
+  @override
+  String billOverdue(String date) {
+    return '$date-এ দেয় ছিল';
+  }
+
+  @override
+  String get removeBill => 'বিল সরান';
+
+  @override
+  String get chooseCategory => 'ধরন বাছুন';
 }

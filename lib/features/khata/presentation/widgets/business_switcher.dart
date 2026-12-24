@@ -5,13 +5,14 @@ import '../../../../app/prefs.dart';
 import '../../../../app/providers.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/form_widgets.dart';
+import '../../../../shared/widgets/text_prompt.dart';
 import '../../application/khata_providers.dart';
 import '../../data/khata_queries.dart';
 
 Future<void> showBusinessSwitcher(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (_) => const _BusinessSheet(),
     );
@@ -71,31 +72,13 @@ class _BusinessSheet extends ConsumerWidget {
   }
 
   Future<String?> _askName(BuildContext context) {
-    final c = TextEditingController();
     final l10n = context.l10n;
-    return showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.addBusiness),
-        content: LabeledField(
-          label: l10n.shopName,
-          controller: c,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          padding: EdgeInsets.zero,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, c.text),
-            child: Text(l10n.add),
-          ),
-        ],
-      ),
-    ).whenComplete(c.dispose);
+    return showTextPrompt(
+      context,
+      title: l10n.addBusiness,
+      hint: l10n.shopName,
+      saveLabel: l10n.add,
+    );
   }
 }
 
@@ -107,6 +90,7 @@ Future<(PartySort, PartyFilter)?> showFilterSheet(
 ) {
   return showModalBottomSheet<(PartySort, PartyFilter)>(
     context: context,
+    useRootNavigator: true,
     builder: (context) {
       final l10n = context.l10n;
       var s = sort;

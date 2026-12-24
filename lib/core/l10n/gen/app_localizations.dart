@@ -2594,6 +2594,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get catOther;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this month'**
+  String get spentThisMonth;
+
+  /// No description provided for @spentIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent in {month}'**
+  String spentIn(String month);
+
+  /// No description provided for @monthAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {amount}'**
+  String monthAmount(String month, String amount);
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get newCategory;
+
+  /// No description provided for @categoryNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Repairs'**
+  String get categoryNameHint;
+
+  /// No description provided for @billsComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'BILLS COMING UP'**
+  String get billsComingUp;
+
+  /// No description provided for @noBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills coming up. Add rent, electricity or internet to be reminded.'**
+  String get noBills;
+
+  /// No description provided for @addBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill'**
+  String get addBill;
+
+  /// No description provided for @billName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill name'**
+  String get billName;
+
+  /// No description provided for @billNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Electricity bill'**
+  String get billNameHint;
+
+  /// No description provided for @everyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get everyMonth;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get addExpense;
+
+  /// No description provided for @noExpensesMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses in this month'**
+  String get noExpensesMonth;
+
+  /// No description provided for @billSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill saved'**
+  String get billSaved;
+
+  /// No description provided for @billOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}'**
+  String billOverdue(String date);
+
+  /// No description provided for @removeBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bill'**
+  String get removeBill;
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get chooseCategory;
 }
 
 class _AppLocalizationsDelegate

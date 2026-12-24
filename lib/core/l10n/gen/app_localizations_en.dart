@@ -1466,6 +1466,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catOther => 'Other';
+
+  @override
+  String get spentThisMonth => 'Spent this month';
+
+  @override
+  String spentIn(String month) {
+    return 'Spent in $month';
+  }
+
+  @override
+  String monthAmount(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get categoryNameHint => 'e.g. Repairs';
+
+  @override
+  String get billsComingUp => 'BILLS COMING UP';
+
+  @override
+  String get noBills =>
+      'No bills coming up. Add rent, electricity or internet to be reminded.';
+
+  @override
+  String get addBill => 'Add bill';
+
+  @override
+  String get billName => 'Bill name';
+
+  @override
+  String get billNameHint => 'e.g. Electricity bill';
+
+  @override
+  String get everyMonth => 'Every month';
+
+  @override
+  String get addExpense => 'Add expense';
+
+  @override
+  String get noExpensesMonth => 'No expenses in this month';
+
+  @override
+  String get billSaved => 'Bill saved';
+
+  @override
+  String billOverdue(String date) {
+    return 'Was due $date';
+  }
+
+  @override
+  String get removeBill => 'Remove bill';
+
+  @override
+  String get chooseCategory => 'Choose a category';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

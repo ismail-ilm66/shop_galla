@@ -20,6 +20,7 @@ import '../../../shared/widgets/discard_guard.dart';
 import '../../../shared/widgets/party_avatar.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../../shared/widgets/text_prompt.dart';
 import '../../accounts/application/accounts_providers.dart';
 import '../../khata/application/khata_providers.dart';
 import '../../khata/data/khata_queries.dart';
@@ -65,32 +66,16 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
 
   Future<void> _editNote() async {
     final l10n = context.l10n;
-    final c = TextEditingController(text: _note);
-    final v = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.itemsOrNote),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          maxLength: 200,
-          textCapitalization: TextCapitalization.sentences,
-          onSubmitted: (v) => Navigator.pop(context, v),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, c.text),
-            child: Text(l10n.done),
-          ),
-        ],
-      ),
+    final v = await showTextPrompt(
+      context,
+      title: l10n.itemsOrNote,
+      initial: _note,
+      saveLabel: l10n.done,
+      maxLength: 200,
+      allowEmpty: true,
+      capitalization: TextCapitalization.sentences,
     );
-    c.dispose();
-    if (v != null) setState(() => _note = v.trim().isEmpty ? null : v.trim());
+    if (v != null) setState(() => _note = v.isEmpty ? null : v);
   }
 
   Future<void> _pickDue() async {

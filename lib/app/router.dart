@@ -65,8 +65,23 @@ abstract final class Routes {
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
   static String account(int id) => '/accounts/$id';
 
-  /// Cash in ([EntryKind.cashIn]) or Cash out ([EntryKind.cashOut]).
-  static String cashEntry(EntryKind kind) => '/cash-entry/${kind.name}';
+  /// Cash in, Cash out or Add expense ([EntryKind.expense]), optionally
+  /// preset (paying a bill).
+  static String cashEntry(
+    EntryKind kind, {
+    int? categoryId,
+    int? amount,
+    String? note,
+    int? billId,
+  }) => Uri(
+    path: '/cash-entry/${kind.name}',
+    queryParameters: {
+      'category': ?categoryId?.toString(),
+      'amount': ?amount?.toString(),
+      'note': ?note,
+      'bill': ?billId?.toString(),
+    },
+  ).toString();
 
   /// Move money, optionally preset: [from] / [to] account ids, or the
   /// cash account on one side ([fromCash] = deposit, [toCash] = withdraw).
@@ -167,9 +182,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.cashEntryPath,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => CashEntryScreen(
-          kind: EntryKind.values.byName(state.pathParameters['kind']!),
-        ),
+        builder: (context, state) {
+          final q = state.uri.queryParameters;
+          return CashEntryScreen(
+            kind: EntryKind.values.byName(state.pathParameters['kind']!),
+            categoryId: int.tryParse(q['category'] ?? ''),
+            amount: int.tryParse(q['amount'] ?? ''),
+            note: q['note'],
+            billId: int.tryParse(q['bill'] ?? ''),
+          );
+        },
       ),
       GoRoute(
         path: Routes.moveMoneyPath,

@@ -18,33 +18,53 @@ import '../../../shared/widgets/calc_amount_card.dart';
 import '../../../shared/widgets/calc_keypad.dart';
 import '../../../shared/widgets/discard_guard.dart';
 import '../../entries/application/saved_entry.dart';
+import '../../accounts/application/accounts_providers.dart';
+import '../../accounts/presentation/account_text.dart';
 import '../../expenses/application/expense_providers.dart';
 import '../../expenses/presentation/expense_text.dart';
 import '../application/cash_providers.dart';
 
-/// Cash in / Cash out from the Cash book. Cash in can be a cash sale
-/// (counts in sales and profit); cash out with a category is saved as a
-/// shop expense, without one as plain cash out.
+/// Cash in / Cash out from the Cash book, and Add expense. Cash in can be
+/// a cash sale (counts in sales and profit); cash out with a category is
+/// saved as a shop expense, without one as plain cash out. Add expense
+/// may be paid from any account and can pay a bill ([billId]).
 class CashEntryScreen extends ConsumerStatefulWidget {
-  const CashEntryScreen({super.key, required this.kind});
+  const CashEntryScreen({
+    super.key,
+    required this.kind,
+    this.categoryId,
+    this.amount,
+    this.note,
+    this.billId,
+  });
 
-  /// [EntryKind.cashIn] or [EntryKind.cashOut].
+  /// [EntryKind.cashIn], [EntryKind.cashOut] or [EntryKind.expense].
   final EntryKind kind;
+  final int? categoryId;
+  final int? amount;
+  final String? note;
+
+  /// The bill this expense pays: marked done (or moved on) after saving.
+  final int? billId;
 
   @override
   ConsumerState<CashEntryScreen> createState() => _CashEntryScreenState();
 }
 
 class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
-  CalcBuffer _calc = const CalcBuffer();
-  final _note = TextEditingController();
+  late CalcBuffer _calc = widget.amount == null
+      ? const CalcBuffer()
+      : CalcBuffer.fromMinor(widget.amount!);
+  late final _note = TextEditingController(text: widget.note);
   final _noteFocus = FocusNode();
   DateTime _date = DateTime.now();
   bool _sale = true;
-  int? _categoryId;
+  late int? _categoryId = widget.categoryId;
+  int? _accountId;
   bool _saving = false;
 
   bool get _in => widget.kind == EntryKind.cashIn;
+  bool get _expense => widget.kind == EntryKind.expense;
   Color get _color => _in ? AppColors.green : AppColors.red;
   int get _amount => _calc.evaluate() ?? 0;
 
@@ -89,13 +109,58 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
     );
   }
 
-  Future<void> _save(Account cash) async {
+  Future<void> _pickAccount(List<Account> accounts) async {
+    final l10n = context.l10n;
+    final fmt = ref.read(moneyFormatProvider);
+    final id = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                l10n.chooseAccount,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            for (final a in accounts)
+              ListTile(
+                leading: Icon(accountIcon(a.type), color: AppColors.indigo),
+                title: Text(a.name),
+                trailing: Text(fmt.format(a.balance)),
+                onTap: () => Navigator.pop(context, a.id),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (id != null) setState(() => _accountId = id);
+  }
+
+  Future<void> _save(Account account, List<ExpenseCategory> cats) async {
     if (_saving || _amount <= 0) return;
     setState(() => _saving = true);
     final note = _note.text.trim();
+    // An expense always has a category: "Other" when none was picked.
+    final category = _in
+        ? null
+        : (_categoryId ??
+              (_expense
+                  ? cats
+                        .where((c) => c.name == 'Other' && c.systemKey == null)
+                        .firstOrNull
+                        ?.id
+                  : null));
     final kind = _in
         ? EntryKind.cashIn
-        : (_categoryId == null ? EntryKind.cashOut : EntryKind.expense);
+        : (_expense || category != null
+              ? EntryKind.expense
+              : EntryKind.cashOut);
     final db = ref.read(databaseProvider);
     final id = await ref
         .read(ledgerRepositoryProvider)
@@ -106,11 +171,13 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
             amount: _amount,
             date: _date,
             note: note.isEmpty ? null : note,
-            accountId: cash.id,
-            categoryId: _in ? null : _categoryId,
+            accountId: account.id,
+            categoryId: category,
             isSale: _in && _sale,
           ),
         );
+    final bill = widget.billId;
+    if (bill != null) await ref.read(reminderRepositoryProvider).done(bill);
     final saved = await SavedEntry.load(
       db,
       id,
@@ -125,11 +192,14 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
     final l10n = context.l10n;
     final fmt = ref.watch(moneyFormatProvider);
     final cash = ref.watch(cashAccountProvider);
-    if (cash == null) return const Scaffold(body: SizedBox.shrink());
+    final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
+    final account =
+        accounts.where((a) => a.id == _accountId).firstOrNull ?? cash;
+    if (account == null) return const Scaffold(body: SizedBox.shrink());
     final categories =
         ref.watch(expenseCategoriesProvider).value ?? const <ExpenseCategory>[];
     final amount = _amount;
-    final after = cash.balance + (_in ? amount : -amount);
+    final after = account.balance + (_in ? amount : -amount);
     final today = dayOf(DateTime.now()) == dayOf(_date);
     final keypadVisible = !_noteFocus.hasFocus;
 
@@ -146,9 +216,11 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_in ? l10n.cashIn : l10n.cashOut),
               Text(
-                cash.name,
+                _expense ? l10n.addExpense : (_in ? l10n.cashIn : l10n.cashOut),
+              ),
+              Text(
+                account.name,
                 style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
               ),
             ],
@@ -164,7 +236,9 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
                     calc: _calc,
                     color: _color,
                     fmt: fmt,
-                    footer: '${l10n.cashInHandNow}: ${fmt.format(after)}',
+                    footer:
+                        '${account.type == AccountType.cash ? l10n.cashInHandNow : account.name}: '
+                        '${fmt.format(after)}',
                   ),
                   if (_in)
                     SwitchListTile(
@@ -182,7 +256,7 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
                       child: Text(
-                        l10n.whatFor,
+                        _expense ? l10n.category : l10n.whatFor,
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -250,15 +324,25 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: PillButton(
-                        icon: Icons.calendar_today_outlined,
-                        label: today
-                            ? l10n.todayWithDate(monthDay(l10n, _date))
-                            : shortDate(l10n, _date),
-                        onPressed: _pickDate,
-                      ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        PillButton(
+                          icon: Icons.calendar_today_outlined,
+                          label: today
+                              ? l10n.todayWithDate(monthDay(l10n, _date))
+                              : shortDate(l10n, _date),
+                          onPressed: _pickDate,
+                        ),
+                        if (_expense)
+                          PillButton(
+                            key: const Key('expenseAccountPill'),
+                            icon: accountIcon(account.type),
+                            label: l10n.viaAccount(account.name),
+                            onPressed: () => _pickAccount(accounts),
+                          ),
+                      ],
                     ),
                   ),
                 ],
@@ -282,7 +366,9 @@ class _CashEntryScreenState extends ConsumerState<CashEntryScreen> {
                   label: l10n.saveEntry,
                   icon: Icons.check_rounded,
                   color: _color,
-                  onPressed: amount > 0 && !_saving ? () => _save(cash) : null,
+                  onPressed: amount > 0 && !_saving
+                      ? () => _save(account, categories)
+                      : null,
                 ),
               ),
             ),

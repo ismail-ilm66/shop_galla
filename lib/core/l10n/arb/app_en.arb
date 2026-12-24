@@ -975,5 +975,47 @@
   "catSupplies": "Shop supplies",
   "catTea": "Tea & food",
   "catBankCharges": "Bank charges",
-  "catOther": "Other"
+  "catOther": "Other",
+  "spentThisMonth": "Spent this month",
+  "spentIn": "Spent in {month}",
+  "@spentIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "monthAmount": "{month}: {amount}",
+  "@monthAmount": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "category": "Category",
+  "newCategory": "New category",
+  "categoryNameHint": "e.g. Repairs",
+  "billsComingUp": "BILLS COMING UP",
+  "noBills": "No bills coming up. Add rent, electricity or internet to be reminded.",
+  "addBill": "Add bill",
+  "billName": "Bill name",
+  "billNameHint": "e.g. Electricity bill",
+  "everyMonth": "Every month",
+  "addExpense": "Add expense",
+  "noExpensesMonth": "No expenses in this month",
+  "billSaved": "Bill saved",
+  "billOverdue": "Was due {date}",
+  "@billOverdue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "removeBill": "Remove bill",
+  "chooseCategory": "Choose a category"
 }

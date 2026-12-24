@@ -21,6 +21,7 @@ import '../../../shared/widgets/discard_guard.dart';
 import '../../../shared/widgets/kind_widgets.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../../shared/widgets/text_prompt.dart';
 import '../../parties/application/party_providers.dart';
 import '../application/entry_providers.dart';
 import '../application/entry_rules.dart';
@@ -96,31 +97,16 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
 
   Future<void> _editNote() async {
     final l10n = context.l10n;
-    final c = TextEditingController(text: _note);
-    final v = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.itemsOrNote),
-        content: TextField(
-          controller: c,
-          autofocus: true,
-          maxLength: 200,
-          textCapitalization: TextCapitalization.sentences,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, c.text),
-            child: Text(l10n.done),
-          ),
-        ],
-      ),
+    final v = await showTextPrompt(
+      context,
+      title: l10n.itemsOrNote,
+      initial: _note,
+      saveLabel: l10n.done,
+      maxLength: 200,
+      allowEmpty: true,
+      capitalization: TextCapitalization.sentences,
     );
-    c.dispose();
-    if (v != null) setState(() => _note = v.trim().isEmpty ? null : v.trim());
+    if (v != null) setState(() => _note = v.isEmpty ? null : v);
   }
 
   /// Party balance after the edit.
