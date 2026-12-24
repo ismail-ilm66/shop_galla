@@ -3220,6 +3220,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingNext => 'Coming next';
+
+  @override
+  String get enterYourPin => 'Enter your 4-digit PIN';
+
+  @override
+  String get wrongPin => 'Wrong PIN. Try again.';
+
+  @override
+  String pinPaused(String time) {
+    return 'Too many tries. Try again in $time';
+  }
+
+  @override
+  String get forgotPinGoogle => 'Forgot PIN? Reset with Google account';
+
+  @override
+  String get forgotPinPhone => 'Forgot PIN? Use your phone\'s screen lock';
+
+  @override
+  String get unlockReason => 'Unlock Galla';
+
+  @override
+  String get resetPinReason => 'Confirm it\'s you to reset the PIN';
+
+  @override
+  String get lockTurnedOff =>
+      'App lock is off. Set a new PIN in More → App lock.';
+
+  @override
+  String get setPinTitle => 'Set a 4-digit PIN';
+
+  @override
+  String get setPinSub => 'You\'ll enter it when you open Galla';
+
+  @override
+  String get confirmPinTitle => 'Enter the PIN again';
+
+  @override
+  String get pinsDontMatch => 'The PINs don\'t match. Start again.';
+
+  @override
+  String get appLockOnToast => 'App lock is on';
+
+  @override
+  String get unlockWithFingerprint => 'Unlock with fingerprint';
+
+  @override
+  String get noFingerprintOnPhone => 'No fingerprint is set up on this phone';
+
+  @override
+  String get fingerprintReason => 'Confirm your fingerprint';
+
+  @override
+  String get lockAfterTitle => 'Lock after';
+
+  @override
+  String get lockRightAway => 'Right away';
+
+  @override
+  String lockAfterSeconds(int count) {
+    return 'After $count seconds';
+  }
+
+  @override
+  String lockAfterMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'After $count minutes',
+      one: 'After 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get enterCurrentPin => 'Enter your current PIN';
+
+  @override
+  String get enterPinToContinue => 'Enter your PIN to continue';
+
+  @override
+  String get appLockAbout =>
+      'Galla asks for the PIN when it opens, and before deleting.';
+
+  @override
+  String get appLockOff => 'Off';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

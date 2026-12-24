@@ -2288,5 +2288,51 @@
   "qrLabel": "Name on the QR (e.g. Easypaisa)",
   "qrSaved": "QR saved. It shows on every slip.",
   "saved": "Saved",
-  "comingNext": "Coming next"
+  "comingNext": "Coming next",
+  "enterYourPin": "Enter your 4-digit PIN",
+  "wrongPin": "Wrong PIN. Try again.",
+  "pinPaused": "Too many tries. Try again in {time}",
+  "@pinPaused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPinGoogle": "Forgot PIN? Reset with Google account",
+  "forgotPinPhone": "Forgot PIN? Use your phone's screen lock",
+  "unlockReason": "Unlock Galla",
+  "resetPinReason": "Confirm it's you to reset the PIN",
+  "lockTurnedOff": "App lock is off. Set a new PIN in More → App lock.",
+  "setPinTitle": "Set a 4-digit PIN",
+  "setPinSub": "You'll enter it when you open Galla",
+  "confirmPinTitle": "Enter the PIN again",
+  "pinsDontMatch": "The PINs don't match. Start again.",
+  "appLockOnToast": "App lock is on",
+  "unlockWithFingerprint": "Unlock with fingerprint",
+  "noFingerprintOnPhone": "No fingerprint is set up on this phone",
+  "fingerprintReason": "Confirm your fingerprint",
+  "lockAfterTitle": "Lock after",
+  "lockRightAway": "Right away",
+  "lockAfterSeconds": "After {count} seconds",
+  "@lockAfterSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lockAfterMinutes": "{count, plural, =1{After 1 minute} other{After {count} minutes}}",
+  "@lockAfterMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changePin": "Change PIN",
+  "enterCurrentPin": "Enter your current PIN",
+  "enterPinToContinue": "Enter your PIN to continue",
+  "appLockAbout": "Galla asks for the PIN when it opens, and before deleting.",
+  "appLockOff": "Off"
 }

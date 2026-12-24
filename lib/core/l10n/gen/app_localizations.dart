@@ -5480,6 +5480,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming next'**
   String get comingNext;
+
+  /// No description provided for @enterYourPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your 4-digit PIN'**
+  String get enterYourPin;
+
+  /// No description provided for @wrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN. Try again.'**
+  String get wrongPin;
+
+  /// No description provided for @pinPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {time}'**
+  String pinPaused(String time);
+
+  /// No description provided for @forgotPinGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN? Reset with Google account'**
+  String get forgotPinGoogle;
+
+  /// No description provided for @forgotPinPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN? Use your phone\'s screen lock'**
+  String get forgotPinPhone;
+
+  /// No description provided for @unlockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Galla'**
+  String get unlockReason;
+
+  /// No description provided for @resetPinReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to reset the PIN'**
+  String get resetPinReason;
+
+  /// No description provided for @lockTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is off. Set a new PIN in More → App lock.'**
+  String get lockTurnedOff;
+
+  /// No description provided for @setPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a 4-digit PIN'**
+  String get setPinTitle;
+
+  /// No description provided for @setPinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll enter it when you open Galla'**
+  String get setPinSub;
+
+  /// No description provided for @confirmPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN again'**
+  String get confirmPinTitle;
+
+  /// No description provided for @pinsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs don\'t match. Start again.'**
+  String get pinsDontMatch;
+
+  /// No description provided for @appLockOnToast.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is on'**
+  String get appLockOnToast;
+
+  /// No description provided for @unlockWithFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with fingerprint'**
+  String get unlockWithFingerprint;
+
+  /// No description provided for @noFingerprintOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint is set up on this phone'**
+  String get noFingerprintOnPhone;
+
+  /// No description provided for @fingerprintReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your fingerprint'**
+  String get fingerprintReason;
+
+  /// No description provided for @lockAfterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after'**
+  String get lockAfterTitle;
+
+  /// No description provided for @lockRightAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Right away'**
+  String get lockRightAway;
+
+  /// No description provided for @lockAfterSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'After {count} seconds'**
+  String lockAfterSeconds(int count);
+
+  /// No description provided for @lockAfterMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{After 1 minute} other{After {count} minutes}}'**
+  String lockAfterMinutes(int count);
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @enterCurrentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current PIN'**
+  String get enterCurrentPin;
+
+  /// No description provided for @enterPinToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN to continue'**
+  String get enterPinToContinue;
+
+  /// No description provided for @appLockAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla asks for the PIN when it opens, and before deleting.'**
+  String get appLockAbout;
+
+  /// No description provided for @appLockOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get appLockOff;
 }
 
 class _AppLocalizationsDelegate

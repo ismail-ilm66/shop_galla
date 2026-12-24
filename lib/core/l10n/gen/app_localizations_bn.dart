@@ -3174,4 +3174,86 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get comingNext => 'শীঘ্রই আসছে';
+
+  @override
+  String get enterYourPin => 'আপনার ৪ সংখ্যার PIN দিন';
+
+  @override
+  String get wrongPin => 'ভুল PIN। আবার চেষ্টা করুন।';
+
+  @override
+  String pinPaused(String time) {
+    return 'অনেকবার চেষ্টা হয়েছে। $time পরে আবার চেষ্টা করুন';
+  }
+
+  @override
+  String get forgotPinGoogle =>
+      'PIN ভুলে গেছেন? Google অ্যাকাউন্ট দিয়ে রিসেট করুন';
+
+  @override
+  String get forgotPinPhone => 'PIN ভুলে গেছেন? ফোনের স্ক্রিন লক ব্যবহার করুন';
+
+  @override
+  String get unlockReason => 'গাল্লা খুলুন';
+
+  @override
+  String get resetPinReason => 'PIN রিসেট করতে নিশ্চিত করুন এটি আপনি';
+
+  @override
+  String get lockTurnedOff => 'অ্যাপ লক বন্ধ। More → App lock-এ নতুন PIN দিন।';
+
+  @override
+  String get setPinTitle => '৪ সংখ্যার PIN দিন';
+
+  @override
+  String get setPinSub => 'গাল্লা খোলার সময় এটি দিতে হবে';
+
+  @override
+  String get confirmPinTitle => 'PIN আবার দিন';
+
+  @override
+  String get pinsDontMatch => 'PIN মেলেনি। আবার শুরু করুন।';
+
+  @override
+  String get appLockOnToast => 'অ্যাপ লক চালু';
+
+  @override
+  String get unlockWithFingerprint => 'আঙুলের ছাপে খুলুন';
+
+  @override
+  String get noFingerprintOnPhone => 'এই ফোনে আঙুলের ছাপ সেট নেই';
+
+  @override
+  String get fingerprintReason => 'আঙুলের ছাপ নিশ্চিত করুন';
+
+  @override
+  String get lockAfterTitle => 'কখন লক হবে';
+
+  @override
+  String get lockRightAway => 'সাথে সাথে';
+
+  @override
+  String lockAfterSeconds(int count) {
+    return '$count সেকেন্ড পরে';
+  }
+
+  @override
+  String lockAfterMinutes(int count) {
+    return '$count মিনিট পরে';
+  }
+
+  @override
+  String get changePin => 'PIN বদলান';
+
+  @override
+  String get enterCurrentPin => 'বর্তমান PIN দিন';
+
+  @override
+  String get enterPinToContinue => 'চালিয়ে যেতে PIN দিন';
+
+  @override
+  String get appLockAbout => 'গাল্লা খোলার সময় এবং কিছু মোছার আগে PIN চায়।';
+
+  @override
+  String get appLockOff => 'বন্ধ';
 }

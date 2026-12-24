@@ -3174,4 +3174,87 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get comingNext => 'جلد آ رہا ہے';
+
+  @override
+  String get enterYourPin => 'اپنا 4 ہندسوں کا PIN لکھیں';
+
+  @override
+  String get wrongPin => 'غلط PIN۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String pinPaused(String time) {
+    return 'بہت زیادہ کوششیں۔ $time بعد دوبارہ کوشش کریں';
+  }
+
+  @override
+  String get forgotPinGoogle => 'PIN بھول گئے؟ گوگل اکاؤنٹ سے ری سیٹ کریں';
+
+  @override
+  String get forgotPinPhone => 'PIN بھول گئے؟ فون کا اسکرین لاک استعمال کریں';
+
+  @override
+  String get unlockReason => 'گلہ کھولیں';
+
+  @override
+  String get resetPinReason => 'PIN ری سیٹ کرنے کے لیے تصدیق کریں کہ یہ آپ ہیں';
+
+  @override
+  String get lockTurnedOff =>
+      'ایپ لاک بند ہو گیا۔ More → App lock میں نیا PIN لگائیں۔';
+
+  @override
+  String get setPinTitle => '4 ہندسوں کا PIN بنائیں';
+
+  @override
+  String get setPinSub => 'گلہ کھولتے وقت یہ لکھنا ہوگا';
+
+  @override
+  String get confirmPinTitle => 'PIN دوبارہ لکھیں';
+
+  @override
+  String get pinsDontMatch => 'PIN ایک جیسے نہیں۔ دوبارہ شروع کریں۔';
+
+  @override
+  String get appLockOnToast => 'ایپ لاک چالو ہے';
+
+  @override
+  String get unlockWithFingerprint => 'فنگر پرنٹ سے کھولیں';
+
+  @override
+  String get noFingerprintOnPhone => 'اس فون پر فنگر پرنٹ سیٹ نہیں';
+
+  @override
+  String get fingerprintReason => 'اپنا فنگر پرنٹ تصدیق کریں';
+
+  @override
+  String get lockAfterTitle => 'کب لاک ہو';
+
+  @override
+  String get lockRightAway => 'فوراً';
+
+  @override
+  String lockAfterSeconds(int count) {
+    return '$count سیکنڈ بعد';
+  }
+
+  @override
+  String lockAfterMinutes(int count) {
+    return '$count منٹ بعد';
+  }
+
+  @override
+  String get changePin => 'PIN بدلیں';
+
+  @override
+  String get enterCurrentPin => 'موجودہ PIN لکھیں';
+
+  @override
+  String get enterPinToContinue => 'آگے بڑھنے کے لیے PIN لکھیں';
+
+  @override
+  String get appLockAbout =>
+      'گلہ کھلتے وقت اور کچھ مٹانے سے پہلے PIN مانگتا ہے۔';
+
+  @override
+  String get appLockOff => 'بند';
 }

@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/toast.dart';
+import '../../../security/application/app_lock.dart';
+import '../../../security/presentation/pin_flows.dart';
 import 'onb_scaffold.dart';
 
 /// Step 4: optional app lock and Google Drive backup.
-class SecureStep extends StatelessWidget {
+class SecureStep extends ConsumerWidget {
   const SecureStep({super.key, required this.onNext});
 
   final VoidCallback onNext;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     Widget header(
       IconData icon,
@@ -61,7 +64,7 @@ class SecureStep extends StatelessWidget {
       onNext: onNext,
       children: [
         const SizedBox(height: 20),
-        // App lock and Drive are wired in M9.2 / M9.3.
+        // Drive is wired in M9.3.
         AppCard(
           margin: const EdgeInsets.symmetric(horizontal: 20),
           padding: const EdgeInsets.all(16),
@@ -70,8 +73,9 @@ class SecureStep extends StatelessWidget {
             l10n.appLock,
             l10n.appLockSub,
             trailing: Switch(
-              value: false,
-              onChanged: (_) => showToast(context, l10n.comingSoon),
+              key: const Key('onbLockSwitch'),
+              value: ref.watch(appLockProvider.select((s) => s.enabled)),
+              onChanged: (on) => toggleAppLock(context, ref, on: on),
             ),
           ),
         ),

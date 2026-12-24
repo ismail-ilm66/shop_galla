@@ -3174,4 +3174,87 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get comingNext => 'जल्द आ रहा है';
+
+  @override
+  String get enterYourPin => 'अपना 4 अंकों का PIN डालें';
+
+  @override
+  String get wrongPin => 'गलत PIN। फिर कोशिश करें।';
+
+  @override
+  String pinPaused(String time) {
+    return 'बहुत ज़्यादा कोशिशें। $time बाद फिर कोशिश करें';
+  }
+
+  @override
+  String get forgotPinGoogle => 'PIN भूल गए? Google खाते से रीसेट करें';
+
+  @override
+  String get forgotPinPhone => 'PIN भूल गए? फ़ोन का स्क्रीन लॉक इस्तेमाल करें';
+
+  @override
+  String get unlockReason => 'गल्ला खोलें';
+
+  @override
+  String get resetPinReason => 'PIN रीसेट करने के लिए पुष्टि करें कि यह आप हैं';
+
+  @override
+  String get lockTurnedOff =>
+      'ऐप लॉक बंद हो गया। More → App lock में नया PIN लगाएँ।';
+
+  @override
+  String get setPinTitle => '4 अंकों का PIN बनाएँ';
+
+  @override
+  String get setPinSub => 'गल्ला खोलते समय यह डालना होगा';
+
+  @override
+  String get confirmPinTitle => 'PIN फिर से डालें';
+
+  @override
+  String get pinsDontMatch => 'PIN मेल नहीं खाते। फिर से शुरू करें।';
+
+  @override
+  String get appLockOnToast => 'ऐप लॉक चालू है';
+
+  @override
+  String get unlockWithFingerprint => 'फ़िंगरप्रिंट से खोलें';
+
+  @override
+  String get noFingerprintOnPhone => 'इस फ़ोन पर फ़िंगरप्रिंट सेट नहीं है';
+
+  @override
+  String get fingerprintReason => 'अपना फ़िंगरप्रिंट पुष्टि करें';
+
+  @override
+  String get lockAfterTitle => 'कब लॉक हो';
+
+  @override
+  String get lockRightAway => 'तुरंत';
+
+  @override
+  String lockAfterSeconds(int count) {
+    return '$count सेकंड बाद';
+  }
+
+  @override
+  String lockAfterMinutes(int count) {
+    return '$count मिनट बाद';
+  }
+
+  @override
+  String get changePin => 'PIN बदलें';
+
+  @override
+  String get enterCurrentPin => 'मौजूदा PIN डालें';
+
+  @override
+  String get enterPinToContinue => 'आगे बढ़ने के लिए PIN डालें';
+
+  @override
+  String get appLockAbout =>
+      'गल्ला खुलते समय और कुछ मिटाने से पहले PIN माँगता है।';
+
+  @override
+  String get appLockOff => 'बंद';
 }

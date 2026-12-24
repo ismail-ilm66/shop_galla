@@ -65,6 +65,8 @@ dependencies:
   google_mlkit_barcode_scanning: ^0.15.0
   speech_to_text: ^7.4.0
   in_app_review: ^2.0.12
+  local_auth: ^3.0.2
+  cryptography: ^2.9.0
 
 dev_dependencies:
   flutter_test:

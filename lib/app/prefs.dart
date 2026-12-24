@@ -40,6 +40,15 @@ abstract final class PrefKeys {
   static const voicePriceCheck = 'voicePriceCheck';
   static const voiceOnlineNotice = 'voiceOnlineNotice';
   static const voiceBillTip = 'voiceBillTip';
+
+  /// App lock: the PIN as a salted PBKDF2 hash (never the PIN; empty = off),
+  /// fingerprint on, seconds away before it locks, wrong tries in a row
+  /// and the pause after too many (ms since epoch).
+  static const lockPin = 'lockPin';
+  static const lockBiometric = 'lockBiometric';
+  static const lockAfter = 'lockAfter';
+  static const lockFailures = 'lockFailures';
+  static const lockUntil = 'lockUntil';
 }
 
 /// Typed, synchronous view of the settings table.

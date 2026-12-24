@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/l10n.dart';
 import '../core/theme/app_theme.dart';
+import '../features/security/presentation/lock_gate.dart';
 import '../features/reminders/application/alert_sync.dart';
 import 'prefs.dart';
 import 'router.dart';
@@ -41,7 +42,7 @@ class GallaApp extends ConsumerWidget {
         value: SystemUiOverlayStyle.dark.copyWith(
           statusBarColor: Colors.transparent,
         ),
-        child: TextScaleClamp(child: child!),
+        child: TextScaleClamp(child: LockGate(child: child!)),
       ),
     );
   }

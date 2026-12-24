@@ -16,6 +16,8 @@ import '../../../data/db/app_database.dart';
 import '../../../data/repositories/product_repository.dart';
 import '../../products/application/product_providers.dart';
 import '../../scan/application/pending_bills.dart';
+import '../../security/application/app_lock.dart';
+import '../../security/presentation/pin_flows.dart';
 import '../../settings/application/settings_actions.dart';
 
 /// More tab (brief §7.8 #30, canvas Settings): my shop, the app, help.
@@ -37,6 +39,7 @@ class MoreScreen extends ConsumerWidget {
     );
     final phone = business?.phone;
     final sounds = prefs.flag(PrefKeys.sounds);
+    final lockOn = ref.watch(appLockProvider.select((s) => s.enabled));
     void toggleSounds(bool on) =>
         ref.read(appPrefsProvider.notifier).setFlag(PrefKeys.sounds, on);
 
@@ -129,7 +132,14 @@ class MoreScreen extends ConsumerWidget {
                 icon: Icons.lock_outline_rounded,
                 title: l10n.appLock,
                 subtitle: l10n.pinAndFingerprint,
-                onTap: () => context.push(Routes.appLockSettings),
+                trailing: Switch(
+                  key: const Key('moreLockSwitch'),
+                  value: lockOn,
+                  onChanged: (on) => toggleAppLock(context, ref, on: on),
+                ),
+                onTap: () => lockOn
+                    ? context.push(Routes.appLockSettings)
+                    : toggleAppLock(context, ref, on: true),
               ),
               _Tile(
                 key: const Key('moreBackup'),

@@ -32,6 +32,7 @@ Future<bool> deleteEntryFlow(
   final ok = await showModalBottomSheet<bool>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     backgroundColor: AppColors.background,
     builder: (context) =>
         _DeleteSheet(entry: entry, party: party, lockOn: guard.lockOn),
@@ -123,7 +124,7 @@ class _DeleteSheet extends ConsumerWidget {
     }
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
