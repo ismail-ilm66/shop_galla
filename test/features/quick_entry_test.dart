@@ -104,6 +104,24 @@ void main() {
     await h.dispose(tester);
   });
 
+  testWidgets('the Undo snackbar goes away by itself', (tester) async {
+    final (h, id) = await openQuick(tester);
+    await keys(tester, '5 00');
+    await tester.tap(find.byKey(ValueKey('quickParty$id')));
+    await Harness.tapAndSettle(tester, find.byKey(const Key('quickInButton')));
+    await tester.pump(SuccessScreen.autoClose);
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsNothing);
+    expect(
+      find.byKey(const Key('quickEntryButton')).hitTestable(),
+      findsOneWidget,
+    );
+    await h.dispose(tester);
+  });
+
   testWidgets('second quick entry within 10 s gets a toast, not the screen', (
     tester,
   ) async {

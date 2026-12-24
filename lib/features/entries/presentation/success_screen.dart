@@ -128,6 +128,9 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen>
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
+          // Flutter keeps a snackbar with an action up until tapped unless
+          // told otherwise; Undo here lasts only its window.
+          persist: false,
           content: Text(l10n.amountSaved(fmt.format(s.entry.amount))),
           duration: left < const Duration(seconds: 2)
               ? const Duration(seconds: 2)

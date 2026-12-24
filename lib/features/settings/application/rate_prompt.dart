@@ -57,7 +57,7 @@ Future<bool> maybeAskForReview(Read read, {DateTime? now}) async {
                 .getSingle())
             .read<int>('n');
     if (!shouldAskForReview(
-      firstOpen: _at(prefs[PrefKeys.firstOpenAt]),
+      firstOpen: DateTime.tryParse(prefs[PrefKeys.firstUseAt] ?? ''),
       entries: entries,
       lastAsked: _at(prefs[PrefKeys.reviewAskedAt]),
       now: at,

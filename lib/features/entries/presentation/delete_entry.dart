@@ -54,6 +54,9 @@ Future<bool> deleteEntryFlow(
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
+        // Flutter keeps a snackbar with an action up until tapped unless
+        // told otherwise; Undo here lasts only its window.
+        persist: false,
         duration: const Duration(seconds: 5),
         content: Text(
           party == null

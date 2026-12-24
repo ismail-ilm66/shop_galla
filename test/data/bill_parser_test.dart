@@ -100,6 +100,35 @@ void main() {
     expect(b.paid, isNull);
   });
 
+  test('Item / Qty / Rate / Amount; O read for 0; qty stuck to the name', () {
+    var y = 0.0;
+    final lines = <OcrLine>[];
+    void row(List<(String, double)> cells, [double h = 20]) {
+      for (final (t, x) in cells) {
+        lines.add(OcrLine(t, x, y, x + t.length * h * 0.5, y + h));
+      }
+      y += h + 14;
+    }
+
+    row([('AYAN MARKETING', 40)], 40);
+    row([('Bill No: 26139', 40), ('Date: 12/12/2026', 300)]);
+    row([('Item', 40), ('Qty', 250), ('Rate', 340), ('Amount', 440)]);
+    row([('Sugar 5Okg', 40), ('2', 300), ('7200', 370), ('14400', 480)]);
+    row([('Cooking Oil 5L', 40), ('3', 320), ('2650', 380), ('7950', 500)]);
+    // The recognizer joined the Qty cell to the name.
+    row([('Rice Basmati 1Okg 1', 40), ('3100', 400), ('3100', 520)]);
+    row([('TOTAL', 40), ('25450', 460)], 26);
+
+    final b = parseBill(lines);
+    expect(b.items.map((i) => (i.name, i.qty, i.amount, i.rate)), [
+      ('Sugar 50kg', 2000, 1440000, 720000),
+      ('Cooking Oil 5L', 3000, 795000, 265000),
+      ('Rice Basmati 10kg', 1000, 310000, 310000),
+    ]);
+    expect(b.total, 2545000);
+    expect(b.itemsMatch, isTrue);
+  });
+
   test('nothing readable is not confident', () {
     expect(parseBill(const []).confident, isFalse);
     final b = parseBill(const [

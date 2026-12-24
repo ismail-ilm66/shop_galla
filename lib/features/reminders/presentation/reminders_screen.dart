@@ -76,6 +76,9 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
+          // Flutter keeps a snackbar with an action up until tapped unless
+          // told otherwise; Undo here lasts only its window.
+          persist: false,
           content: Text(l10n.markedDone),
           action: SnackBarAction(label: l10n.undo, onPressed: undo),
         ),

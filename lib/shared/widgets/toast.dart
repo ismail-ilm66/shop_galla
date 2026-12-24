@@ -13,6 +13,9 @@ void showToast(
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
+        // Flutter keeps a snackbar with an action up until tapped unless
+        // told otherwise; Undo here lasts only its window.
+        persist: false,
         content: Text(message),
         duration: duration,
         action: actionLabel == null

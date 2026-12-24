@@ -12,6 +12,7 @@ import '../features/backup/application/backup_controller.dart';
 import '../features/backup/data/backup_service.dart';
 import '../features/backup/data/google_drive_store.dart';
 import 'background_jobs.dart';
+import 'dev_seed.dart';
 import 'galla_app.dart';
 import 'prefs.dart';
 import 'providers.dart';
@@ -21,17 +22,13 @@ import 'telemetry.dart';
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   final db = AppDatabase.open();
-  final (_, prefs, _) = await (
+  final (_, loaded, _) = await (
     initL10n(),
     SettingsRepository(db).all(),
     Telemetry.init(),
   ).wait;
-  // When "7 days of use" starts, for the rate prompt (brief §12).
-  if (prefs[PrefKeys.firstOpenAt] == null) {
-    final now = '${DateTime.now().millisecondsSinceEpoch}';
-    prefs[PrefKeys.firstOpenAt] = now;
-    unawaited(SettingsRepository(db).set(PrefKeys.firstOpenAt, now));
-  }
+  // Debug / profile speed checks only (--dart-define=GALLA_SEED=5000).
+  final prefs = await DevSeed.runIfAsked(db, loaded);
   // Trash older than 30 days goes for good (brief §9); off the start path.
   unawaited(LedgerRepository(db).purgeTrash());
   runApp(AppRoot(db: db, prefs: prefs));

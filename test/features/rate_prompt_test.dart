@@ -49,13 +49,13 @@ void main() {
     final asked = <int>[];
     final id = await h.run(tester, () async {
       final first = DateTime.now().subtract(Duration(days: usedDays));
-      h.prefs[PrefKeys.firstOpenAt] = '${first.millisecondsSinceEpoch}';
+      h.prefs[PrefKeys.firstUseAt] = first.toIso8601String();
       await h.db
           .into(h.db.settings)
           .insert(
             SettingsCompanion.insert(
-              key: PrefKeys.firstOpenAt,
-              value: '${first.millisecondsSinceEpoch}',
+              key: PrefKeys.firstUseAt,
+              value: first.toIso8601String(),
             ),
           );
       final other = await h.shop.addParty(

@@ -268,6 +268,19 @@ ParsedItem? _item(_Row r) {
   int? qty = nums.length >= 2 && qtys.isNotEmpty && qtys.first > 0
       ? qtys.first
       : null;
+  // Rate and amount the same: one of it, not "3100 × Rs 1".
+  if (nums.length == 2 && nums[0] == nums[1]) qty = 1000;
+  // The Qty cell read together with the name: "Rice Basmati 10kg 1".
+  final stuck = _stuckQty.firstMatch(name);
+  // Only with a rate to check it against: "Surf Excel 500" keeps its size.
+  if (stuck != null && nums.length >= 2) {
+    final q = _qty(stuck.group(2)!);
+    final rate = nums[nums.length - 2];
+    if (q > 0 && ((rate * q / 1000) - nums.last).abs() <= nums.last / 100 + 1) {
+      name = stuck.group(1)!;
+      qty = q;
+    }
+  }
   if (desc.isEmpty || nums.isEmpty) {
     // One merged line: "4.5 LTR BOTTLE CANOLA 4 11931.0".
     final m = _mergedRow.firstMatch(r.text);
@@ -281,6 +294,7 @@ ParsedItem? _item(_Row r) {
   if (_letters(name) < 2 || nums.isEmpty) return null;
   final amount = nums.last;
   if (amount <= 0) return null;
+  name = _digitOs(name);
   return ParsedItem(
     name: _pretty(name),
     raw: name.trim(),
@@ -331,6 +345,19 @@ final _paidRe = RegExp(
 final _mergedRow = RegExp(
   r'^(.*?[A-Za-z].*?)\s+(\d+(?:\.\d+)?)\s+(?:.*\s)?(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*$',
 );
+final _stuckQty = RegExp(r'^(.*[A-Za-z].*?)\s+(\d{1,3}(?:\.\d+)?)$');
+
+/// "5Okg" → "50kg": the letter O read for a zero next to digits.
+String _digitOs(String s) => s.replaceAllMapped(
+  RegExp(r'\S*\d\S*'),
+  (m) => m
+      .group(0)!
+      .replaceAllMapped(
+        RegExp(r'(?<=\d)[Oo]+|[Oo]+(?=\d)'),
+        (o) => '0' * o.group(0)!.length,
+      ),
+);
+
 final _numRe = RegExp(r'\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?');
 
 int _letters(String s) => RegExp('[A-Za-z]').allMatches(s).length;
