@@ -9,7 +9,7 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
-  String get appName => 'گلہ';
+  String get appName => 'شاپ گلہ';
 
   @override
   String get splashTagline => 'دکان کا کھاتہ اور ادھار بک';

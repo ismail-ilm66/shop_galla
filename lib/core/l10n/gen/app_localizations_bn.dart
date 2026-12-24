@@ -9,7 +9,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appName => 'গাল্লা';
+  String get appName => 'শপ গাল্লা';
 
   @override
   String get splashTagline => 'দোকানের খাতা ও বাকির বই';

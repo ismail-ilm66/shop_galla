@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appName => 'गल्ला';
+  String get appName => 'शॉप गल्ला';
 
   @override
   String get splashTagline => 'दुकान खाता और उधार बही';

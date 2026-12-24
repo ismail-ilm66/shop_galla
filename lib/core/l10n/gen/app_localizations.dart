@@ -108,7 +108,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Galla'**
+  /// **'Shop Galla'**
   String get appName;
 
   /// No description provided for @splashTagline.

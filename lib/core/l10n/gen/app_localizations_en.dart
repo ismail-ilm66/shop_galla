@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Galla';
+  String get appName => 'Shop Galla';
 
   @override
   String get splashTagline => 'Shop ledger & credit book';

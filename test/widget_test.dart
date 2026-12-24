@@ -17,7 +17,7 @@ void main() {
     final screenMid =
         tester.view.physicalSize.width / tester.view.devicePixelRatio / 2;
     expect(tester.getCenter(find.text('SWTNOA')).dx, closeTo(screenMid, 1));
-    expect(tester.getCenter(find.text('Galla')).dx, closeTo(screenMid, 1));
+    expect(tester.getCenter(find.text('Shop Galla')).dx, closeTo(screenMid, 1));
     await tester.pump(SplashScreen.duration);
     await tester.pumpAndSettle();
     expect(find.byType(SplashScreen), findsNothing);
