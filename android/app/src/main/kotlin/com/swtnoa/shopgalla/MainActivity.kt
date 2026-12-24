@@ -1,4 +1,4 @@
-package com.swtnoa.galla
+package com.swtnoa.shopgalla
 
 import android.content.ActivityNotFoundException
 import android.content.Context

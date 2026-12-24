@@ -10,7 +10,7 @@ does without (crash reports, feedback email):
 | Google Drive backup | OAuth client, `GALLA_GOOGLE_SERVER_CLIENT_ID` | Backup screen says backup isn't set up; data stays on the phone |
 | Crash reports and analytics | `android/app/google-services.json` | Off; nothing is sent |
 | Send feedback by email | `GALLA_FEEDBACK_EMAIL` | Send feedback opens the share sheet instead |
-| Release build | `android/key.properties` + upload keystore | `flutter build … --release` stops with an error |
+| Release build for Play | `android/key.properties` + upload keystore | Signed with the debug key: installs on phones for testing, but Play rejects the upload |
 
 None of these files or values are in git (`.gitignore` covers
 `google-services.json`, `key.properties`, `*.jks`, `*.keystore`).
@@ -60,8 +60,13 @@ keyAlias=upload
 keyPassword=…
 ```
 
-Without this file a release build fails with *"Release builds need
-android/key.properties…"*. It never falls back to the debug key.
+Without this file a release build is signed with the debug key and Gradle
+prints *"WARNING: no android/key.properties…"*. That APK installs and runs
+like the real one, so it's fine for testing, but Google Play refuses
+debug-signed uploads. Create the upload key before the first upload, and
+don't hand out debug-signed builds: an install signed with one key can't be
+updated by a build signed with another (users would have to uninstall and
+lose their data).
 
 Build the Play upload:
 
@@ -95,7 +100,7 @@ Backups go to the app's hidden Drive folder (`appDataFolder`, scope
    classification shown there; Google may ask for verification before
    release.
 3. **Credentials → OAuth client ID → Android**, package
-   `com.swtnoa.galla`, one client for each SHA-1 that will sign the app:
+   `com.swtnoa.shopgalla`, one client for each SHA-1 that will sign the app:
    - Play App Signing key (Play Console → Test and release → App
      integrity), the one that signs what users install,
    - the upload key: `keytool -list -v -keystore ~/keys/galla-upload.jks`,
@@ -112,7 +117,7 @@ backup · Restore*. Entries, photos, edit history and trash come back
 ## 5. Crash reports and analytics (Firebase)
 
 1. Create a Firebase project (Analytics on), add the Android app
-   `com.swtnoa.galla`, and download `google-services.json` to
+   `com.swtnoa.shopgalla`, and download `google-services.json` to
    `android/app/google-services.json`.
 2. That's all for the build: Gradle applies the Google services and
    Crashlytics plugins only when the file is there, and the app starts

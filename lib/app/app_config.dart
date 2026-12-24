@@ -1,6 +1,6 @@
 /// Build-time settings (see docs/SETUP.md). Nothing here is secret.
 abstract final class AppConfig {
-  static const packageName = 'com.swtnoa.galla';
+  static const packageName = 'com.swtnoa.shopgalla';
 
   static const storeLink =
       'https://play.google.com/store/apps/details?id=$packageName';

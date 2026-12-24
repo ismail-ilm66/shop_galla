@@ -8,8 +8,9 @@ plugins {
 }
 
 // Release signing (upload key) from android/key.properties, never committed
-// (see docs/SETUP.md). Unlike debug builds, a release build without it
-// stops with an error instead of quietly signing with the debug key.
+// (see docs/SETUP.md). Until that file exists, release builds are signed
+// with the debug key so they can be tried on phones; Google Play refuses
+// those, so the upload key is needed before the first upload.
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("key.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -21,9 +22,9 @@ gradle.taskGraph.whenReady {
         it.project == project && Regex("^(assemble|bundle|package)Release$").matches(it.name)
     }
     if (release && !hasReleaseKey) {
-        throw GradleException(
-            "Release builds need android/key.properties with the upload key " +
-                "(storeFile, storePassword, keyAlias, keyPassword). See docs/SETUP.md.",
+        logger.quiet(
+            "WARNING: no android/key.properties: this release build is signed with the " +
+                "DEBUG key. Fine for testing; Google Play will not accept it. See docs/SETUP.md.",
         )
     }
 }
@@ -43,7 +44,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.swtnoa.galla"
+    namespace = "com.swtnoa.shopgalla"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -55,7 +56,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.swtnoa.galla"
+        applicationId = "com.swtnoa.shopgalla"
         // Brief §3: Android 7.0+.
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
@@ -77,6 +78,7 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             // R8: shrink code and resources (brief §4: small download).
             isMinifyEnabled = true
             isShrinkResources = true
