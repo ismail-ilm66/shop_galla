@@ -21,6 +21,7 @@ import '../../../shared/widgets/toast.dart';
 import '../../bill/presentation/bill_lines.dart';
 import '../../parties/application/party_providers.dart';
 import '../../products/application/product_providers.dart';
+import '../../products/presentation/product_scan_flow.dart';
 import '../application/pending_bills.dart';
 
 /// Add details later (brief §7.3 #15, canvas CompleteBill): the photo on
@@ -298,6 +299,15 @@ class _CompleteBillScreenState extends ConsumerState<CompleteBillScreen> {
                 decoration: InputDecoration(
                   hintText: l10n.addItemSearch,
                   prefixIcon: const Icon(Icons.add_rounded),
+                  suffixIcon: IconButton(
+                    key: const Key('detailScanCode'),
+                    tooltip: l10n.scanBarcode,
+                    icon: const Icon(Icons.qr_code_scanner_rounded),
+                    onPressed: () async {
+                      final p = await scanProductCode(context, ref);
+                      if (p != null && mounted) await _add(p, purchase);
+                    },
+                  ),
                 ),
               ),
             ),

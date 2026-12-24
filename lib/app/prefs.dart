@@ -28,6 +28,9 @@ abstract final class PrefKeys {
 
   /// Day ("YYYY-MM-DD") the low-stock to-do was marked done.
   static const lowStockSeen = 'lowStockSeen';
+
+  /// Day the "Check expiry" to-do was marked done.
+  static const expirySeen = 'expirySeen';
 }
 
 /// Typed, synchronous view of the settings table.

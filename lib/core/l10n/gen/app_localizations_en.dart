@@ -2639,7 +2639,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get addItemSearch => 'Add item: search products';
+  String get addItemSearch => 'Add item: search or scan barcode';
 
   @override
   String itemsCaps(int count) {
@@ -2752,6 +2752,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemName => 'Item name';
+
+  @override
+  String get labelAndBarcode => 'Label + barcode';
+
+  @override
+  String get fitLabelHint => 'Fit the label inside the corners';
+
+  @override
+  String get pointAtBarcode => 'Point at the barcode';
+
+  @override
+  String get barcodeFoundTakeLabel => 'Barcode found · take the label photo';
+
+  @override
+  String get noBarcodeFound => 'No barcode found. Try again closer.';
+
+  @override
+  String get scanProduct => 'Scan product';
+
+  @override
+  String get scanBarcode => 'Scan barcode';
+
+  @override
+  String get filledFromLabel => 'Filled from the label · check and save';
+
+  @override
+  String barcodeSavedNote(String code) {
+    return 'Barcode $code saved. Scan it next time to add to a bill.';
+  }
+
+  @override
+  String get fromLabel => 'from label';
+
+  @override
+  String get labelMrp => 'label MRP';
+
+  @override
+  String get lastBill => 'last bill';
+
+  @override
+  String get checkTag => 'check';
+
+  @override
+  String buyPriceFromBill(String name, String no) {
+    return 'Buy price matched from $name bill #$no';
+  }
+
+  @override
+  String buyPriceFromLastBill(String name) {
+    return 'Buy price matched from $name\'s last bill';
+  }
+
+  @override
+  String expiryAlertNote(String month) {
+    return 'Expiry alert 30 days before $month';
+  }
+
+  @override
+  String checkExpiry(String names) {
+    return 'Check expiry: $names';
+  }
+
+  @override
+  String expiringSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items expiring within 30 days',
+      one: '1 item expiring within 30 days',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

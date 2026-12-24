@@ -112,6 +112,8 @@ class ScannedBillSaver {
                 name: i.name,
                 buyPrice: supplier ? i.rate : null,
                 unitPrice: supplier ? null : i.rate,
+                // Bought now: stock starts here and the bill puts it in.
+                stock: supplier ? 0 : null,
               ),
               source: ProductSource.scan,
             );

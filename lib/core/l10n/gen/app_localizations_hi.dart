@@ -2593,7 +2593,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get addItemSearch => 'सामान जोड़ें: खोजें';
+  String get addItemSearch => 'सामान जोड़ें: खोजें या बारकोड स्कैन करें';
 
   @override
   String itemsCaps(int count) {
@@ -2706,4 +2706,76 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get itemName => 'सामान का नाम';
+
+  @override
+  String get labelAndBarcode => 'लेबल + बारकोड';
+
+  @override
+  String get fitLabelHint => 'लेबल को कोनों के अंदर रखें';
+
+  @override
+  String get pointAtBarcode => 'बारकोड की ओर कैमरा करें';
+
+  @override
+  String get barcodeFoundTakeLabel => 'बारकोड मिल गया · लेबल की फ़ोटो लें';
+
+  @override
+  String get noBarcodeFound => 'बारकोड नहीं मिला। पास से फिर कोशिश करें।';
+
+  @override
+  String get scanProduct => 'सामान स्कैन करें';
+
+  @override
+  String get scanBarcode => 'बारकोड स्कैन करें';
+
+  @override
+  String get filledFromLabel => 'लेबल से भरा · जाँचकर सेव करें';
+
+  @override
+  String barcodeSavedNote(String code) {
+    return 'बारकोड $code सेव। अगली बार बिल में जोड़ने के लिए स्कैन करें।';
+  }
+
+  @override
+  String get fromLabel => 'लेबल से';
+
+  @override
+  String get labelMrp => 'लेबल MRP';
+
+  @override
+  String get lastBill => 'पिछला बिल';
+
+  @override
+  String get checkTag => 'जाँचें';
+
+  @override
+  String buyPriceFromBill(String name, String no) {
+    return 'ख़रीद क़ीमत $name के बिल #$no से मिली';
+  }
+
+  @override
+  String buyPriceFromLastBill(String name) {
+    return 'ख़रीद क़ीमत $name के पिछले बिल से मिली';
+  }
+
+  @override
+  String expiryAlertNote(String month) {
+    return '$month से 30 दिन पहले एक्सपायरी अलर्ट';
+  }
+
+  @override
+  String checkExpiry(String names) {
+    return 'एक्सपायरी देखें: $names';
+  }
+
+  @override
+  String expiringSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान 30 दिन में एक्सपायर',
+      one: '1 सामान 30 दिन में एक्सपायर',
+    );
+    return '$_temp0';
+  }
 }

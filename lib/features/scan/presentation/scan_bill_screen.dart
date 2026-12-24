@@ -12,10 +12,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/photos/photo_store.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/toast.dart';
-
-const _ink = Color(0xFF0E1022);
-const _glass = Color(0x1FFFFFFF);
-const _saffron = Color(0xFFF2A20C);
+import 'scan_chrome.dart';
 
 /// What the camera brought back.
 class ScanResult {
@@ -114,7 +111,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: _ink,
+        backgroundColor: scanInk,
         body: SafeArea(
           child: Column(
             children: [
@@ -122,7 +119,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
                 child: Row(
                   children: [
-                    _RoundButton(
+                    ScanRoundButton(
                       key: const Key('scanClose'),
                       icon: Icons.close_rounded,
                       tooltip: l10n.close,
@@ -134,7 +131,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                         flex: 20,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: _glass,
+                            color: scanGlass,
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Padding(
@@ -142,14 +139,14 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                _Segment(
+                                ScanSegment(
                                   key: const Key('scanSupplier'),
                                   label: l10n.supplierBill,
                                   selected: _supplier,
                                   onTap: () => setState(() => _supplier = true),
                                 ),
                                 const SizedBox(width: 4),
-                                _Segment(
+                                ScanSegment(
                                   key: const Key('scanCustomer'),
                                   label: l10n.customerBill,
                                   selected: !_supplier,
@@ -162,7 +159,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                         ),
                       ),
                     const Spacer(),
-                    _RoundButton(
+                    ScanRoundButton(
                       key: const Key('scanFlash'),
                       icon: torch
                           ? Icons.flash_on_rounded
@@ -195,7 +192,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                               : CameraPane(
                                   key: _camera,
                                   onTrouble: (_) => setState(() {}),
-                                  troubleBuilder: (context, t) => _Trouble(
+                                  troubleBuilder: (context, t) => ScanTrouble(
                                     trouble: t,
                                     onRetry: () =>
                                         _camera.currentState?.retry(),
@@ -203,10 +200,10 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                                 ),
                         ),
                       ),
-                      const IgnorePointer(child: _Corners()),
+                      const IgnorePointer(child: ScanCorners()),
                       if (_busy)
                         const Center(
-                          child: CircularProgressIndicator(color: _saffron),
+                          child: CircularProgressIndicator(color: scanSaffron),
                         ),
                     ],
                   ),
@@ -216,7 +213,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                 padding: const EdgeInsets.only(top: 16),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: _glass,
+                    color: scanGlass,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Padding(
@@ -240,7 +237,7 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _RoundButton(
+                    ScanRoundButton(
                       key: const Key('scanGallery'),
                       icon: Icons.photo_library_outlined,
                       tooltip: l10n.pickFromGallery,
@@ -266,13 +263,13 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                             height: 58,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: _busy ? AppColors.muted : _saffron,
+                              color: _busy ? AppColors.muted : scanSaffron,
                             ),
                           ),
                         ),
                       ),
                     ),
-                    _RoundButton(
+                    ScanRoundButton(
                       key: const Key('scanType'),
                       icon: Icons.keyboard_outlined,
                       tooltip: l10n.typeInstead,
@@ -284,173 +281,6 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    super.key,
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-    this.size = 44,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: Material(
-      color: _glass,
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox.square(
-          dimension: size,
-          child: Icon(icon, color: Colors.white),
-        ),
-      ),
-    ),
-  );
-}
-
-class _Segment extends StatelessWidget {
-  const _Segment({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Flexible(
-    child: Material(
-      color: selected ? Colors.white : Colors.transparent,
-      borderRadius: BorderRadius.circular(11),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(11),
-        onTap: onTap,
-        child: Container(
-          height: 36,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-              color: selected
-                  ? const Color(0xFF141936)
-                  : const Color(0xFFD3D7EA),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-/// Saffron corner marks around the bill.
-class _Corners extends StatelessWidget {
-  const _Corners();
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(painter: _CornerPainter());
-}
-
-class _CornerPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    const len = 34.0;
-    const r = 14.0;
-    final paint = Paint()
-      ..color = _saffron
-      ..strokeWidth = 4
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    final w = size.width;
-    final h = size.height;
-    for (final (x, y, dx, dy) in [
-      (0.0, 0.0, 1.0, 1.0),
-      (w, 0.0, -1.0, 1.0),
-      (0.0, h, 1.0, -1.0),
-      (w, h, -1.0, -1.0),
-    ]) {
-      final path = Path()
-        ..moveTo(x, y + dy * len)
-        ..lineTo(x, y + dy * r)
-        ..arcToPoint(
-          Offset(x + dx * r, y),
-          radius: const Radius.circular(r),
-          clockwise: dx * dy > 0,
-        )
-        ..lineTo(x + dx * len, y);
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CornerPainter oldDelegate) => false;
-}
-
-class _Trouble extends StatelessWidget {
-  const _Trouble({required this.trouble, required this.onRetry});
-
-  final CameraTrouble trouble;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return ColoredBox(
-      color: const Color(0xFF1B1E33),
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.no_photography_outlined,
-                color: Color(0xFFD3D7EA),
-                size: 40,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                trouble == CameraTrouble.denied
-                    ? l10n.cameraDenied
-                    : l10n.cameraMissing,
-                key: const Key('cameraTrouble'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 15),
-              ),
-              if (trouble != CameraTrouble.missing) ...[
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: Color(0x66FFFFFF)),
-                  ),
-                  onPressed: onRetry,
-                  child: Text(l10n.tryAgain),
-                ),
-              ],
             ],
           ),
         ),

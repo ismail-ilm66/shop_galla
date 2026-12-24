@@ -16,25 +16,31 @@ import '../../../data/repositories/product_repository.dart';
 import '../../../shared/widgets/amount_field.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/discard_guard.dart';
+import '../application/label_fill.dart';
 import '../application/product_providers.dart';
 import 'product_text.dart';
 
 /// New product, or edit one (id): prices per unit, stock, barcode, expiry,
-/// other names and Merge with… (brief 7.13.6).
+/// other names and Merge with… (brief 7.13.6). With [fill] the form comes
+/// filled from a scanned label / barcode (canvas ProductAutoFill), and a
+/// bill product the label names is completed instead of a second one
+/// added. Closes with the saved product's id.
 class ProductEditScreen extends ConsumerWidget {
-  const ProductEditScreen({super.key, this.id});
+  const ProductEditScreen({super.key, this.id, this.fill});
 
   final int? id;
+  final LabelFill? fill;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final id = this.id;
-    if (id == null) return const _ProductForm(product: null);
+    final id = this.id ?? fill?.match?.id;
+    if (id == null) return _ProductForm(product: null, fill: fill);
     final p = ref.watch(productProvider(id));
     return switch (p) {
       AsyncData(value: final product?) => _ProductForm(
         key: ValueKey(product.id),
         product: product,
+        fill: fill,
       ),
       AsyncData() => const Scaffold(body: SizedBox.shrink()),
       _ => const Scaffold(body: SizedBox.shrink()),
@@ -43,9 +49,10 @@ class ProductEditScreen extends ConsumerWidget {
 }
 
 class _ProductForm extends ConsumerStatefulWidget {
-  const _ProductForm({super.key, required this.product});
+  const _ProductForm({super.key, required this.product, this.fill});
 
   final Product? product;
+  final LabelFill? fill;
 
   @override
   ConsumerState<_ProductForm> createState() => _ProductFormState();
@@ -55,20 +62,55 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
   late final ProductDraft _initial = widget.product == null
       ? const ProductDraft(name: '')
       : ProductDraft.of(widget.product!);
-  late final _name = TextEditingController(text: _initial.name);
-  late final _size = TextEditingController(text: _initial.size ?? '');
-  late final _category = TextEditingController(text: _initial.category ?? '');
-  late final _barcode = TextEditingController(text: _initial.barcode ?? '');
+
+  /// What the form opens with: the product, with the label read over it.
+  late final ProductDraft _start = () {
+    final i = _initial;
+    final l = widget.fill?.label;
+    return ProductDraft(
+      name: l?.name ?? i.name,
+      size: l?.size ?? i.size,
+      category: i.category,
+      unit: i.unit,
+      unitPrice: l?.price ?? i.unitPrice,
+      buyPrice: i.buyPrice,
+      stock: i.stock,
+      lowStockAt: i.lowStockAt,
+      barcode: widget.fill?.barcode ?? i.barcode,
+      expiry: l?.expiry ?? i.expiry,
+    );
+  }();
+  late final _name = TextEditingController(text: _start.name);
+  late final _size = TextEditingController(text: _start.size ?? '');
+  late final _category = TextEditingController(text: _start.category ?? '');
+  late final _barcode = TextEditingController(text: _start.barcode ?? '');
   late final _stock = TextEditingController(
-    text: _initial.stock == null ? '' : qtyText(_initial.stock!),
+    text: _start.stock == null ? '' : qtyText(_start.stock!),
   );
   late final _lowAt = TextEditingController(
-    text: _initial.lowStockAt == null ? '' : qtyText(_initial.lowStockAt!),
+    text: _start.lowStockAt == null ? '' : qtyText(_start.lowStockAt!),
   );
-  late String _unit = _initial.unit;
-  late int? _sell = _initial.unitPrice;
-  late int? _buy = _initial.buyPrice;
-  late DateTime? _expiry = _initial.expiry;
+  late String _unit = _start.unit;
+  late int? _sell = _start.unitPrice;
+  late int? _buy = _start.buyPrice;
+  late DateTime? _expiry = _start.expiry;
+  bool _guessed = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A category from the label's words, once.
+    final label = widget.fill?.label;
+    if (_guessed || label == null || _category.text.isNotEmpty) return;
+    _guessed = true;
+    final shopType = ref.read(currentBusinessProvider).value?.type;
+    final guess = guessCategory(label.text, {
+      for (final c in ref.read(productCategoriesProvider)) c.$1,
+      ...categoryPresets(context.l10n, shopType),
+    });
+    if (guess != null) _category.text = guess;
+  }
+
   String? _barcodeError;
   bool _saving = false;
 
@@ -98,8 +140,9 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
 
   bool get _dirty => _draft != _initial;
 
-  /// Writes the form; false when the barcode belongs to another product.
-  Future<bool> _write() async {
+  /// Writes the form and gives the product's id; null when the barcode
+  /// belongs to another product.
+  Future<int?> _write() async {
     final repo = ref.read(productRepositoryProvider);
     final biz = ref.read(businessIdProvider);
     final d = _draft;
@@ -113,25 +156,35 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         if (mounted) {
           setState(() => _barcodeError = context.l10n.barcodeUsed(other.name));
         }
-        return false;
+        return null;
       }
     }
     final p = widget.product;
     if (p == null) {
-      await repo.add(biz, d);
-    } else if (d != _initial) {
-      await repo.update(p.id, d);
+      return repo.add(
+        biz,
+        d,
+        source: widget.fill == null ? ProductSource.manual : ProductSource.scan,
+      );
     }
-    return true;
+    if (d != _initial) {
+      await repo.update(p.id, d);
+      // The bill's name stays findable once the label's name replaces it.
+      if (widget.fill != null &&
+          normalizeName(d.name) != normalizeName(p.name)) {
+        await repo.addAlias(p.id, p.name);
+      }
+    }
+    return p.id;
   }
 
   Future<void> _save() async {
     if (_saving || _name.text.trim().isEmpty) return;
     setState(() => _saving = true);
-    final ok = await _write();
+    final id = await _write();
     if (!mounted) return;
     setState(() => _saving = false);
-    if (ok) Navigator.of(context).pop();
+    if (id != null) Navigator.of(context).pop(id);
   }
 
   Future<void> _pickExpiry() async {
@@ -198,7 +251,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     );
     if (ok != true || !mounted) return;
     // Keep what was typed, then fold the other one in.
-    if (_name.text.trim().isNotEmpty && !await _write()) return;
+    if (_name.text.trim().isNotEmpty && await _write() == null) return;
     await ref
         .read(productRepositoryProvider)
         .merge(keep: keep.id, other: other.id);
@@ -266,25 +319,63 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         : ref.watch(productAliasesProvider).value?[p.id] ??
               const <ProductAlias>[];
     final margin = _sell != null && _buy != null ? _sell! - _buy! : null;
+    final fill = widget.fill;
+    final label = fill?.label;
+    final match = fill?.match;
+    final notes = <(IconData, String)>[
+      if (match?.buyPrice != null && fill?.billParty != null)
+        (
+          Icons.receipt_long_outlined,
+          fill!.billNo != null
+              ? l10n.buyPriceFromBill(fill.billParty!, fill.billNo!)
+              : l10n.buyPriceFromLastBill(fill.billParty!),
+        ),
+      if (label?.expiry != null && _expiry != null)
+        (
+          Icons.event_outlined,
+          l10n.expiryAlertNote(
+            DateFormat.yMMM(l10n.localeName).format(_expiry!),
+          ),
+        ),
+    ];
 
-    Widget field(String label, Widget child, {String? error, Key? key}) =>
-        Column(
-          key: key,
-          crossAxisAlignment: CrossAxisAlignment.start,
+    Widget field(
+      String label,
+      Widget child, {
+      String? error,
+      Key? key,
+      String? tag,
+      bool warn = false,
+    }) => Column(
+      key: key,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Text(label, style: _labelStyle),
-            const SizedBox(height: 5),
-            child,
-            if (error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  error,
-                  style: const TextStyle(fontSize: 12, color: AppColors.red),
+            Expanded(child: Text(label, style: _labelStyle)),
+            if (tag != null)
+              Text(
+                tag,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: warn ? AppColors.amber : AppColors.muted,
                 ),
               ),
           ],
-        );
+        ),
+        const SizedBox(height: 5),
+        child,
+        if (error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              error,
+              style: const TextStyle(fontSize: 12, color: AppColors.red),
+            ),
+          ),
+      ],
+    );
     Widget text(
       TextEditingController c, {
       required Key key,
@@ -323,11 +414,55 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
       child: Scaffold(
         appBar: AppBar(
           titleSpacing: 0,
-          title: Text(p == null ? l10n.newProduct : l10n.editProduct),
+          title: fill == null
+              ? Text(p == null ? l10n.newProduct : l10n.editProduct)
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.newProduct),
+                    if (label != null)
+                      Text(
+                        l10n.filledFromLabel,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                  ],
+                ),
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            if (fill?.barcode case final code?)
+              Container(
+                key: const Key('barcodeSavedNote'),
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE3F4EC),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.qr_code_2_rounded,
+                      color: AppColors.green,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.barcodeSavedNote(code),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (p != null && p.soldCount > 0 && p.lastSoldAt != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
@@ -341,6 +476,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
               ),
             field(
               l10n.productName,
+              tag: label?.name != null ? l10n.fromLabel : null,
               text(
                 _name,
                 key: const Key('productName'),
@@ -402,6 +538,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             pair(
               field(
                 perUnit ? l10n.sellPricePer(unitName) : l10n.sellPrice,
+                tag: label?.price != null ? l10n.labelMrp : null,
                 AmountField(
                   initial: _sell,
                   symbol: fmt.currency.symbol,
@@ -411,6 +548,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
               ),
               field(
                 perUnit ? l10n.buyPricePer(unitName) : l10n.buyPrice,
+                tag: match?.buyPrice != null ? l10n.lastBill : null,
                 AmountField(
                   initial: _buy,
                   symbol: fmt.currency.symbol,
@@ -438,6 +576,8 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             pair(
               field(
                 perUnit ? '${l10n.stockNow} ($unitName)' : l10n.stockNow,
+                tag: match?.stock != null ? l10n.checkTag : null,
+                warn: true,
                 text(
                   _stock,
                   key: const Key('productStock'),
@@ -502,7 +642,27 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
                 ),
               ),
             ),
-            if (p != null) ...[
+            for (final (icon, note) in notes)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(icon, size: 16, color: AppColors.muted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        note,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (p != null && fill == null) ...[
               const SizedBox(height: 20),
               Text(l10n.otherNames, style: _labelStyle),
               Text(
@@ -566,18 +726,45 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             16,
             12 + MediaQuery.paddingOf(context).bottom,
           ),
-          child: BigButton(
-            key: const Key('saveProductButton'),
-            label: l10n.saveProduct,
-            icon: Icons.check_rounded,
-            color: AppColors.indigo,
-            onPressed: _name.text.trim().isEmpty || _saving ? null : _save,
+          child: Row(
+            children: [
+              if (label != null) ...[
+                Expanded(
+                  flex: 2,
+                  child: BigButton(
+                    key: const Key('productRetake'),
+                    icon: Icons.photo_camera_outlined,
+                    label: l10n.retake,
+                    color: Colors.white,
+                    foreground: AppColors.ink,
+                    border: AppColors.cardBorder,
+                    onPressed: () => Navigator.of(context).pop(retakeLabel),
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                flex: 3,
+                child: BigButton(
+                  key: const Key('saveProductButton'),
+                  label: l10n.saveProduct,
+                  icon: Icons.check_rounded,
+                  color: AppColors.indigo,
+                  onPressed: _name.text.trim().isEmpty || _saving
+                      ? null
+                      : _save,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 }
+
+/// The form closes with this when the label is to be scanned again.
+const retakeLabel = -1;
 
 const _labelStyle = TextStyle(
   fontSize: 12,

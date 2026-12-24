@@ -18,6 +18,7 @@ class ReminderItem {
     this.party,
     this.amount,
     this.lowStock = const [],
+    this.expiring = const [],
   });
 
   final ReminderType type;
@@ -35,8 +36,13 @@ class ReminderItem {
 
   bool get isLowStock => lowStock.isNotEmpty;
 
+  /// Products expiring within 30 days: the "Check expiry" to-do.
+  final List<Product> expiring;
+
+  bool get isExpiring => expiring.isNotEmpty;
+
   /// A party's promised date rather than a reminder row.
-  bool get isPartyDate => row == null && !isLowStock;
+  bool get isPartyDate => row == null && !isLowStock && !isExpiring;
 }
 
 /// Open reminder rows with their party (if any).
@@ -95,8 +101,33 @@ final reminderItemsProvider = Provider.autoDispose<List<ReminderItem>?>((ref) {
               in ref.watch(productsProvider).value ?? const <Product>[])
             if (p.lowStock) p,
         ];
-  return buildReminderItems(rows, parties, lowStock: low, now: now);
+  final expirySeen = ref.watch(
+    appPrefsProvider.select((p) => p.raw[PrefKeys.expirySeen]),
+  );
+  final expiring = expirySeen == dayKey(now)
+      ? const <Product>[]
+      : expiringSoon(
+          ref.watch(productsProvider).value ?? const <Product>[],
+          now,
+        );
+  return buildReminderItems(
+    rows,
+    parties,
+    lowStock: low,
+    expiring: expiring,
+    now: now,
+  );
 });
+
+/// Products whose expiry month starts within 30 days (or has passed),
+/// soonest first.
+List<Product> expiringSoon(List<Product> products, DateTime now) {
+  final until = now.add(const Duration(days: 30));
+  return [
+    for (final p in products)
+      if (p.expiry != null && !p.expiry!.isAfter(until)) p,
+  ]..sort((a, b) => a.expiry!.compareTo(b.expiry!));
+}
 
 /// "2026-12-24": the day key stored for "done today".
 String dayKey(DateTime d) =>
@@ -107,6 +138,7 @@ List<ReminderItem> buildReminderItems(
   List<(Reminder, Party?)> rows,
   List<Party> parties, {
   List<Product> lowStock = const [],
+  List<Product> expiring = const [],
   DateTime? now,
 }) {
   final items = <ReminderItem>[
@@ -115,6 +147,12 @@ List<ReminderItem> buildReminderItems(
         type: ReminderType.todo,
         date: dayOf(now ?? DateTime.now()),
         lowStock: lowStock,
+      ),
+    if (expiring.isNotEmpty)
+      ReminderItem(
+        type: ReminderType.todo,
+        date: dayOf(now ?? DateTime.now()),
+        expiring: expiring,
       ),
   ];
   final dated = <int>{};

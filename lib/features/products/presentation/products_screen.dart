@@ -14,6 +14,7 @@ import '../../../shared/widgets/amount_text.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../application/product_providers.dart';
+import 'product_scan_flow.dart';
 import 'product_text.dart';
 
 /// Product list (brief §7.6 #20, canvas Products / ProductsLearned): sell
@@ -74,6 +75,12 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
       appBar: AppBar(
         titleSpacing: 0,
         actions: [
+          IconButton(
+            key: const Key('productsScan'),
+            tooltip: l10n.scanProduct,
+            icon: const Icon(Icons.qr_code_scanner_rounded),
+            onPressed: () => scanProductLabel(context, ref),
+          ),
           if (products.isNotEmpty)
             IconButton(
               key: const Key('productsNewBill'),

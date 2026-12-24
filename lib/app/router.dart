@@ -29,7 +29,9 @@ import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
+import '../features/products/application/label_fill.dart';
 import '../features/scan/presentation/bill_review_screen.dart';
+import '../features/scan/presentation/scan_product_screen.dart';
 import '../features/scan/presentation/bills_to_complete_screen.dart';
 import '../features/scan/presentation/complete_bill_screen.dart';
 import '../features/scan/presentation/hand_bill_screen.dart';
@@ -66,6 +68,8 @@ abstract final class Routes {
   static const products = '/products';
   static const lowStockProducts = '/products?low=1';
   static const newProduct = '/products/new';
+  static String scanProduct({bool barcodeOnly = false}) =>
+      barcodeOnly ? '/scan-product?mode=barcode' : '/scan-product';
   static const productPath = '/products/:id';
   static String product(int id) => '/products/$id';
   static const voiceEntryPath = '/voice';
@@ -251,7 +255,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.newProduct,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ProductEditScreen(),
+        builder: (context, state) =>
+            ProductEditScreen(fill: state.extra as LabelFill?),
+      ),
+      GoRoute(
+        path: '/scan-product',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => ScanProductScreen(
+          barcodeOnly: state.uri.queryParameters['mode'] == 'barcode',
+        ),
       ),
       GoRoute(
         path: Routes.productPath,

@@ -1869,7 +1869,7 @@
       }
     }
   },
-  "addItemSearch": "Add item: search products",
+  "addItemSearch": "Add item: search or scan barcode",
   "itemsCaps": "ITEMS · {count}",
   "@itemsCaps": {
     "placeholders": {
@@ -1975,5 +1975,68 @@
     }
   },
   "changeItem": "Change item",
-  "itemName": "Item name"
+  "itemName": "Item name",
+  "labelAndBarcode": "Label + barcode",
+  "fitLabelHint": "Fit the label inside the corners",
+  "pointAtBarcode": "Point at the barcode",
+  "barcodeFoundTakeLabel": "Barcode found · take the label photo",
+  "noBarcodeFound": "No barcode found. Try again closer.",
+  "scanProduct": "Scan product",
+  "scanBarcode": "Scan barcode",
+  "filledFromLabel": "Filled from the label · check and save",
+  "barcodeSavedNote": "Barcode {code} saved. Scan it next time to add to a bill.",
+  "@barcodeSavedNote": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fromLabel": "from label",
+  "labelMrp": "label MRP",
+  "lastBill": "last bill",
+  "checkTag": "check",
+  "buyPriceFromBill": "Buy price matched from {name} bill #{no}",
+  "@buyPriceFromBill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "buyPriceFromLastBill": "Buy price matched from {name}'s last bill",
+  "@buyPriceFromLastBill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expiryAlertNote": "Expiry alert 30 days before {month}",
+  "@expiryAlertNote": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "checkExpiry": "Check expiry: {names}",
+  "@checkExpiry": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "expiringSoon": "{count, plural, =1{1 item expiring within 30 days} other{{count} items expiring within 30 days}}",
+  "@expiringSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

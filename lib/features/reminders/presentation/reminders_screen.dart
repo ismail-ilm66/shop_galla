@@ -48,11 +48,12 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
       return;
     }
     Future<void> Function() undo;
-    if (item.isLowStock) {
+    if (item.isLowStock || item.isExpiring) {
+      final key = item.isLowStock ? PrefKeys.lowStockSeen : PrefKeys.expirySeen;
       final prefs = ref.read(appPrefsProvider.notifier);
-      final was = ref.read(appPrefsProvider).raw[PrefKeys.lowStockSeen];
-      await prefs.set(PrefKeys.lowStockSeen, dayKey(DateTime.now()));
-      undo = () => prefs.set(PrefKeys.lowStockSeen, was);
+      final was = ref.read(appPrefsProvider).raw[key];
+      await prefs.set(key, dayKey(DateTime.now()));
+      undo = () => prefs.set(key, was);
     } else if (row != null) {
       final repo = ref.read(reminderRepositoryProvider);
       await repo.done(row.id);
@@ -233,6 +234,8 @@ class _Row extends ConsumerWidget {
 
   String get _key => item.isLowStock
       ? 'lowStock'
+      : item.isExpiring
+      ? 'expiring'
       : item.row != null
       ? 'r${item.row!.id}'
       : 'p${item.party!.id}';
@@ -275,6 +278,14 @@ class _Row extends ConsumerWidget {
                 item.lowStock.length - 2,
               ),
       ),
+      _ when item.isExpiring => l10n.checkExpiry(
+        item.expiring.length <= 2
+            ? item.expiring.map((p) => p.name).join(', ')
+            : l10n.andMore(
+                item.expiring.take(2).map((p) => p.name).join(', '),
+                item.expiring.length - 2,
+              ),
+      ),
       _ => item.row?.title ?? '',
     };
 
@@ -298,6 +309,8 @@ class _Row extends ConsumerWidget {
     };
     final subtitle = item.isLowStock
         ? l10n.lowOnStock(item.lowStock.length)
+        : item.isExpiring
+        ? l10n.expiringSoon(item.expiring.length)
         : [when, ?repeat].join(' · ');
     final amount = item.amount;
 
@@ -305,6 +318,8 @@ class _Row extends ConsumerWidget {
       key: ValueKey('reminder$_key'),
       onTap: item.isLowStock
           ? () => context.push(Routes.lowStockProducts)
+          : item.isExpiring
+          ? () => context.push(Routes.product(item.expiring.first.id))
           : item.party == null
           ? null
           : () => context.push(Routes.party(item.party!.id)),

@@ -4542,7 +4542,7 @@ abstract class AppLocalizations {
   /// No description provided for @addItemSearch.
   ///
   /// In en, this message translates to:
-  /// **'Add item: search products'**
+  /// **'Add item: search or scan barcode'**
   String get addItemSearch;
 
   /// No description provided for @itemsCaps.
@@ -4700,6 +4700,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item name'**
   String get itemName;
+
+  /// No description provided for @labelAndBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Label + barcode'**
+  String get labelAndBarcode;
+
+  /// No description provided for @fitLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the label inside the corners'**
+  String get fitLabelHint;
+
+  /// No description provided for @pointAtBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the barcode'**
+  String get pointAtBarcode;
+
+  /// No description provided for @barcodeFoundTakeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode found · take the label photo'**
+  String get barcodeFoundTakeLabel;
+
+  /// No description provided for @noBarcodeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No barcode found. Try again closer.'**
+  String get noBarcodeFound;
+
+  /// No description provided for @scanProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan product'**
+  String get scanProduct;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get scanBarcode;
+
+  /// No description provided for @filledFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from the label · check and save'**
+  String get filledFromLabel;
+
+  /// No description provided for @barcodeSavedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode {code} saved. Scan it next time to add to a bill.'**
+  String barcodeSavedNote(String code);
+
+  /// No description provided for @fromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'from label'**
+  String get fromLabel;
+
+  /// No description provided for @labelMrp.
+  ///
+  /// In en, this message translates to:
+  /// **'label MRP'**
+  String get labelMrp;
+
+  /// No description provided for @lastBill.
+  ///
+  /// In en, this message translates to:
+  /// **'last bill'**
+  String get lastBill;
+
+  /// No description provided for @checkTag.
+  ///
+  /// In en, this message translates to:
+  /// **'check'**
+  String get checkTag;
+
+  /// No description provided for @buyPriceFromBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy price matched from {name} bill #{no}'**
+  String buyPriceFromBill(String name, String no);
+
+  /// No description provided for @buyPriceFromLastBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy price matched from {name}\'s last bill'**
+  String buyPriceFromLastBill(String name);
+
+  /// No description provided for @expiryAlertNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry alert 30 days before {month}'**
+  String expiryAlertNote(String month);
+
+  /// No description provided for @checkExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Check expiry: {names}'**
+  String checkExpiry(String names);
+
+  /// No description provided for @expiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item expiring within 30 days} other{{count} items expiring within 30 days}}'**
+  String expiringSoon(int count);
 }
 
 class _AppLocalizationsDelegate

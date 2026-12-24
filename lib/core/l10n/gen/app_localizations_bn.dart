@@ -2592,7 +2592,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get addItemSearch => 'পণ্য যোগ করুন: খুঁজুন';
+  String get addItemSearch => 'পণ্য যোগ করুন: খুঁজুন বা বারকোড স্ক্যান করুন';
 
   @override
   String itemsCaps(int count) {
@@ -2705,4 +2705,77 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get itemName => 'পণ্যের নাম';
+
+  @override
+  String get labelAndBarcode => 'লেবেল + বারকোড';
+
+  @override
+  String get fitLabelHint => 'লেবেলটি কোণগুলোর ভেতরে রাখুন';
+
+  @override
+  String get pointAtBarcode => 'বারকোডের দিকে ক্যামেরা ধরুন';
+
+  @override
+  String get barcodeFoundTakeLabel => 'বারকোড পাওয়া গেছে · লেবেলের ছবি তুলুন';
+
+  @override
+  String get noBarcodeFound =>
+      'বারকোড পাওয়া যায়নি। কাছ থেকে আবার চেষ্টা করুন।';
+
+  @override
+  String get scanProduct => 'পণ্য স্ক্যান করুন';
+
+  @override
+  String get scanBarcode => 'বারকোড স্ক্যান করুন';
+
+  @override
+  String get filledFromLabel => 'লেবেল থেকে পূরণ · দেখে সেভ করুন';
+
+  @override
+  String barcodeSavedNote(String code) {
+    return 'বারকোড $code সেভ হয়েছে। পরের বার বিলে যোগ করতে স্ক্যান করুন।';
+  }
+
+  @override
+  String get fromLabel => 'লেবেল থেকে';
+
+  @override
+  String get labelMrp => 'লেবেলের MRP';
+
+  @override
+  String get lastBill => 'শেষ বিল';
+
+  @override
+  String get checkTag => 'দেখুন';
+
+  @override
+  String buyPriceFromBill(String name, String no) {
+    return 'কেনা দাম $name-এর বিল #$no থেকে মিলেছে';
+  }
+
+  @override
+  String buyPriceFromLastBill(String name) {
+    return 'কেনা দাম $name-এর শেষ বিল থেকে মিলেছে';
+  }
+
+  @override
+  String expiryAlertNote(String month) {
+    return '$month-এর ৩০ দিন আগে মেয়াদ শেষের সতর্কতা';
+  }
+
+  @override
+  String checkExpiry(String names) {
+    return 'মেয়াদ দেখুন: $names';
+  }
+
+  @override
+  String expiringSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পণ্যের মেয়াদ ৩০ দিনের মধ্যে শেষ',
+      one: '১টি পণ্যের মেয়াদ ৩০ দিনের মধ্যে শেষ',
+    );
+    return '$_temp0';
+  }
 }

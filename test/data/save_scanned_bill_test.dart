@@ -61,10 +61,10 @@ void main() {
       350000,
     );
     final products = await h.db.select(h.db.products).get();
-    expect(products.map((p) => (p.name, p.buyPrice, p.source)), [
-      ('4.5 Ltr Bottle Canola', 298275, ProductSource.scan),
-      ('3 Ltr Bottle Canola', 198850, ProductSource.scan),
-      ('5 Ltr Poly Bag Canola', 323010, ProductSource.scan),
+    expect(products.map((p) => (p.name, p.buyPrice, p.source, p.stock)), [
+      ('4.5 Ltr Bottle Canola', 298275, ProductSource.scan, 4000),
+      ('3 Ltr Bottle Canola', 198850, ProductSource.scan, 6000),
+      ('5 Ltr Poly Bag Canola', 323010, ProductSource.scan, 4000),
     ]);
 
     // The same supplier and products the next time: nothing doubled.

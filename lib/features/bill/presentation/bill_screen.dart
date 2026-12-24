@@ -26,6 +26,7 @@ import '../../entries/application/saved_entry.dart';
 import '../../entries/presentation/over_limit_sheet.dart';
 import '../../parties/application/party_providers.dart';
 import '../../products/application/product_providers.dart';
+import '../../products/presentation/product_scan_flow.dart';
 import 'customer_picker.dart';
 
 import 'bill_lines.dart';
@@ -263,7 +264,15 @@ class _BillScreenState extends ConsumerState<BillScreen> {
                         hintText: l10n.searchProducts,
                         prefixIcon: const Icon(Icons.search_rounded),
                         suffixIcon: _query.isEmpty
-                            ? null
+                            ? IconButton(
+                                key: const Key('billScanCode'),
+                                tooltip: l10n.scanBarcode,
+                                icon: const Icon(Icons.qr_code_scanner_rounded),
+                                onPressed: () async {
+                                  final p = await scanProductCode(context, ref);
+                                  if (p != null && mounted) await _add(p);
+                                },
+                              )
                             : IconButton(
                                 tooltip: l10n.close,
                                 icon: const Icon(Icons.close_rounded),
