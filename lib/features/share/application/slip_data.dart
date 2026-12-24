@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:path/path.dart' as p;
+
 import 'package:drift/drift.dart';
 
+import '../../../core/photos/photo_store.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/db/effects.dart';
 
@@ -38,7 +41,11 @@ class SlipData {
   /// "E-0912".
   String get number => 'E-${entry.id.toString().padLeft(4, '0')}';
 
-  static Future<SlipData> load(AppDatabase db, int entryId) async {
+  static Future<SlipData> load(
+    AppDatabase db,
+    int entryId, {
+    PhotoStore? photos,
+  }) async {
     final e = await (db.select(
       db.entries,
     )..where((x) => x.id.equals(entryId))).getSingle();
@@ -86,13 +93,14 @@ class SlipData {
           a.last4 == null ? a.name : '${a.name} ****${a.last4}',
       ],
       items: items,
-      qr: await _decode(business.paymentQrPath),
+      qr: await _decode(business.paymentQrPath, photos ?? PhotoStore()),
     );
   }
 
-  static Future<ui.Image?> _decode(String? path) async {
+  static Future<ui.Image?> _decode(String? path, PhotoStore photos) async {
     if (path == null) return null;
-    final f = File(path);
+    // Stored relative to the photo folder (Settings → Payment QR).
+    final f = p.isAbsolute(path) ? File(path) : await photos.file(path);
     if (!f.existsSync()) return null;
     final codec = await ui.instantiateImageCodec(
       await f.readAsBytes(),

@@ -3022,4 +3022,156 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sayAgain => 'دوبارہ بولیں';
+
+  @override
+  String get myShopCaps => 'میری دکان';
+
+  @override
+  String get appCaps => 'ایپ';
+
+  @override
+  String get helpCaps => 'مدد';
+
+  @override
+  String get businessProfile => 'کاروبار کی معلومات';
+
+  @override
+  String get addShopDetails => 'دکان کا نام اور فون لکھیں';
+
+  @override
+  String get paymentQrOnSlips => 'رسید پر ادائیگی کا QR';
+
+  @override
+  String qrOnEverySlip(String name) {
+    return '$name · ہر رسید اور PDF پر';
+  }
+
+  @override
+  String get qrOnSlipsOn => 'ہر رسید اور PDF پر';
+
+  @override
+  String get addQrHint => 'اپنا ایزی پیسہ، جاز کیش یا بینک QR لگائیں';
+
+  @override
+  String productsCountLow(int count, int low) {
+    return '$count چیزیں · $low کم اسٹاک';
+  }
+
+  @override
+  String productsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count چیزیں',
+      zero: 'ابھی کوئی چیز نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languageAndCurrency => 'زبان اور کرنسی';
+
+  @override
+  String languageCurrencySub(String language, String currency) {
+    return '$language · $currency';
+  }
+
+  @override
+  String get pinAndFingerprint => 'PIN + فنگر پرنٹ';
+
+  @override
+  String get backupTitle => 'بیک اپ';
+
+  @override
+  String get backupSubOff => 'اپنی گوگل ڈرائیو پر کاپی رکھیں';
+
+  @override
+  String get importFromContacts => 'کانٹیکٹس یا ایکسل سے لائیں';
+
+  @override
+  String get soundsTitle => 'آوازیں';
+
+  @override
+  String get soundsSub => 'پیسے آنے پر ہلکی آواز';
+
+  @override
+  String get sendFeedback => 'رائے بھیجیں';
+
+  @override
+  String get sendFeedbackSub => 'بتائیں کیا ٹھیک کریں یا کیا شامل کریں';
+
+  @override
+  String get feedbackHint => 'ہم کیا ٹھیک کریں یا کیا شامل کریں؟';
+
+  @override
+  String get feedbackSend => 'بھیجیں';
+
+  @override
+  String get feedbackSubject => 'گلہ کے بارے میں رائے';
+
+  @override
+  String get noEmailApp => 'ای میل ایپ نہیں ملی';
+
+  @override
+  String get rateGalla => 'پلے اسٹور پر گلہ کو ریٹ کریں';
+
+  @override
+  String get shareGalla => 'کسی دکاندار کو گلہ بھیجیں';
+
+  @override
+  String get shareGallaSub => 'واٹس ایپ پر ایپ کا لنک بھیجیں';
+
+  @override
+  String shareGallaText(String link) {
+    return 'میں اپنی دکان کا کھاتہ گلہ پر رکھتا ہوں۔ مفت، بغیر انٹرنیٹ چلتا ہے: $link';
+  }
+
+  @override
+  String get toolsCaps => 'مزید ٹولز';
+
+  @override
+  String get deleteAllData => 'سارا ڈیٹا مٹائیں';
+
+  @override
+  String get deleteAllDataSub => 'اس فون سے ہر کھاتہ، بل اور تصویر ہٹا دیتا ہے';
+
+  @override
+  String get deleteAllTitle => 'سب کچھ مٹا دیں؟';
+
+  @override
+  String get deleteAllBody =>
+      'اس فون پر سارے گاہک، سپلائر، اندراج، بل، چیزیں اور تصاویر ہٹ جائیں گی۔ یہ واپس نہیں ہو سکتا۔';
+
+  @override
+  String get typeDeleteToConfirm => 'تصدیق کے لیے DELETE لکھیں';
+
+  @override
+  String get deleteEverything => 'سب مٹا دیں';
+
+  @override
+  String get address => 'پتہ (اختیاری)';
+
+  @override
+  String get printedOnSlipsShort => 'رسیدوں اور PDF پر دکھایا جاتا ہے';
+
+  @override
+  String get pickQrImage => 'QR تصویر چنیں';
+
+  @override
+  String get changeQr => 'بدلیں';
+
+  @override
+  String get removeQr => 'ہٹائیں';
+
+  @override
+  String get qrLabel => 'QR پر نام (مثلاً ایزی پیسہ)';
+
+  @override
+  String get qrSaved => 'QR محفوظ ہو گیا۔ یہ ہر رسید پر آئے گا۔';
+
+  @override
+  String get saved => 'محفوظ ہو گیا';
+
+  @override
+  String get comingNext => 'جلد آ رہا ہے';
 }

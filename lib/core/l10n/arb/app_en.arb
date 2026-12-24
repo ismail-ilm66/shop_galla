@@ -2202,5 +2202,91 @@
   "offlineVoiceSub": "Galla uses your phone's own voice typing. Add Urdu or Hindi offline in the phone's voice settings.",
   "priceCheckWarning": "Price check warning",
   "priceCheckSub": "Amber when a price is far from the last one",
-  "sayAgain": "Say again"
+  "sayAgain": "Say again",
+  "myShopCaps": "MY SHOP",
+  "appCaps": "APP",
+  "helpCaps": "HELP",
+  "businessProfile": "Business profile",
+  "addShopDetails": "Add your shop name and phone",
+  "paymentQrOnSlips": "Payment QR on slips",
+  "qrOnEverySlip": "{name} · on every slip and PDF",
+  "@qrOnEverySlip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qrOnSlipsOn": "On every slip and PDF",
+  "addQrHint": "Add your Easypaisa, JazzCash or bank QR",
+  "productsCountLow": "{count} items · {low} low on stock",
+  "@productsCountLow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      }
+    }
+  },
+  "productsCount": "{count, plural, =0{No items yet} =1{1 item} other{{count} items}}",
+  "@productsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageAndCurrency": "Language & currency",
+  "languageCurrencySub": "{language} · {currency}",
+  "@languageCurrencySub": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "pinAndFingerprint": "PIN + fingerprint",
+  "backupTitle": "Backup",
+  "backupSubOff": "Keep a copy on your Google Drive",
+  "importFromContacts": "Import from contacts or Excel",
+  "soundsTitle": "Sounds",
+  "soundsSub": "A soft sound when money comes in",
+  "sendFeedback": "Send feedback",
+  "sendFeedbackSub": "Tell us what to fix or add",
+  "feedbackHint": "What should we fix or add?",
+  "feedbackSend": "Send",
+  "feedbackSubject": "Galla feedback",
+  "noEmailApp": "No email app found",
+  "rateGalla": "Rate Galla on Play Store",
+  "shareGalla": "Share Galla with a shopkeeper",
+  "shareGallaSub": "Send the app link on WhatsApp",
+  "shareGallaText": "I keep my shop's khata on Galla. Free, works without internet: {link}",
+  "@shareGallaText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsCaps": "MORE TOOLS",
+  "deleteAllData": "Delete all data",
+  "deleteAllDataSub": "Removes every khata, bill and photo from this phone",
+  "deleteAllTitle": "Delete everything?",
+  "deleteAllBody": "All customers, suppliers, entries, bills, products and photos on this phone are removed. This cannot be undone.",
+  "typeDeleteToConfirm": "Type DELETE to confirm",
+  "deleteEverything": "Delete everything",
+  "address": "Address (optional)",
+  "printedOnSlipsShort": "Shown on slips and PDFs",
+  "pickQrImage": "Pick QR picture",
+  "changeQr": "Change",
+  "removeQr": "Remove",
+  "qrLabel": "Name on the QR (e.g. Easypaisa)",
+  "qrSaved": "QR saved. It shows on every slip.",
+  "saved": "Saved",
+  "comingNext": "Coming next"
 }

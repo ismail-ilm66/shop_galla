@@ -31,6 +31,9 @@ import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
 import '../features/products/application/label_fill.dart';
 import '../features/scan/presentation/bill_review_screen.dart';
+import '../features/settings/presentation/business_profile_screen.dart';
+import '../features/settings/presentation/language_settings_screen.dart';
+import '../features/settings/presentation/payment_qr_screen.dart';
 import '../features/voice/presentation/voice_bill_check_screen.dart';
 import '../features/voice/presentation/voice_bill_screen.dart';
 import '../features/voice/presentation/voice_entry_screen.dart';
@@ -81,6 +84,12 @@ abstract final class Routes {
   static const voiceBill = '/voice-bill';
   static const voiceBillCheck = '/voice-bill/check';
   static const voiceSettings = '/settings/voice';
+  static const businessProfile = '/settings/profile';
+  static const paymentQr = '/settings/qr';
+  static const languageSettings = '/settings/language';
+  static const appLockSettings = '/settings/lock';
+  static const backupSettings = '/settings/backup';
+  static const importData = '/settings/import';
   static const partyPath = '/party/:id';
   static const addPartyPath = '/add-party/:kind';
   static const quickEntryPath = '/quick/:kind';
@@ -301,6 +310,32 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const VoiceSettingsScreen(),
       ),
+      GoRoute(
+        path: Routes.businessProfile,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const BusinessProfileScreen(),
+      ),
+      GoRoute(
+        path: Routes.paymentQr,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PaymentQrScreen(),
+      ),
+      GoRoute(
+        path: Routes.languageSettings,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const LanguageSettingsScreen(),
+      ),
+      // App lock, backup and import arrive with M9.2–M9.4.
+      for (final path in [
+        Routes.appLockSettings,
+        Routes.backupSettings,
+        Routes.importData,
+      ])
+        GoRoute(
+          path: path,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => const ComingSoonScreen(),
+        ),
       GoRoute(
         path: Routes.partyPath,
         parentNavigatorKey: rootNavigatorKey,

@@ -3022,4 +3022,156 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sayAgain => 'फिर बोलें';
+
+  @override
+  String get myShopCaps => 'मेरी दुकान';
+
+  @override
+  String get appCaps => 'ऐप';
+
+  @override
+  String get helpCaps => 'मदद';
+
+  @override
+  String get businessProfile => 'व्यापार की जानकारी';
+
+  @override
+  String get addShopDetails => 'दुकान का नाम और फ़ोन लिखें';
+
+  @override
+  String get paymentQrOnSlips => 'पर्ची पर भुगतान QR';
+
+  @override
+  String qrOnEverySlip(String name) {
+    return '$name · हर पर्ची और PDF पर';
+  }
+
+  @override
+  String get qrOnSlipsOn => 'हर पर्ची और PDF पर';
+
+  @override
+  String get addQrHint => 'अपना UPI या बैंक QR लगाएँ';
+
+  @override
+  String productsCountLow(int count, int low) {
+    return '$count चीज़ें · $low कम स्टॉक';
+  }
+
+  @override
+  String productsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      zero: 'अभी कोई चीज़ नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languageAndCurrency => 'भाषा और मुद्रा';
+
+  @override
+  String languageCurrencySub(String language, String currency) {
+    return '$language · $currency';
+  }
+
+  @override
+  String get pinAndFingerprint => 'PIN + फ़िंगरप्रिंट';
+
+  @override
+  String get backupTitle => 'बैकअप';
+
+  @override
+  String get backupSubOff => 'अपनी Google Drive पर कॉपी रखें';
+
+  @override
+  String get importFromContacts => 'कॉन्टैक्ट या Excel से लाएँ';
+
+  @override
+  String get soundsTitle => 'आवाज़ें';
+
+  @override
+  String get soundsSub => 'पैसे आने पर हल्की आवाज़';
+
+  @override
+  String get sendFeedback => 'सुझाव भेजें';
+
+  @override
+  String get sendFeedbackSub => 'बताएँ क्या ठीक करें या क्या जोड़ें';
+
+  @override
+  String get feedbackHint => 'हम क्या ठीक करें या क्या जोड़ें?';
+
+  @override
+  String get feedbackSend => 'भेजें';
+
+  @override
+  String get feedbackSubject => 'गल्ला के बारे में सुझाव';
+
+  @override
+  String get noEmailApp => 'ईमेल ऐप नहीं मिला';
+
+  @override
+  String get rateGalla => 'Play Store पर गल्ला को रेट करें';
+
+  @override
+  String get shareGalla => 'किसी दुकानदार को गल्ला भेजें';
+
+  @override
+  String get shareGallaSub => 'WhatsApp पर ऐप का लिंक भेजें';
+
+  @override
+  String shareGallaText(String link) {
+    return 'मैं अपनी दुकान का खाता गल्ला पर रखता हूँ। मुफ़्त, बिना इंटरनेट चलता है: $link';
+  }
+
+  @override
+  String get toolsCaps => 'और टूल';
+
+  @override
+  String get deleteAllData => 'सारा डेटा मिटाएँ';
+
+  @override
+  String get deleteAllDataSub => 'इस फ़ोन से हर खाता, बिल और फ़ोटो हटा देता है';
+
+  @override
+  String get deleteAllTitle => 'सब कुछ मिटा दें?';
+
+  @override
+  String get deleteAllBody =>
+      'इस फ़ोन पर सारे ग्राहक, सप्लायर, एंट्री, बिल, चीज़ें और फ़ोटो हट जाएँगे। यह वापस नहीं हो सकता।';
+
+  @override
+  String get typeDeleteToConfirm => 'पुष्टि के लिए DELETE लिखें';
+
+  @override
+  String get deleteEverything => 'सब मिटा दें';
+
+  @override
+  String get address => 'पता (वैकल्पिक)';
+
+  @override
+  String get printedOnSlipsShort => 'पर्ची और PDF पर दिखता है';
+
+  @override
+  String get pickQrImage => 'QR फ़ोटो चुनें';
+
+  @override
+  String get changeQr => 'बदलें';
+
+  @override
+  String get removeQr => 'हटाएँ';
+
+  @override
+  String get qrLabel => 'QR पर नाम (जैसे PhonePe)';
+
+  @override
+  String get qrSaved => 'QR सेव हो गया। यह हर पर्ची पर दिखेगा।';
+
+  @override
+  String get saved => 'सेव हो गया';
+
+  @override
+  String get comingNext => 'जल्द आ रहा है';
 }

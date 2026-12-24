@@ -3066,6 +3066,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sayAgain => 'Say again';
+
+  @override
+  String get myShopCaps => 'MY SHOP';
+
+  @override
+  String get appCaps => 'APP';
+
+  @override
+  String get helpCaps => 'HELP';
+
+  @override
+  String get businessProfile => 'Business profile';
+
+  @override
+  String get addShopDetails => 'Add your shop name and phone';
+
+  @override
+  String get paymentQrOnSlips => 'Payment QR on slips';
+
+  @override
+  String qrOnEverySlip(String name) {
+    return '$name · on every slip and PDF';
+  }
+
+  @override
+  String get qrOnSlipsOn => 'On every slip and PDF';
+
+  @override
+  String get addQrHint => 'Add your Easypaisa, JazzCash or bank QR';
+
+  @override
+  String productsCountLow(int count, int low) {
+    return '$count items · $low low on stock';
+  }
+
+  @override
+  String productsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languageAndCurrency => 'Language & currency';
+
+  @override
+  String languageCurrencySub(String language, String currency) {
+    return '$language · $currency';
+  }
+
+  @override
+  String get pinAndFingerprint => 'PIN + fingerprint';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupSubOff => 'Keep a copy on your Google Drive';
+
+  @override
+  String get importFromContacts => 'Import from contacts or Excel';
+
+  @override
+  String get soundsTitle => 'Sounds';
+
+  @override
+  String get soundsSub => 'A soft sound when money comes in';
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get sendFeedbackSub => 'Tell us what to fix or add';
+
+  @override
+  String get feedbackHint => 'What should we fix or add?';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSubject => 'Galla feedback';
+
+  @override
+  String get noEmailApp => 'No email app found';
+
+  @override
+  String get rateGalla => 'Rate Galla on Play Store';
+
+  @override
+  String get shareGalla => 'Share Galla with a shopkeeper';
+
+  @override
+  String get shareGallaSub => 'Send the app link on WhatsApp';
+
+  @override
+  String shareGallaText(String link) {
+    return 'I keep my shop\'s khata on Galla. Free, works without internet: $link';
+  }
+
+  @override
+  String get toolsCaps => 'MORE TOOLS';
+
+  @override
+  String get deleteAllData => 'Delete all data';
+
+  @override
+  String get deleteAllDataSub =>
+      'Removes every khata, bill and photo from this phone';
+
+  @override
+  String get deleteAllTitle => 'Delete everything?';
+
+  @override
+  String get deleteAllBody =>
+      'All customers, suppliers, entries, bills, products and photos on this phone are removed. This cannot be undone.';
+
+  @override
+  String get typeDeleteToConfirm => 'Type DELETE to confirm';
+
+  @override
+  String get deleteEverything => 'Delete everything';
+
+  @override
+  String get address => 'Address (optional)';
+
+  @override
+  String get printedOnSlipsShort => 'Shown on slips and PDFs';
+
+  @override
+  String get pickQrImage => 'Pick QR picture';
+
+  @override
+  String get changeQr => 'Change';
+
+  @override
+  String get removeQr => 'Remove';
+
+  @override
+  String get qrLabel => 'Name on the QR (e.g. Easypaisa)';
+
+  @override
+  String get qrSaved => 'QR saved. It shows on every slip.';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get comingNext => 'Coming next';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

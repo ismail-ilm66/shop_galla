@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/formatters.dart';
+import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
@@ -58,6 +59,14 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen>
   void initState() {
     super.initState();
     HapticFeedback.lightImpact();
+    // Settings → Sounds (off by default): a soft tick when money comes in.
+    final moneyIn = switch (s.entry.kind) {
+      EntryKind.got || EntryKind.cashIn => true,
+      _ => false,
+    };
+    if (moneyIn && ref.read(appPrefsProvider).flag(PrefKeys.sounds)) {
+      SystemSound.play(SystemSoundType.click);
+    }
     _timer.addStatusListener((st) {
       if (st == AnimationStatus.completed) _close();
     });

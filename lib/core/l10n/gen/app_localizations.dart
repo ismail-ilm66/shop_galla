@@ -5210,6 +5210,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Say again'**
   String get sayAgain;
+
+  /// No description provided for @myShopCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MY SHOP'**
+  String get myShopCaps;
+
+  /// No description provided for @appCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'APP'**
+  String get appCaps;
+
+  /// No description provided for @helpCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'HELP'**
+  String get helpCaps;
+
+  /// No description provided for @businessProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile'**
+  String get businessProfile;
+
+  /// No description provided for @addShopDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your shop name and phone'**
+  String get addShopDetails;
+
+  /// No description provided for @paymentQrOnSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment QR on slips'**
+  String get paymentQrOnSlips;
+
+  /// No description provided for @qrOnEverySlip.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · on every slip and PDF'**
+  String qrOnEverySlip(String name);
+
+  /// No description provided for @qrOnSlipsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On every slip and PDF'**
+  String get qrOnSlipsOn;
+
+  /// No description provided for @addQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your Easypaisa, JazzCash or bank QR'**
+  String get addQrHint;
+
+  /// No description provided for @productsCountLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items · {low} low on stock'**
+  String productsCountLow(int count, int low);
+
+  /// No description provided for @productsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items yet} =1{1 item} other{{count} items}}'**
+  String productsCount(int count);
+
+  /// No description provided for @languageAndCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & currency'**
+  String get languageAndCurrency;
+
+  /// No description provided for @languageCurrencySub.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} · {currency}'**
+  String languageCurrencySub(String language, String currency);
+
+  /// No description provided for @pinAndFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN + fingerprint'**
+  String get pinAndFingerprint;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy on your Google Drive'**
+  String get backupSubOff;
+
+  /// No description provided for @importFromContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from contacts or Excel'**
+  String get importFromContacts;
+
+  /// No description provided for @soundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get soundsTitle;
+
+  /// No description provided for @soundsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft sound when money comes in'**
+  String get soundsSub;
+
+  /// No description provided for @sendFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get sendFeedback;
+
+  /// No description provided for @sendFeedbackSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what to fix or add'**
+  String get sendFeedbackSub;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we fix or add?'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla feedback'**
+  String get feedbackSubject;
+
+  /// No description provided for @noEmailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found'**
+  String get noEmailApp;
+
+  /// No description provided for @rateGalla.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Galla on Play Store'**
+  String get rateGalla;
+
+  /// No description provided for @shareGalla.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Galla with a shopkeeper'**
+  String get shareGalla;
+
+  /// No description provided for @shareGallaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the app link on WhatsApp'**
+  String get shareGallaSub;
+
+  /// No description provided for @shareGallaText.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep my shop\'s khata on Galla. Free, works without internet: {link}'**
+  String shareGallaText(String link);
+
+  /// No description provided for @toolsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MORE TOOLS'**
+  String get toolsCaps;
+
+  /// No description provided for @deleteAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get deleteAllData;
+
+  /// No description provided for @deleteAllDataSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes every khata, bill and photo from this phone'**
+  String get deleteAllDataSub;
+
+  /// No description provided for @deleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything?'**
+  String get deleteAllTitle;
+
+  /// No description provided for @deleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All customers, suppliers, entries, bills, products and photos on this phone are removed. This cannot be undone.'**
+  String get deleteAllBody;
+
+  /// No description provided for @typeDeleteToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get typeDeleteToConfirm;
+
+  /// No description provided for @deleteEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteEverything;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get address;
+
+  /// No description provided for @printedOnSlipsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on slips and PDFs'**
+  String get printedOnSlipsShort;
+
+  /// No description provided for @pickQrImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick QR picture'**
+  String get pickQrImage;
+
+  /// No description provided for @changeQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeQr;
+
+  /// No description provided for @removeQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeQr;
+
+  /// No description provided for @qrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the QR (e.g. Easypaisa)'**
+  String get qrLabel;
+
+  /// No description provided for @qrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'QR saved. It shows on every slip.'**
+  String get qrSaved;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @comingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming next'**
+  String get comingNext;
 }
 
 class _AppLocalizationsDelegate

@@ -39,6 +39,25 @@ class _LanguageStepState extends ConsumerState<LanguageStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    return OnbScaffold(
+      step: 1,
+      title: l10n.chooseLanguage,
+      subtitle: l10n.changeLaterInSettings,
+      onSkip: widget.onNext,
+      onNext: widget.onNext,
+      children: const [LanguageCurrencyPicker()],
+    );
+  }
+}
+
+/// Language cards, country and currency: onboarding step 2 and
+/// Settings → Language & currency.
+class LanguageCurrencyPicker extends ConsumerWidget {
+  const LanguageCurrencyPicker({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final prefs = ref.watch(appPrefsProvider);
     final notifier = ref.read(appPrefsProvider.notifier);
     final country = prefs.country;
@@ -54,12 +73,8 @@ class _LanguageStepState extends ConsumerState<LanguageStep> {
       currency,
     }.toList();
 
-    return OnbScaffold(
-      step: 1,
-      title: l10n.chooseLanguage,
-      subtitle: l10n.changeLaterInSettings,
-      onSkip: widget.onNext,
-      onNext: widget.onNext,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),

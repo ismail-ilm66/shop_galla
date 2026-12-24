@@ -51,6 +51,25 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
+  /// Settings → Delete all data: every row, children before parents.
+  Future<void> wipeAll() => transaction(() async {
+    for (final t in <TableInfo<Table, Object?>>[
+      entryItems,
+      entryHistory,
+      productAliases,
+      reminders,
+      entries,
+      products,
+      parties,
+      accounts,
+      expenseCategories,
+      businesses,
+      settings,
+    ]) {
+      await delete(t).go();
+    }
+  });
+
   /// `PRAGMA integrity_check` result; true when the file is healthy.
   Future<bool> checkIntegrity() async {
     final rows = await customSelect('PRAGMA integrity_check').get();
