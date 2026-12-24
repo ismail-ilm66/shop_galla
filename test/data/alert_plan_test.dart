@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shop_galla/core/domain/party_kind.dart';
 import 'package:shop_galla/core/l10n/l10n.dart';
+import 'package:shop_galla/core/notifications/notification_service.dart';
 import 'package:shop_galla/data/db/app_database.dart';
 import 'package:shop_galla/features/reminders/application/alert_plan.dart';
 import 'package:shop_galla/features/reminders/application/reminder_items.dart';
@@ -126,5 +127,31 @@ void main() {
       party(1, 'Imran', PartyKind.customer, 0, DateTime(2026, 12, 23)),
     ]);
     expect(items, isEmpty);
+  });
+
+  test('bills to complete are recalled at 9 PM while any are waiting', () {
+    List<PlannedAlert> plan(DateTime now, int waiting, {bool on = true}) =>
+        planAlerts(
+          items: const [],
+          now: now,
+          alertOn: on,
+          alertTime: (9, 0),
+          l10n: l10n,
+          money: money,
+          pendingBills: waiting,
+        );
+    final evening = plan(DateTime(2026, 12, 22, 18), 2);
+    expect(evening, hasLength(7));
+    expect(evening.first.at, DateTime(2026, 12, 22, 21));
+    expect(evening.first.payload, 'bills');
+    expect(evening.first.title, 'Bills to complete');
+    expect(evening.first.body, '2 bills are waiting for their items');
+    // After 9 PM the next one is tomorrow.
+    expect(
+      plan(DateTime(2026, 12, 22, 21, 30), 1).first.at,
+      DateTime(2026, 12, 23, 21),
+    );
+    expect(plan(DateTime(2026, 12, 22, 18), 0), isEmpty);
+    expect(plan(DateTime(2026, 12, 22, 18), 3, on: false), isEmpty);
   });
 }

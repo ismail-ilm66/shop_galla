@@ -11,40 +11,47 @@ import '../../../data/db/app_database.dart';
 import '../../../shared/widgets/party_avatar.dart';
 import '../../products/application/product_providers.dart' show normalizeName;
 
-/// Customers, most recent first.
-final _customersProvider = StreamProvider.autoDispose<List<Party>>((ref) {
-  final db = ref.watch(databaseProvider);
-  final biz = ref.watch(businessIdProvider);
-  return (db.select(db.parties)
-        ..where(
-          (p) =>
-              p.businessId.equals(biz) &
-              p.kind.equalsValue(PartyKind.customer) &
-              p.deletedAt.isNull(),
-        )
-        ..orderBy([
-          (p) => OrderingTerm(
-            expression: p.lastEntryAt,
-            mode: OrderingMode.desc,
-            nulls: NullsOrder.last,
-          ),
-          (p) => OrderingTerm.asc(p.name),
-        ]))
-      .watch();
-});
+/// Customers or suppliers, most recent first.
+final _partiesProvider = StreamProvider.autoDispose
+    .family<List<Party>, PartyKind>((ref, kind) {
+      final db = ref.watch(databaseProvider);
+      final biz = ref.watch(businessIdProvider);
+      return (db.select(db.parties)
+            ..where(
+              (p) =>
+                  p.businessId.equals(biz) &
+                  p.kind.equalsValue(kind) &
+                  p.deletedAt.isNull(),
+            )
+            ..orderBy([
+              (p) => OrderingTerm(
+                expression: p.lastEntryAt,
+                mode: OrderingMode.desc,
+                nulls: NullsOrder.last,
+              ),
+              (p) => OrderingTerm.asc(p.name),
+            ]))
+          .watch();
+    });
 
 /// Search and pick a customer; null when closed.
 Future<Party?> pickCustomer(BuildContext context) =>
+    pickParty(context, PartyKind.customer);
+
+/// Search and pick a customer or supplier; null when closed.
+Future<Party?> pickParty(BuildContext context, PartyKind kind) =>
     showModalBottomSheet<Party>(
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => const _CustomerPicker(),
+      builder: (_) => _CustomerPicker(kind),
     );
 
 class _CustomerPicker extends ConsumerStatefulWidget {
-  const _CustomerPicker();
+  const _CustomerPicker(this.kind);
+
+  final PartyKind kind;
 
   @override
   ConsumerState<_CustomerPicker> createState() => _CustomerPickerState();
@@ -56,7 +63,8 @@ class _CustomerPickerState extends ConsumerState<_CustomerPicker> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final all = ref.watch(_customersProvider).value ?? const <Party>[];
+    final all =
+        ref.watch(_partiesProvider(widget.kind)).value ?? const <Party>[];
     final q = normalizeName(_q);
     final digits = _q.replaceAll(RegExp(r'\D'), '');
     final shown = [
@@ -75,7 +83,7 @@ class _CustomerPickerState extends ConsumerState<_CustomerPicker> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
               child: Text(
-                l10n.pickCustomer,
+                widget.kind.isCustomer ? l10n.pickCustomer : l10n.pickSupplier,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
@@ -85,7 +93,9 @@ class _CustomerPickerState extends ConsumerState<_CustomerPicker> {
                 key: const Key('customerSearch'),
                 onChanged: (v) => setState(() => _q = v),
                 decoration: InputDecoration(
-                  hintText: l10n.searchCustomer,
+                  hintText: widget.kind.isCustomer
+                      ? l10n.searchCustomer
+                      : l10n.searchSupplier,
                   prefixIcon: const Icon(Icons.search_rounded),
                 ),
               ),

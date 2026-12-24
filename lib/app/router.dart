@@ -29,6 +29,9 @@ import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
+import '../features/scan/presentation/bills_to_complete_screen.dart';
+import '../features/scan/presentation/complete_bill_screen.dart';
+import '../features/scan/presentation/hand_bill_screen.dart';
 import '../features/scan/presentation/scan_bill_screen.dart';
 import '../features/products/presentation/product_edit_screen.dart';
 import '../features/products/presentation/products_screen.dart';
@@ -51,6 +54,10 @@ abstract final class Routes {
   static String scan({bool supplier = true, bool fixed = false}) =>
       '$scanPath?kind=${supplier ? 'supplier' : 'customer'}'
       '${fixed ? '&fixed=1' : ''}';
+  static const handBill = '/hand-bill';
+  static const billsToComplete = '/bills';
+  static const completeBillPath = '/bills/:id';
+  static String completeBill(int id) => '/bills/$id';
   static const billPath = '/bill';
   static String bill({int? partyId}) =>
       partyId == null ? billPath : '$billPath?party=$partyId';
@@ -196,6 +203,29 @@ final routerProvider = Provider<GoRouter>((ref) {
           supplier: state.uri.queryParameters['kind'] != 'customer',
           fixedKind: state.uri.queryParameters['fixed'] == '1',
         ),
+      ),
+      GoRoute(
+        path: Routes.handBill,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => HandBillScreen(
+          args: state.extra is HandBillArgs
+              ? state.extra! as HandBillArgs
+              : const HandBillArgs(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.billsToComplete,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const BillsToCompleteScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) => CompleteBillScreen(
+              entryId: int.parse(state.pathParameters['id']!),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.billPath,

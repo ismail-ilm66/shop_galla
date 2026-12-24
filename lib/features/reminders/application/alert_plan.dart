@@ -6,6 +6,10 @@ import 'reminder_items.dart';
 
 /// Ids: one daily summary per day ahead, one alert per timed reminder.
 const _summaryId = 1000;
+const _billsId = 2000;
+
+/// Bills saved with total + photo are recalled at 9 PM (brief §7.3 #14).
+const billsAlertHour = 21;
 const _rowId = 100000;
 
 /// The phone alerts for the next week (brief §11): one summary at the
@@ -19,6 +23,7 @@ List<PlannedAlert> planAlerts({
   required (int, int) alertTime,
   required AppLocalizations l10n,
   required String Function(int) money,
+  int pendingBills = 0,
 }) {
   if (!alertOn) return const [];
   final (h, m) = alertTime;
@@ -42,6 +47,26 @@ List<PlannedAlert> planAlerts({
         body: body,
       ),
     );
+  }
+  if (pendingBills > 0) {
+    for (var d = 0; d < 7; d++) {
+      final at = DateTime(
+        today.year,
+        today.month,
+        today.day + d,
+        billsAlertHour,
+      );
+      if (!at.isAfter(now)) continue;
+      alerts.add(
+        PlannedAlert(
+          id: _billsId + d,
+          at: at,
+          title: l10n.billsToComplete,
+          body: l10n.notifBillsWaiting(pendingBills),
+          payload: 'bills',
+        ),
+      );
+    }
   }
   final until = now.add(const Duration(days: 30));
   for (final i in items) {

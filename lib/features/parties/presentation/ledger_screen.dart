@@ -27,6 +27,7 @@ import '../../entries/presentation/entry_text.dart';
 import '../../reminders/application/alert_sync.dart';
 import '../application/party_providers.dart';
 import '../data/ledger_queries.dart';
+import '../../scan/presentation/scan_flow.dart';
 
 /// Customer ledger (brief §7.2 #2) and Supplier ledger (#3): band header,
 /// balance card with collect/pay-by date, actions, two-column entry list
@@ -431,7 +432,6 @@ class _Actions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    void soon() => showToast(context, l10n.comingSoon);
     final isCustomer = party.kind.isCustomer;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -463,9 +463,10 @@ class _Actions extends ConsumerWidget {
             )
           else
             ActionTile(
+              key: const Key('ledgerScan'),
               icon: Icons.document_scanner_outlined,
               label: l10n.scanBill,
-              onTap: soon,
+              onTap: () => startScan(context, partyId: party.id),
             ),
           ActionTile(
             icon: Icons.call_outlined,

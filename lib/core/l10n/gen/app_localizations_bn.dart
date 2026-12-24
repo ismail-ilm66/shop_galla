@@ -2501,4 +2501,131 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get zoom => 'বড় করুন';
+
+  @override
+  String get handwrittenBill => 'হাতে লেখা বিল';
+
+  @override
+  String get handBillSub => 'ছবি সেভ হয়েছে · শুধু মোট লিখুন';
+
+  @override
+  String get handBillSubNoPhoto => 'বিলের মোট লিখুন';
+
+  @override
+  String get cashSaleCaps => 'নগদ বিক্রি';
+
+  @override
+  String get couldNotRead =>
+      'হাতের লেখা পড়া যায়নি। ছবিটি এই এন্ট্রির সাথে থাকবে।';
+
+  @override
+  String get pickSupplier => 'সাপ্লায়ার বেছে নিন';
+
+  @override
+  String get billTotal => 'বিলের মোট';
+
+  @override
+  String get addItemsNow => 'এখনই পণ্য যোগ করুন';
+
+  @override
+  String get orLaterFromBills => 'অথবা পরে \"সম্পূর্ণ করার বিল\" থেকে';
+
+  @override
+  String boughtAmount(String amount) {
+    return 'কেনা $amount';
+  }
+
+  @override
+  String creditAmount(String amount) {
+    return 'বাকি $amount';
+  }
+
+  @override
+  String cashSaleAmount(String amount) {
+    return 'নগদ বিক্রি $amount';
+  }
+
+  @override
+  String get paidForBill => 'বিলের পেমেন্ট';
+
+  @override
+  String get billsToComplete => 'সম্পূর্ণ করার বিল';
+
+  @override
+  String billsToCompleteCount(int count) {
+    return 'সম্পূর্ণ করার বিল · $count';
+  }
+
+  @override
+  String get billsToCompleteSub => 'মোট + ছবি সহ সেভ। সময় পেলে পণ্য যোগ করুন।';
+
+  @override
+  String get balancesAlreadyRight =>
+      'ব্যালান্স আগে থেকেই ঠিক। পণ্য যোগ করলে শুধু বিস্তারিত বাড়ে।';
+
+  @override
+  String get addDetails => 'বিস্তারিত দিন';
+
+  @override
+  String get remindAt9 => 'বিল বাকি থাকলে গাল্লা রাত ৯টায় মনে করিয়ে দেয়';
+
+  @override
+  String get noBillsWaiting =>
+      'কোনো বিল বাকি নেই। শুধু মোট ও ছবি দিয়ে সেভ করা বিল এখানে দেখায়।';
+
+  @override
+  String get addBillDetails => 'বিলের বিস্তারিত';
+
+  @override
+  String itemsOfTotal(String items, String total) {
+    return 'পণ্য $items, বিলের মোট $total';
+  }
+
+  @override
+  String amountLeft(String amount) {
+    return '$amount বাকি';
+  }
+
+  @override
+  String amountOver(String amount) {
+    return '$amount বেশি';
+  }
+
+  @override
+  String get addItemSearch => 'পণ্য যোগ করুন: খুঁজুন';
+
+  @override
+  String itemsCaps(int count) {
+    return 'পণ্য · $count';
+  }
+
+  @override
+  String get later => 'পরে';
+
+  @override
+  String get saveDetails => 'বিস্তারিত সেভ করুন';
+
+  @override
+  String get detailsSaved => 'বিলের বিস্তারিত সেভ হয়েছে';
+
+  @override
+  String notifBillsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি বিল পণ্যের অপেক্ষায়',
+      one: '১টি বিল পণ্যের অপেক্ষায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newProductNamed(String name) {
+    return 'নতুন পণ্য: $name';
+  }
+
+  @override
+  String billTotalStays(String amount) {
+    return 'পণ্য মিলছে না? বিলের মোট $amount-ই থাকবে।';
+  }
 }

@@ -108,6 +108,38 @@ class LedgerRepository {
     await _refreshParty(now.partyId);
   });
 
+  /// Items for a bill saved with total + photo (brief §8 Bills to
+  /// complete). The total never changes; the items move stock and teach
+  /// products their prices. [done] marks the bill complete.
+  Future<void> completeDetails(
+    int id,
+    List<ItemDraft> items, {
+    bool done = true,
+  }) => db.transaction(() async {
+    final old = await _entry(id);
+    if (old.deletedAt != null) throw StateError('Entry $id is in Trash');
+    // Stock only: the balance part of _apply cancels out (same amount).
+    await _apply(old, -1);
+    await (db.delete(db.entryItems)..where((i) => i.entryId.equals(id))).go();
+    await _writeItems(id, items);
+    await (db.update(db.entries)..where((e) => e.id.equals(id))).write(
+      EntriesCompanion(
+        detailsStatus: Value(
+          done || old.detailsStatus == DetailsStatus.complete
+              ? DetailsStatus.complete
+              : DetailsStatus.pending,
+        ),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+    final now = await _entry(id);
+    await _apply(now, 1);
+    // Learn once, when the bill is finished (sales count stays right).
+    if (done && old.detailsStatus != DetailsStatus.complete) {
+      await _learn(now);
+    }
+  });
+
   /// Updates fields that never move money (note, photo, details status…).
   Future<void> updateDetails(
     int id, {

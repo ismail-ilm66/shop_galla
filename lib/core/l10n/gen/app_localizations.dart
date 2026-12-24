@@ -4394,6 +4394,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom'**
   String get zoom;
+
+  /// No description provided for @handwrittenBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Handwritten bill'**
+  String get handwrittenBill;
+
+  /// No description provided for @handBillSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved · just type the total'**
+  String get handBillSub;
+
+  /// No description provided for @handBillSubNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the bill total'**
+  String get handBillSubNoPhoto;
+
+  /// No description provided for @cashSaleCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CASH SALE'**
+  String get cashSaleCaps;
+
+  /// No description provided for @couldNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the handwriting. The photo stays attached to this entry.'**
+  String get couldNotRead;
+
+  /// No description provided for @pickSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick supplier'**
+  String get pickSupplier;
+
+  /// No description provided for @billTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill total'**
+  String get billTotal;
+
+  /// No description provided for @addItemsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items now'**
+  String get addItemsNow;
+
+  /// No description provided for @orLaterFromBills.
+  ///
+  /// In en, this message translates to:
+  /// **'or later from \"Bills to complete\"'**
+  String get orLaterFromBills;
+
+  /// No description provided for @boughtAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought {amount}'**
+  String boughtAmount(String amount);
+
+  /// No description provided for @creditAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'On credit {amount}'**
+  String creditAmount(String amount);
+
+  /// No description provided for @cashSaleAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash sale {amount}'**
+  String cashSaleAmount(String amount);
+
+  /// No description provided for @paidForBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for the bill'**
+  String get paidForBill;
+
+  /// No description provided for @billsToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills to complete'**
+  String get billsToComplete;
+
+  /// No description provided for @billsToCompleteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills to complete · {count}'**
+  String billsToCompleteCount(int count);
+
+  /// No description provided for @billsToCompleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with total + photo. Add items when free.'**
+  String get billsToCompleteSub;
+
+  /// No description provided for @balancesAlreadyRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances are already right. Adding items only adds detail.'**
+  String get balancesAlreadyRight;
+
+  /// No description provided for @addDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get addDetails;
+
+  /// No description provided for @remindAt9.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla reminds you at 9 PM if bills are waiting'**
+  String get remindAt9;
+
+  /// No description provided for @noBillsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills waiting. Bills saved with just a total and photo show here.'**
+  String get noBillsWaiting;
+
+  /// No description provided for @addBillDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill details'**
+  String get addBillDetails;
+
+  /// No description provided for @itemsOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Items {items} of bill total {total}'**
+  String itemsOfTotal(String items, String total);
+
+  /// No description provided for @amountLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String amountLeft(String amount);
+
+  /// No description provided for @amountOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over'**
+  String amountOver(String amount);
+
+  /// No description provided for @addItemSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item: search products'**
+  String get addItemSearch;
+
+  /// No description provided for @itemsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'ITEMS · {count}'**
+  String itemsCaps(int count);
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @saveDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save details'**
+  String get saveDetails;
+
+  /// No description provided for @detailsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill details saved'**
+  String get detailsSaved;
+
+  /// No description provided for @notifBillsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bill is waiting for its items} other{{count} bills are waiting for their items}}'**
+  String notifBillsWaiting(int count);
+
+  /// No description provided for @newProductNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'New product: {name}'**
+  String newProductNamed(String name);
+
+  /// No description provided for @billTotalStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Items don\'t match? The bill total stays {amount}.'**
+  String billTotalStays(String amount);
 }
 
 class _AppLocalizationsDelegate

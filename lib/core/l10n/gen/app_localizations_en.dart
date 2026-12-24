@@ -2547,6 +2547,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zoom => 'Zoom';
+
+  @override
+  String get handwrittenBill => 'Handwritten bill';
+
+  @override
+  String get handBillSub => 'Photo saved · just type the total';
+
+  @override
+  String get handBillSubNoPhoto => 'Type the bill total';
+
+  @override
+  String get cashSaleCaps => 'CASH SALE';
+
+  @override
+  String get couldNotRead =>
+      'Couldn\'t read the handwriting. The photo stays attached to this entry.';
+
+  @override
+  String get pickSupplier => 'Pick supplier';
+
+  @override
+  String get billTotal => 'Bill total';
+
+  @override
+  String get addItemsNow => 'Add items now';
+
+  @override
+  String get orLaterFromBills => 'or later from \"Bills to complete\"';
+
+  @override
+  String boughtAmount(String amount) {
+    return 'Bought $amount';
+  }
+
+  @override
+  String creditAmount(String amount) {
+    return 'On credit $amount';
+  }
+
+  @override
+  String cashSaleAmount(String amount) {
+    return 'Cash sale $amount';
+  }
+
+  @override
+  String get paidForBill => 'Paid for the bill';
+
+  @override
+  String get billsToComplete => 'Bills to complete';
+
+  @override
+  String billsToCompleteCount(int count) {
+    return 'Bills to complete · $count';
+  }
+
+  @override
+  String get billsToCompleteSub =>
+      'Saved with total + photo. Add items when free.';
+
+  @override
+  String get balancesAlreadyRight =>
+      'Balances are already right. Adding items only adds detail.';
+
+  @override
+  String get addDetails => 'Add details';
+
+  @override
+  String get remindAt9 => 'Galla reminds you at 9 PM if bills are waiting';
+
+  @override
+  String get noBillsWaiting =>
+      'No bills waiting. Bills saved with just a total and photo show here.';
+
+  @override
+  String get addBillDetails => 'Add bill details';
+
+  @override
+  String itemsOfTotal(String items, String total) {
+    return 'Items $items of bill total $total';
+  }
+
+  @override
+  String amountLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String amountOver(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String get addItemSearch => 'Add item: search products';
+
+  @override
+  String itemsCaps(int count) {
+    return 'ITEMS · $count';
+  }
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get saveDetails => 'Save details';
+
+  @override
+  String get detailsSaved => 'Bill details saved';
+
+  @override
+  String notifBillsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills are waiting for their items',
+      one: '1 bill is waiting for its items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newProductNamed(String name) {
+    return 'New product: $name';
+  }
+
+  @override
+  String billTotalStays(String amount) {
+    return 'Items don\'t match? The bill total stays $amount.';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -2648,6 +2776,11 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get newBillSub => 'Pick products, then save as udhaar or cash sale';
+
+  @override
+  String creditAmount(String amount) {
+    return 'Udhaar $amount';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -2761,6 +2894,11 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get newBillSub => 'Pick products, then save as udhaar or cash sale';
+
+  @override
+  String creditAmount(String amount) {
+    return 'Udhaar $amount';
+  }
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -2874,4 +3012,9 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get newBillSub => 'Pick products, then save as udhaar or cash sale';
+
+  @override
+  String creditAmount(String amount) {
+    return 'Udhaar $amount';
+  }
 }

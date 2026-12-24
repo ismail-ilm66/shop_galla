@@ -61,6 +61,64 @@ class BillThumb extends ConsumerWidget {
   }
 }
 
+/// The photo across the width, [height] tall; tap to zoom.
+class BillPhotoBox extends ConsumerWidget {
+  const BillPhotoBox({super.key, required this.path, this.height = 160});
+
+  final String path;
+  final double height;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final file = ref.watch(_photoFileProvider(path)).value;
+    final px =
+        (MediaQuery.sizeOf(context).width *
+                MediaQuery.devicePixelRatioOf(context))
+            .round();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ColoredBox(
+              color: AppColors.separator,
+              child: file == null
+                  ? const Icon(
+                      Icons.receipt_long_outlined,
+                      color: AppColors.muted,
+                    )
+                  : Image.file(
+                      file,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      cacheWidth: px,
+                    ),
+            ),
+            PositionedDirectional(
+              end: 10,
+              bottom: 10,
+              child: FilledButton.tonalIcon(
+                key: const Key('photoZoomButton'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white.withValues(alpha: 0.92),
+                  foregroundColor: AppColors.ink,
+                  visualDensity: VisualDensity.compact,
+                ),
+                onPressed: () => showBillPhoto(context, path),
+                icon: const Icon(Icons.zoom_in_rounded, size: 18),
+                label: Text(context.l10n.zoom),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// The full photo, pinch to zoom; loads only here (brief §4.2 #9).
 Future<void> showBillPhoto(BuildContext context, String path) =>
     Navigator.of(context, rootNavigator: true).push(

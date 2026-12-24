@@ -2501,4 +2501,132 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get zoom => 'बड़ा करें';
+
+  @override
+  String get handwrittenBill => 'हाथ से लिखा बिल';
+
+  @override
+  String get handBillSub => 'फ़ोटो सेव · बस कुल रक़म लिखें';
+
+  @override
+  String get handBillSubNoPhoto => 'बिल की कुल रक़म लिखें';
+
+  @override
+  String get cashSaleCaps => 'नक़द बिक्री';
+
+  @override
+  String get couldNotRead =>
+      'लिखावट नहीं पढ़ी जा सकी। फ़ोटो इस एंट्री के साथ रहेगी।';
+
+  @override
+  String get pickSupplier => 'सप्लायर चुनें';
+
+  @override
+  String get billTotal => 'बिल की कुल रक़म';
+
+  @override
+  String get addItemsNow => 'अभी सामान जोड़ें';
+
+  @override
+  String get orLaterFromBills => 'या बाद में \"पूरे करने वाले बिल\" से';
+
+  @override
+  String boughtAmount(String amount) {
+    return 'ख़रीदा $amount';
+  }
+
+  @override
+  String creditAmount(String amount) {
+    return 'उधार $amount';
+  }
+
+  @override
+  String cashSaleAmount(String amount) {
+    return 'नक़द बिक्री $amount';
+  }
+
+  @override
+  String get paidForBill => 'बिल का भुगतान';
+
+  @override
+  String get billsToComplete => 'पूरे करने वाले बिल';
+
+  @override
+  String billsToCompleteCount(int count) {
+    return 'पूरे करने वाले बिल · $count';
+  }
+
+  @override
+  String get billsToCompleteSub =>
+      'कुल रक़म + फ़ोटो के साथ सेव। फ़ुर्सत में सामान जोड़ें।';
+
+  @override
+  String get balancesAlreadyRight =>
+      'बैलेंस पहले से सही हैं। सामान जोड़ने से बस जानकारी बढ़ती है।';
+
+  @override
+  String get addDetails => 'जानकारी जोड़ें';
+
+  @override
+  String get remindAt9 => 'बिल बाक़ी हों तो गल्ला रात 9 बजे याद दिलाता है';
+
+  @override
+  String get noBillsWaiting =>
+      'कोई बिल बाक़ी नहीं। सिर्फ़ कुल रक़म और फ़ोटो वाले बिल यहाँ दिखते हैं।';
+
+  @override
+  String get addBillDetails => 'बिल की जानकारी';
+
+  @override
+  String itemsOfTotal(String items, String total) {
+    return 'सामान $items, बिल कुल $total';
+  }
+
+  @override
+  String amountLeft(String amount) {
+    return '$amount बाक़ी';
+  }
+
+  @override
+  String amountOver(String amount) {
+    return '$amount ज़्यादा';
+  }
+
+  @override
+  String get addItemSearch => 'सामान जोड़ें: खोजें';
+
+  @override
+  String itemsCaps(int count) {
+    return 'सामान · $count';
+  }
+
+  @override
+  String get later => 'बाद में';
+
+  @override
+  String get saveDetails => 'जानकारी सेव करें';
+
+  @override
+  String get detailsSaved => 'बिल की जानकारी सेव';
+
+  @override
+  String notifBillsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बिल सामान का इंतज़ार कर रहे हैं',
+      one: '1 बिल सामान का इंतज़ार कर रहा है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newProductNamed(String name) {
+    return 'नया सामान: $name';
+  }
+
+  @override
+  String billTotalStays(String amount) {
+    return 'सामान मेल नहीं खाते? बिल की कुल रक़म $amount ही रहेगी।';
+  }
 }

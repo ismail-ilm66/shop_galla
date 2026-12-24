@@ -31,5 +31,6 @@
   "unitBag": "bori",
   "unitTin": "dabba",
   "unitBundle": "gaddi",
-  "newBillSub": "Pick products, then save as udhaar or cash sale"
+  "newBillSub": "Pick products, then save as udhaar or cash sale",
+  "creditAmount": "Udhaar {amount}"
 }

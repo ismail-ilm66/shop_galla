@@ -15,7 +15,13 @@ class CalcAmountCard extends StatelessWidget {
     required this.color,
     required this.fmt,
     required this.footer,
+    this.label,
+    this.margin = const EdgeInsets.fromLTRB(16, 18, 16, 0),
   });
+
+  /// Defaults to "Amount".
+  final String? label;
+  final EdgeInsetsGeometry margin;
 
   final CalcBuffer calc;
   final Color color;
@@ -44,7 +50,7 @@ class CalcAmountCard extends StatelessWidget {
       color: calc.isEmpty ? AppColors.muted : AppColors.ink,
     );
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      margin: margin,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -55,7 +61,7 @@ class CalcAmountCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.amount,
+            label ?? l10n.amount,
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
@@ -91,11 +97,13 @@ class CalcAmountCard extends StatelessWidget {
               '= ${fmt.format(value)}',
               style: style.copyWith(fontSize: 16, color: color),
             ),
-          const SizedBox(height: 2),
-          Text(
-            footer,
-            style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
-          ),
+          if (footer.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              footer,
+              style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
+            ),
+          ],
         ],
       ),
     );

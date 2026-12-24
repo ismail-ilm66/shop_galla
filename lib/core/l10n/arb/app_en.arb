@@ -1792,5 +1792,117 @@
   "tryAgain": "Try again",
   "photoNotRead": "Couldn't open that photo",
   "removePhoto": "Remove photo",
-  "zoom": "Zoom"
+  "zoom": "Zoom",
+  "handwrittenBill": "Handwritten bill",
+  "handBillSub": "Photo saved · just type the total",
+  "handBillSubNoPhoto": "Type the bill total",
+  "cashSaleCaps": "CASH SALE",
+  "couldNotRead": "Couldn't read the handwriting. The photo stays attached to this entry.",
+  "pickSupplier": "Pick supplier",
+  "billTotal": "Bill total",
+  "addItemsNow": "Add items now",
+  "orLaterFromBills": "or later from \"Bills to complete\"",
+  "boughtAmount": "Bought {amount}",
+  "@boughtAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditAmount": "On credit {amount}",
+  "@creditAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashSaleAmount": "Cash sale {amount}",
+  "@cashSaleAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidForBill": "Paid for the bill",
+  "billsToComplete": "Bills to complete",
+  "billsToCompleteCount": "Bills to complete · {count}",
+  "@billsToCompleteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "billsToCompleteSub": "Saved with total + photo. Add items when free.",
+  "balancesAlreadyRight": "Balances are already right. Adding items only adds detail.",
+  "addDetails": "Add details",
+  "remindAt9": "Galla reminds you at 9 PM if bills are waiting",
+  "noBillsWaiting": "No bills waiting. Bills saved with just a total and photo show here.",
+  "addBillDetails": "Add bill details",
+  "itemsOfTotal": "Items {items} of bill total {total}",
+  "@itemsOfTotal": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "amountLeft": "{amount} left",
+  "@amountLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountOver": "{amount} over",
+  "@amountOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addItemSearch": "Add item: search products",
+  "itemsCaps": "ITEMS · {count}",
+  "@itemsCaps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "later": "Later",
+  "saveDetails": "Save details",
+  "detailsSaved": "Bill details saved",
+  "notifBillsWaiting": "{count, plural, =1{1 bill is waiting for its items} other{{count} bills are waiting for their items}}",
+  "@notifBillsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newProductNamed": "New product: {name}",
+  "@newProductNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "billTotalStays": "Items don't match? The bill total stays {amount}.",
+  "@billTotalStays": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

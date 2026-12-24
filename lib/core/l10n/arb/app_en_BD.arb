@@ -27,5 +27,6 @@
   "reminderGreeting": "Assalamu Alaikum {name} bhai,",
   "creditVsCollected": "Udhaar given vs collected",
   "listBuildsItselfSub": "Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.",
-  "newBillSub": "Pick products, then save as udhaar or cash sale"
+  "newBillSub": "Pick products, then save as udhaar or cash sale",
+  "creditAmount": "Udhaar {amount}"
 }

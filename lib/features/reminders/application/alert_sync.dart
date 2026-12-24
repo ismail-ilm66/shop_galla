@@ -7,6 +7,7 @@ import '../../../app/prefs.dart';
 import '../../../app/router.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/notifications/notification_service.dart';
+import '../../scan/application/pending_bills.dart';
 import 'alert_plan.dart';
 import 'reminder_items.dart';
 
@@ -18,6 +19,7 @@ final alertSyncProvider = Provider<void>((ref) {
   final items = ref.watch(reminderItemsProvider);
   if (items == null) return;
   final fmt = ref.watch(moneyFormatProvider);
+  final bills = ref.watch(pendingBillsProvider).value?.length ?? 0;
   final l10n = lookupAppLocalizations(prefs.language.localeFor(prefs.country));
   final service = ref.read(notificationServiceProvider)
     ..channelName = l10n.notifChannel
@@ -31,17 +33,24 @@ final alertSyncProvider = Provider<void>((ref) {
         alertTime: prefs.alertTime,
         l10n: l10n,
         money: fmt.format,
+        pendingBills: bills,
       ),
     ),
   );
 });
 
-/// A tapped alert opens Reminders.
+/// A tapped alert opens Reminders (or Bills to complete).
 final alertTapsProvider = Provider<void>((ref) {
   final sub = ref
       .read(notificationServiceProvider)
       .taps
-      .listen((_) => ref.read(routerProvider).push(Routes.reminders));
+      .listen(
+        (payload) => ref
+            .read(routerProvider)
+            .push(
+              payload == 'bills' ? Routes.billsToComplete : Routes.reminders,
+            ),
+      );
   ref.onDispose(sub.cancel);
 });
 
