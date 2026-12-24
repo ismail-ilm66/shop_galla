@@ -17,6 +17,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_fonts.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/repositories/entry_draft.dart';
+import '../../../shared/widgets/line_height.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/calc_keypad.dart';
 import '../../../shared/widgets/discard_guard.dart';
@@ -382,7 +383,17 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
                       ),
                     ),
                     SizedBox(
-                      height: 86,
+                      // Avatar and name; the name grows with the phone's
+                      // font size and script (86 at normal size).
+                      height:
+                          68 +
+                          lineHeight(
+                            context,
+                            const TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                       child: ListView(
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),

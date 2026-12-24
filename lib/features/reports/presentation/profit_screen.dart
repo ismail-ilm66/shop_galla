@@ -8,6 +8,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/money/money_format.dart';
 import '../../../core/money/qty.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../shared/widgets/line_height.dart';
 import '../../../shared/widgets/amount_text.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../application/report_providers.dart';
@@ -270,7 +271,19 @@ class _Weeks extends StatelessWidget {
         const SizedBox(height: 8),
         RepaintBoundary(
           child: SizedBox(
-            height: 150,
+            // Bars plus the value and week labels, which grow with the
+            // phone's font size and script.
+            height:
+                _maxBar +
+                14 +
+                2 *
+                    lineHeight(
+                      context,
+                      const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

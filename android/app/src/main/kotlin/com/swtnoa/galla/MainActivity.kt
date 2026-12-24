@@ -3,6 +3,12 @@ package com.swtnoa.galla
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.util.Log
+import android.speech.RecognitionSupport
+import android.speech.RecognitionSupportCallback
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.telephony.TelephonyManager
 import androidx.core.content.FileProvider
 import java.io.File
@@ -27,6 +33,9 @@ class MainActivity : FlutterFragmentActivity() {
                             ),
                         )
                     }
+                    // Languages the speech recognizer has on the phone (works
+                    // with no internet). Android 13+; null when unknown.
+                    "speechOnDevice" -> speechOnDevice(result)
                     else -> result.notImplemented()
                 }
             }
@@ -45,6 +54,46 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun speechOnDevice(result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            result.success(null)
+            return
+        }
+        // No on-device recognizer at all: nothing works offline.
+        if (!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+            result.success(emptyList<String>())
+            return
+        }
+        val recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+        var answered = false
+        fun answer(languages: List<String>?) {
+            if (answered) return
+            answered = true
+            recognizer.destroy()
+            result.success(languages)
+        }
+        try {
+            recognizer.checkRecognitionSupport(
+                Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(
+                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM,
+                ),
+                mainExecutor,
+                object : RecognitionSupportCallback {
+                    override fun onSupportResult(support: RecognitionSupport) =
+                        answer(support.installedOnDeviceLanguages)
+
+                    override fun onError(error: Int) {
+                        Log.d("Galla", "speech support check failed: $error")
+                        answer(null)
+                    }
+                },
+            )
+        } catch (e: Exception) {
+            answer(null)
+        }
     }
 
     private fun whatsAppPackage(): String? =

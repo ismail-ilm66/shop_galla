@@ -384,24 +384,37 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
                   if (party != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
+                      // Big amounts on a small phone go to their own line.
+                      child: LayoutBuilder(
+                        builder: (context, box) => Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 12,
+                          runSpacing: 4,
+                          children: [
+                            Text(
                               l10n.partysBalance(first),
                               style: const TextStyle(color: AppColors.muted),
                             ),
-                          ),
-                          Directionality(
-                            textDirection: TextDirection.ltr,
-                            child: Text(
-                              '${fmt.format(party.balance)} → '
-                              '${fmt.format(_after(party, o))}',
-                              key: const Key('editBalancePreview'),
-                              style: style.copyWith(fontSize: 15),
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: box.maxWidth,
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Text(
+                                    '${fmt.format(party.balance)} → '
+                                    '${fmt.format(_after(party, o))}',
+                                    key: const Key('editBalancePreview'),
+                                    style: style.copyWith(fontSize: 15),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                 ],

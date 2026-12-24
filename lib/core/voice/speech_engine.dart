@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -49,6 +50,41 @@ List<String> speechLocales(String lang) => switch (lang) {
   _ => const ['ur-PK', 'ur-IN', 'hi-IN', 'en-IN', 'en-US'],
 };
 
+/// The language to listen in, and whether it works with no internet.
+/// [wanted] is best first; the language is never swapped for another just
+/// because that one is on the phone (English for an Urdu speaker would
+/// get the numbers wrong), only for another variant of the same language.
+/// [supported]: what the recognizer can do at all (online too).
+/// [onDevice]: the languages installed on the phone, from Android 13 on;
+/// null on older phones, where [supported] is the best guess there is.
+SpeechReady pickSpeechLocale(
+  List<String> wanted, {
+  required List<String> supported,
+  List<String>? onDevice,
+}) {
+  String norm(String id) => id.replaceAll('_', '-').toLowerCase();
+  String language(String id) => norm(id).split('-').first;
+  final can = {for (final id in supported) norm(id)};
+  final pick = wanted.firstWhere(
+    (id) => can.contains(norm(id)),
+    orElse: () => wanted.first,
+  );
+  if (onDevice == null) {
+    return SpeechReady(
+      ok: true,
+      localeId: pick,
+      offline: can.contains(norm(pick)),
+    );
+  }
+  final installed = {for (final id in onDevice) norm(id)};
+  for (final id in wanted) {
+    if (language(id) == language(pick) && installed.contains(norm(id))) {
+      return SpeechReady(ok: true, localeId: id);
+    }
+  }
+  return SpeechReady(ok: true, localeId: pick, offline: false);
+}
+
 class PhoneSpeechEngine implements SpeechEngine {
   final _stt = SpeechToText();
   void Function(String text, bool done)? _onText;
@@ -70,19 +106,28 @@ class PhoneSpeechEngine implements SpeechEngine {
       return const SpeechReady(ok: false);
     }
     if (!ok) return const SpeechReady(ok: false);
-    // The phone's list is the languages its recognizer has on the device.
-    final have = {
-      for (final l in await _stt.locales())
-        l.localeId.replaceAll('_', '-').toLowerCase(),
-    };
-    final wanted = speechLocales(lang);
-    for (final id in wanted) {
-      if (have.contains(id.toLowerCase())) {
-        return SpeechReady(ok: true, localeId: id);
-      }
+    final supported = [for (final l in await _stt.locales()) l.localeId];
+    List<String>? onDevice;
+    try {
+      onDevice = await _device.invokeListMethod<String>('speechOnDevice');
+    } on Object {
+      onDevice = null;
     }
-    return SpeechReady(ok: true, localeId: wanted.first, offline: false);
+    final ready = pickSpeechLocale(
+      speechLocales(lang),
+      supported: supported,
+      onDevice: onDevice,
+    );
+    if (kDebugMode) {
+      debugPrint(
+        'Galla: speech ${ready.localeId} offline=${ready.offline} '
+        '(on phone: $onDevice)',
+      );
+    }
+    return ready;
   }
+
+  static const _device = MethodChannel('galla/device');
 
   void _status(String status) {
     if (status == SpeechToText.doneStatus ||

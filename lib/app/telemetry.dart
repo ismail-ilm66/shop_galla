@@ -18,7 +18,8 @@ abstract final class Telemetry {
     try {
       await Firebase.initializeApp();
     } on Object catch (e) {
-      debugPrint('Galla: crash reports off (no Firebase config): $e');
+      final why = '$e'.split('\n').first;
+      debugPrint('Galla: crash reports off (no Firebase config): $why');
       return;
     }
     _on = true;
