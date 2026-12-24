@@ -1887,6 +1887,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String filterAllCount(int count) {
     return 'All $count';
   }
+
+  @override
+  String get notifTodayTitle => 'Today\'s reminders';
+
+  @override
+  String notifCollect(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers',
+      one: '1 customer',
+    );
+    return 'Collect $amount from $_temp0';
+  }
+
+  @override
+  String notifPay(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suppliers',
+      one: '1 supplier',
+    );
+    return 'Pay $amount to $_temp0';
+  }
+
+  @override
+  String notifBills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills due',
+      one: '1 bill due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifTodos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to-dos',
+      one: '1 to-do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifChannel => 'Reminders';
+
+  @override
+  String get notifChannelDesc => 'Money to collect, bills to pay and to-dos';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

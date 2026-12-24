@@ -536,5 +536,12 @@
   "dailyAlert": "रोज़ फ़ोन अलर्ट",
   "dailyAlertSub": "उस दिन के बकाया का एक सारांश",
   "alertTime": "अलर्ट का समय",
-  "filterAllCount": "सभी {count}"
+  "filterAllCount": "सभी {count}",
+  "notifTodayTitle": "आज के रिमाइंडर",
+  "notifCollect": "{count} ग्राहकों से {amount} वसूलें",
+  "notifPay": "{count} सप्लायर को {amount} चुकाएँ",
+  "notifBills": "{count} बिल बकाया",
+  "notifTodos": "{count} काम",
+  "notifChannel": "रिमाइंडर",
+  "notifChannelDesc": "वसूली, बिल और काम"
 }

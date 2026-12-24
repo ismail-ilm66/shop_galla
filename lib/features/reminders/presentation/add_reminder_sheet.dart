@@ -14,6 +14,7 @@ import '../../../shared/widgets/amount_field.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/toast.dart';
+import '../application/alert_sync.dart';
 
 final _partiesProvider = FutureProvider.autoDispose
     .family<List<Party>, PartyKind>((ref, kind) {
@@ -112,6 +113,7 @@ class _AddReminderSheetState extends ConsumerState<_AddReminderSheet> {
           dueAt: DateTime(_date.year, _date.month, _date.day, h, m),
           repeat: _repeat,
         );
+    await askNotificationsOnce(ref);
     if (mounted) Navigator.pop(context, true);
   }
 

@@ -103,6 +103,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Order canola oil'), findsOneWidget);
+      // First reminder set: permission asked once; tomorrow's summary
+      // now counts the to-do.
+      expect(h.notifications.asked, 1);
+      expect(
+        h.notifications.plans.last.map((a) => a.body),
+        contains(contains('1 to-do')),
+      );
       expect(find.textContaining('Every week'), findsOneWidget);
 
       // Done on a bill opens Add expense filled in from it.

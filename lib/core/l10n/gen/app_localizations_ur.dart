@@ -1866,4 +1866,33 @@ class AppLocalizationsUr extends AppLocalizations {
   String filterAllCount(int count) {
     return 'سب $count';
   }
+
+  @override
+  String get notifTodayTitle => 'آج کی یاد دہانیاں';
+
+  @override
+  String notifCollect(String amount, int count) {
+    return '$count گاہکوں سے $amount وصول کریں';
+  }
+
+  @override
+  String notifPay(String amount, int count) {
+    return '$count سپلائرز کو $amount ادا کریں';
+  }
+
+  @override
+  String notifBills(int count) {
+    return '$count بل واجب';
+  }
+
+  @override
+  String notifTodos(int count) {
+    return '$count کام';
+  }
+
+  @override
+  String get notifChannel => 'یاد دہانیاں';
+
+  @override
+  String get notifChannelDesc => 'وصولی، بل اور کام';
 }

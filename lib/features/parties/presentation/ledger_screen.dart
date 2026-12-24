@@ -24,6 +24,7 @@ import '../../../shared/widgets/party_avatar.dart';
 import '../../../shared/widgets/toast.dart';
 import '../../entries/presentation/entry_details_sheet.dart';
 import '../../entries/presentation/entry_text.dart';
+import '../../reminders/application/alert_sync.dart';
 import '../application/party_providers.dart';
 import '../data/ledger_queries.dart';
 
@@ -411,6 +412,7 @@ Future<void> pickDueDate(
   await ref
       .read(shopRepositoryProvider)
       .updateParty(party.id, PartiesCompanion(dueDate: value));
+  if (picked != null) await askNotificationsOnce(ref);
 }
 
 class _Actions extends ConsumerWidget {

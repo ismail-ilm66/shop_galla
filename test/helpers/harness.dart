@@ -7,10 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shop_galla/app/galla_app.dart';
 import 'package:shop_galla/app/prefs.dart';
 import 'package:shop_galla/app/providers.dart';
+import 'package:shop_galla/core/notifications/notification_service.dart';
 import 'package:shop_galla/data/db/app_database.dart';
 import 'package:shop_galla/data/repositories/ledger_repository.dart';
 import 'package:shop_galla/data/repositories/shop_repository.dart';
 import 'package:shop_galla/features/splash/splash_screen.dart';
+
+import 'fake_notifications.dart';
 
 /// An in-memory Galla with an optional ready-made shop.
 class Harness {
@@ -21,6 +24,9 @@ class Harness {
   late final ledger = LedgerRepository(db);
   late final shop = ShopRepository(db, ledger);
   int businessId = 0;
+
+  /// Records phone alerts instead of scheduling them.
+  final notifications = FakeNotifications();
 
   /// Extra provider overrides (fakes for platform services).
   final overrides = <Override>[];
@@ -55,6 +61,7 @@ class Harness {
     overrides: [
       databaseProvider.overrideWithValue(db),
       initialPrefsProvider.overrideWithValue(prefs),
+      notificationServiceProvider.overrideWithValue(notifications),
       ...overrides,
     ],
     child: const GallaApp(),

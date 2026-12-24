@@ -536,5 +536,12 @@
   "dailyAlert": "প্রতিদিনের ফোন অ্যালার্ট",
   "dailyAlertSub": "সেদিনের বাকির একটি সারাংশ",
   "alertTime": "অ্যালার্টের সময়",
-  "filterAllCount": "সব {count}"
+  "filterAllCount": "সব {count}",
+  "notifTodayTitle": "আজকের রিমাইন্ডার",
+  "notifCollect": "{count} জন কাস্টমারের কাছ থেকে {amount} আদায়",
+  "notifPay": "{count} জন সাপ্লায়ারকে {amount} দিন",
+  "notifBills": "{count}টি বিল বাকি",
+  "notifTodos": "{count}টি করণীয়",
+  "notifChannel": "রিমাইন্ডার",
+  "notifChannelDesc": "আদায়, বিল ও করণীয়"
 }

@@ -19,6 +19,7 @@ import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/text_prompt.dart';
 import '../../../shared/widgets/toast.dart';
 import '../../entries/presentation/entry_details_sheet.dart';
+import '../../reminders/application/alert_sync.dart';
 import '../application/expense_providers.dart';
 import 'expense_text.dart';
 
@@ -621,6 +622,7 @@ class _AddBillSheetState extends ConsumerState<_AddBillSheet> {
           dueAt: DateTime(_due.year, _due.month, _due.day, 9),
           repeat: _monthly ? ReminderRepeat.monthly : ReminderRepeat.none,
         );
+    await askNotificationsOnce(ref);
     if (mounted) Navigator.pop(context);
   }
 

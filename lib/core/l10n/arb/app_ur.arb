@@ -536,5 +536,12 @@
   "dailyAlert": "روزانہ فون الرٹ",
   "dailyAlertSub": "اس دن کے واجبات کا ایک خلاصہ",
   "alertTime": "الرٹ کا وقت",
-  "filterAllCount": "سب {count}"
+  "filterAllCount": "سب {count}",
+  "notifTodayTitle": "آج کی یاد دہانیاں",
+  "notifCollect": "{count} گاہکوں سے {amount} وصول کریں",
+  "notifPay": "{count} سپلائرز کو {amount} ادا کریں",
+  "notifBills": "{count} بل واجب",
+  "notifTodos": "{count} کام",
+  "notifChannel": "یاد دہانیاں",
+  "notifChannelDesc": "وصولی، بل اور کام"
 }

@@ -1866,4 +1866,33 @@ class AppLocalizationsBn extends AppLocalizations {
   String filterAllCount(int count) {
     return 'সব $count';
   }
+
+  @override
+  String get notifTodayTitle => 'আজকের রিমাইন্ডার';
+
+  @override
+  String notifCollect(String amount, int count) {
+    return '$count জন কাস্টমারের কাছ থেকে $amount আদায়';
+  }
+
+  @override
+  String notifPay(String amount, int count) {
+    return '$count জন সাপ্লায়ারকে $amount দিন';
+  }
+
+  @override
+  String notifBills(int count) {
+    return '$countটি বিল বাকি';
+  }
+
+  @override
+  String notifTodos(int count) {
+    return '$countটি করণীয়';
+  }
+
+  @override
+  String get notifChannel => 'রিমাইন্ডার';
+
+  @override
+  String get notifChannelDesc => 'আদায়, বিল ও করণীয়';
 }

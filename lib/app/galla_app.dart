@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/l10n.dart';
 import '../core/theme/app_theme.dart';
+import '../features/reminders/application/alert_sync.dart';
 import 'prefs.dart';
 import 'router.dart';
 
@@ -14,6 +15,11 @@ class GallaApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    // Phone alerts follow reminders and settings; a tapped one opens
+    // Reminders.
+    ref
+      ..watch(alertSyncProvider)
+      ..watch(alertTapsProvider);
     final language = ref.watch(appPrefsProvider.select((p) => p.language));
     final country = ref.watch(appPrefsProvider.select((p) => p.country));
     return MaterialApp.router(

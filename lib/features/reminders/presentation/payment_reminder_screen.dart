@@ -17,6 +17,7 @@ import '../../parties/application/party_providers.dart';
 import '../../parties/presentation/ledger_screen.dart' show pickDueDate;
 import '../../statement/application/statement_data.dart';
 import '../../statement/application/statement_pdf.dart';
+import '../application/alert_sync.dart';
 import '../application/reminder_text.dart';
 
 final _collectProvider = StreamProvider.autoDispose.family<Reminder?, int>(
@@ -178,14 +179,17 @@ class _PaymentReminderScreenState extends ConsumerState<PaymentReminderScreen> {
                   ),
                   subtitle: Text(l10n.everySaturdayUntilPaid),
                   value: collect != null,
-                  onChanged: (on) => ref
-                      .read(reminderRepositoryProvider)
-                      .setCollect(
-                        businessId: p.businessId,
-                        partyId: p.id,
-                        amount: p.balance > 0 ? p.balance : null,
-                        on: on,
-                      ),
+                  onChanged: (on) async {
+                    await ref
+                        .read(reminderRepositoryProvider)
+                        .setCollect(
+                          businessId: p.businessId,
+                          partyId: p.id,
+                          amount: p.balance > 0 ? p.balance : null,
+                          on: on,
+                        );
+                    if (on) await askNotificationsOnce(ref);
+                  },
                 ),
                 const Divider(height: 1, color: AppColors.separator),
                 SwitchListTile(

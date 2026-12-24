@@ -1315,5 +1315,46 @@
         "type": "int"
       }
     }
-  }
+  },
+  "notifTodayTitle": "Today's reminders",
+  "notifCollect": "Collect {amount} from {count, plural, =1{1 customer} other{{count} customers}}",
+  "@notifCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifPay": "Pay {amount} to {count, plural, =1{1 supplier} other{{count} suppliers}}",
+  "@notifPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifBills": "{count, plural, =1{1 bill due} other{{count} bills due}}",
+  "@notifBills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifTodos": "{count, plural, =1{1 to-do} other{{count} to-dos}}",
+  "@notifTodos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifChannel": "Reminders",
+  "notifChannelDesc": "Money to collect, bills to pay and to-dos"
 }

@@ -3326,6 +3326,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All {count}'**
   String filterAllCount(int count);
+
+  /// No description provided for @notifTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s reminders'**
+  String get notifTodayTitle;
+
+  /// No description provided for @notifCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {amount} from {count, plural, =1{1 customer} other{{count} customers}}'**
+  String notifCollect(String amount, int count);
+
+  /// No description provided for @notifPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} to {count, plural, =1{1 supplier} other{{count} suppliers}}'**
+  String notifPay(String amount, int count);
+
+  /// No description provided for @notifBills.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bill due} other{{count} bills due}}'**
+  String notifBills(int count);
+
+  /// No description provided for @notifTodos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to-do} other{{count} to-dos}}'**
+  String notifTodos(int count);
+
+  /// No description provided for @notifChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifChannel;
+
+  /// No description provided for @notifChannelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Money to collect, bills to pay and to-dos'**
+  String get notifChannelDesc;
 }
 
 class _AppLocalizationsDelegate
