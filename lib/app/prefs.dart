@@ -60,6 +60,11 @@ abstract final class PrefKeys {
   static const backupLastEntries = 'backupLastEntries';
   static const backupLastSize = 'backupLastSize';
 
+  /// First run (ms) and the last in-app review request (ms), for the rate
+  /// prompt rules (brief §12).
+  static const firstOpenAt = 'firstOpenAt';
+  static const reviewAskedAt = 'reviewAskedAt';
+
   /// The day the "No backup" to-do was ticked off in Reminders.
   static const backupSeen = 'backupSeen';
 

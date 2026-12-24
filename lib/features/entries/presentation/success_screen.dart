@@ -17,6 +17,7 @@ import '../../../shared/widgets/amount_text.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/toast.dart';
 import '../../share/application/slip_actions.dart';
+import '../../settings/application/rate_prompt.dart';
 import '../application/saved_entry.dart';
 
 /// Entry saved (udhaar) / Payment received (brief §7.12 #48–49).
@@ -66,6 +67,13 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen>
     };
     if (moneyIn && ref.read(appPrefsProvider).flag(PrefKeys.sounds)) {
       SystemSound.play(SystemSoundType.click);
+    }
+    // Brief §12 happy moments: a khata becomes clear, a big payment.
+    if (s.cleared || (moneyIn && s.entry.amount >= bigPayment)) {
+      final read = ref.read;
+      Future<void>.delayed(const Duration(milliseconds: 900), () {
+        if (mounted) maybeAskForReview(read);
+      });
     }
     _timer.addStatusListener((st) {
       if (st == AnimationStatus.completed) _close();

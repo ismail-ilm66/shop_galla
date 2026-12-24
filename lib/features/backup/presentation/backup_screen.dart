@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +8,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/toast.dart';
+import '../../settings/application/rate_prompt.dart';
 import '../application/backup_controller.dart';
 import 'restore_flow.dart';
 
@@ -27,9 +30,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final l10n = context.l10n;
     if (!await ensureDriveConnected(context, ref) || !mounted) return;
     setState(() => _busy = true);
+    final first = ref.read(backupStatusProvider).lastAt == null;
     try {
       await ref.read(backupActionsProvider).backUpNow();
       if (mounted) showToast(context, l10n.backupDone);
+      // Brief §12: the first backup is a happy moment.
+      if (first && mounted) unawaited(maybeAskForReview(ref.read));
     } on Object {
       if (mounted) {
         showToast(

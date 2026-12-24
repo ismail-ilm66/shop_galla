@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
+import '../../../app/telemetry.dart';
 import '../../../data/repositories/settings_repository.dart';
 import '../data/backup_service.dart';
 import '../data/google_drive_store.dart';
@@ -128,8 +129,9 @@ Future<bool> autoBackupIfDue(
       interactive: false,
     );
     return true;
-  } on Object catch (e) {
+  } on Object catch (e, st) {
     debugPrint('Galla: automatic backup failed: $e');
+    Telemetry.error(e, st, reason: 'auto backup');
     return false;
   }
 }
@@ -171,6 +173,7 @@ class BackupActions {
       photos: ref.read(backupStatusProvider).photos,
     );
     ref.invalidate(cloudBackupsProvider);
+    Telemetry.event('backup_done', {'photos': file.manifest.photos ? 1 : 0});
     return file;
   }
 
@@ -194,6 +197,7 @@ class BackupActions {
       '${manifest.createdAt.millisecondsSinceEpoch}',
     );
     await settings.set(PrefKeys.backupLastEntries, '${manifest.entries}');
+    Telemetry.event('restore_done');
     return manifest;
   }
 }

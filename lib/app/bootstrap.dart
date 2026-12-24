@@ -15,12 +15,23 @@ import 'background_jobs.dart';
 import 'galla_app.dart';
 import 'prefs.dart';
 import 'providers.dart';
+import 'telemetry.dart';
 
 /// Opens the database, loads settings and starts the app.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   final db = AppDatabase.open();
-  final (_, prefs) = await (initL10n(), SettingsRepository(db).all()).wait;
+  final (_, prefs, _) = await (
+    initL10n(),
+    SettingsRepository(db).all(),
+    Telemetry.init(),
+  ).wait;
+  // When "7 days of use" starts, for the rate prompt (brief §12).
+  if (prefs[PrefKeys.firstOpenAt] == null) {
+    final now = '${DateTime.now().millisecondsSinceEpoch}';
+    prefs[PrefKeys.firstOpenAt] = now;
+    unawaited(SettingsRepository(db).set(PrefKeys.firstOpenAt, now));
+  }
   // Trash older than 30 days goes for good (brief §9); off the start path.
   unawaited(LedgerRepository(db).purgeTrash());
   runApp(AppRoot(db: db, prefs: prefs));

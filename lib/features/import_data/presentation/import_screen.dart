@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/formatters.dart';
 import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
+import '../../../app/telemetry.dart';
 import '../../../core/domain/party_kind.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/platform/contact_picker.dart';
@@ -100,6 +101,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         rows: _rows,
         dial: _dial,
       );
+      Telemetry.event('import_done', {'count': added});
       if (!mounted) return;
       // Nothing left to lose: let the guard see that before leaving.
       setState(_rows.clear);
