@@ -4316,6 +4316,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get moreQty;
+
+  /// No description provided for @supplierBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier bill'**
+  String get supplierBill;
+
+  /// No description provided for @customerBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer bill'**
+  String get customerBill;
+
+  /// No description provided for @flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get flash;
+
+  /// No description provided for @pickFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from gallery'**
+  String get pickFromGallery;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @typeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it instead'**
+  String get typeInstead;
+
+  /// No description provided for @fitBillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the bill inside the corners'**
+  String get fitBillHint;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera to scan bills'**
+  String get cameraDenied;
+
+  /// No description provided for @cameraMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera not available. Pick a photo or type it instead.'**
+  String get cameraMissing;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @photoNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that photo'**
+  String get photoNotRead;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @zoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get zoom;
 }
 
 class _AppLocalizationsDelegate

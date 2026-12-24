@@ -29,6 +29,7 @@ import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
+import '../features/scan/presentation/scan_bill_screen.dart';
 import '../features/products/presentation/product_edit_screen.dart';
 import '../features/products/presentation/products_screen.dart';
 import '../features/reports/presentation/profit_screen.dart';
@@ -46,6 +47,10 @@ abstract final class Routes {
   static const more = '/more';
   static const reminders = '/reminders';
   static const profit = '/profit';
+  static const scanPath = '/scan';
+  static String scan({bool supplier = true, bool fixed = false}) =>
+      '$scanPath?kind=${supplier ? 'supplier' : 'customer'}'
+      '${fixed ? '&fixed=1' : ''}';
   static const billPath = '/bill';
   static String bill({int? partyId}) =>
       partyId == null ? billPath : '$billPath?party=$partyId';
@@ -183,6 +188,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.profit,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ProfitScreen(),
+      ),
+      GoRoute(
+        path: Routes.scanPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => ScanBillScreen(
+          supplier: state.uri.queryParameters['kind'] != 'customer',
+          fixedKind: state.uri.queryParameters['fixed'] == '1',
+        ),
       ),
       GoRoute(
         path: Routes.billPath,

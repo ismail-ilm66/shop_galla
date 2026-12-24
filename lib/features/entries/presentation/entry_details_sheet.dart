@@ -12,6 +12,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/repositories/entry_draft.dart';
 import '../../../shared/widgets/amount_text.dart';
+import '../../../shared/widgets/bill_photo.dart';
 import '../../../shared/widgets/toast.dart';
 import '../../parties/application/party_providers.dart';
 import '../../parties/presentation/party_picker_sheet.dart';
@@ -94,7 +95,39 @@ class EntryDetailsSheet extends ConsumerWidget {
       row(l10n.date, '${shortDate(l10n, e.date)} · ${timeOfDay(l10n, e.date)}'),
       if (e.dueDate != null) row(l10n.dueBy, shortDate(l10n, e.dueDate!)),
       if (account != null) row(l10n.account, account.name),
-      if (e.photoPath != null) row(l10n.billPhoto, l10n.photoAttached),
+      if (e.photoPath != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 104,
+                child: Text(
+                  l10n.billPhoto,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    color: AppColors.muted,
+                  ),
+                ),
+              ),
+              BillThumb(
+                key: const Key('entryPhoto'),
+                path: e.thumbPath ?? e.photoPath!,
+                size: 64,
+                onTap: () => showBillPhoto(context, e.photoPath!),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                l10n.zoom,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.indigo,
+                ),
+              ),
+            ],
+          ),
+        ),
     ];
 
     return SafeArea(

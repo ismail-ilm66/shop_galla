@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +11,7 @@ import '../../../app/router.dart';
 import '../../../core/domain/party_kind.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/photos/photo_store.dart';
 import '../../../core/money/calculator.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_fonts.dart';
@@ -28,6 +31,7 @@ import '../../parties/presentation/party_picker_sheet.dart';
 import '../application/entry_rules.dart';
 import '../application/saved_entry.dart';
 import 'over_limit_sheet.dart';
+import '../../scan/presentation/scan_pill.dart';
 
 /// Quick entry · 3 taps (brief §7.2 #7): amount → who → You gave / You got.
 /// Tapping a bottom button saves.
@@ -50,6 +54,23 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
   DateTime? _due;
   bool _saving = false;
 
+  /// The bill photo; deleted if no entry is saved with it.
+  StoredPhoto? _photo;
+  late final PhotoStore _photos;
+
+  @override
+  void initState() {
+    super.initState();
+    _photos = ref.read(photoStoreProvider);
+  }
+
+  @override
+  void dispose() {
+    final unsaved = _photo;
+    if (unsaved != null) unawaited(_photos.delete(unsaved));
+    super.dispose();
+  }
+
   int get _amount => _calc.evaluate() ?? 0;
 
   void _onKey(String k) {
@@ -62,6 +83,7 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
     _party = null;
     _note = null;
     _due = null;
+    _photo = null;
   });
 
   Future<void> _editNote() async {
@@ -150,9 +172,12 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
             note: _note,
             dueDate: raises ? _due : null,
             accountId: EntryRules.usesAccount(kind) ? cash.id : null,
+            photoPath: _photo?.photo,
+            thumbPath: _photo?.thumb,
             source: EntrySource.quick,
           ),
         );
+    _photo = null;
     if (!mounted) return;
     final fast = ref.read(lastQuickSaveProvider.notifier).mark(DateTime.now());
     if (fast) {
@@ -216,7 +241,7 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
     final display = _calc.isEmpty ? '0' : fmt.number(amount);
 
     return DiscardGuard(
-      dirty: amount > 0 && !_saving,
+      dirty: (amount > 0 || _photo != null) && !_saving,
       child: Scaffold(
         body: SafeArea(
           bottom: false,
@@ -400,12 +425,11 @@ class _QuickEntryScreenState extends ConsumerState<QuickEntryScreen> {
                             height: 34,
                             onPressed: _editNote,
                           ),
-                          PillButton(
-                            icon: Icons.document_scanner_outlined,
-                            label: l10n.scanBill,
+                          ScanPill(
+                            photo: _photo,
+                            supplier: _kind == PartyKind.supplier,
                             height: 34,
-                            onPressed: () =>
-                                showToast(context, l10n.comingSoon),
+                            onChanged: (p) => setState(() => _photo = p),
                           ),
                           PillButton(
                             icon: Icons.event_outlined,

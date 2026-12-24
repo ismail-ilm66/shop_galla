@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/photos/photo_store.dart';
 import '../../../core/money/calculator.dart';
 import '../../../core/money/money_format.dart';
 import '../../../core/theme/app_colors.dart';
@@ -26,6 +29,7 @@ import '../../accounts/presentation/account_text.dart';
 import '../application/entry_rules.dart';
 import '../application/saved_entry.dart';
 import 'over_limit_sheet.dart';
+import '../../scan/presentation/scan_pill.dart';
 
 /// Add entry (detailed, brief §7.1 #3): amount with + − × =, items/note,
 /// date, scan bill, due date (udhaar) or "Paid via" (payments), and the
@@ -51,6 +55,10 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
   int? _accountId;
   bool _saving = false;
 
+  /// The bill photo; deleted if the entry is not saved.
+  StoredPhoto? _photo;
+  late final PhotoStore _photos;
+
   EntryKind get _kind => widget.kind;
   bool get _raises => EntryRules.raisesBalance(_kind);
   Color get _color => _raises ? AppColors.red : AppColors.green;
@@ -59,12 +67,15 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
   @override
   void initState() {
     super.initState();
+    _photos = ref.read(photoStoreProvider);
     _note.addListener(() => setState(() {}));
     _noteFocus.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
+    final unsaved = _photo;
+    if (unsaved != null) unawaited(_photos.delete(unsaved));
     _note.dispose();
     _noteFocus.dispose();
     super.dispose();
@@ -190,9 +201,12 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
               note: note.isEmpty ? null : note,
               dueDate: _raises ? _due : null,
               accountId: accountId,
+              photoPath: _photo?.photo,
+              thumbPath: _photo?.thumb,
               source: EntrySource.manual,
             ),
           );
+      _photo = null;
     } catch (_) {
       if (mounted) setState(() => _saving = false);
       rethrow;
@@ -229,7 +243,7 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
       _ => (l10n.paidTo(party.name), l10n.lowersYourDue),
     };
     final amount = _amount;
-    final dirty = amount > 0 || _note.text.trim().isNotEmpty;
+    final dirty = amount > 0 || _note.text.trim().isNotEmpty || _photo != null;
     final today = dayOf(DateTime.now()) == dayOf(_date);
     final account = EntryRules.usesAccount(_kind)
         ? (accounts.where((a) => a.id == _accountId).firstOrNull ??
@@ -359,10 +373,10 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
                               : shortDate(l10n, _date),
                           onPressed: _pickDate,
                         ),
-                        PillButton(
-                          icon: Icons.document_scanner_outlined,
-                          label: l10n.scanBill,
-                          onPressed: () => showToast(context, l10n.comingSoon),
+                        ScanPill(
+                          photo: _photo,
+                          supplier: !party.kind.isCustomer,
+                          onChanged: (p) => setState(() => _photo = p),
                         ),
                         if (_raises)
                           PillButton(

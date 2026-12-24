@@ -1779,5 +1779,18 @@
   "removeLine": "Remove",
   "noProductsYetBill": "No products yet. Add the things you sell first.",
   "pickFromProducts": "Pick from products",
-  "moreQty": "More"
+  "moreQty": "More",
+  "supplierBill": "Supplier bill",
+  "customerBill": "Customer bill",
+  "flash": "Flash",
+  "pickFromGallery": "Pick from gallery",
+  "takePhoto": "Take photo",
+  "typeInstead": "Type it instead",
+  "fitBillHint": "Fit the bill inside the corners",
+  "cameraDenied": "Allow the camera to scan bills",
+  "cameraMissing": "Camera not available. Pick a photo or type it instead.",
+  "tryAgain": "Try again",
+  "photoNotRead": "Couldn't open that photo",
+  "removePhoto": "Remove photo",
+  "zoom": "Zoom"
 }

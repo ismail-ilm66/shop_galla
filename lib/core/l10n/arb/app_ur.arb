@@ -701,5 +701,18 @@
   "removeLine": "ہٹائیں",
   "noProductsYetBill": "ابھی کوئی شے نہیں۔ پہلے جو بیچتے ہیں شامل کریں۔",
   "pickFromProducts": "اشیاء سے چنیں",
-  "moreQty": "زیادہ"
+  "moreQty": "زیادہ",
+  "supplierBill": "سپلائر کا بل",
+  "customerBill": "گاہک کا بل",
+  "flash": "روشنی",
+  "pickFromGallery": "گیلری سے چنیں",
+  "takePhoto": "تصویر لیں",
+  "typeInstead": "لکھ کر ڈالیں",
+  "fitBillHint": "بل کو کونوں کے اندر رکھیں",
+  "cameraDenied": "بل اسکین کرنے کے لیے کیمرے کی اجازت دیں",
+  "cameraMissing": "کیمرا دستیاب نہیں۔ تصویر چنیں یا لکھ کر ڈالیں۔",
+  "tryAgain": "دوبارہ کوشش کریں",
+  "photoNotRead": "یہ تصویر نہیں کھلی",
+  "removePhoto": "تصویر ہٹائیں",
+  "zoom": "بڑا کریں"
 }

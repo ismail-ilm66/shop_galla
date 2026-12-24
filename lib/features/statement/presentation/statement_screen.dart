@@ -31,6 +31,7 @@ final statementProvider = FutureProvider.autoDispose
         to: k.to,
         photos: k.photos,
         paymentVia: (account) => '${k.payment} · $account',
+        photoFile: ref.watch(photoStoreProvider).file,
       ),
     );
 

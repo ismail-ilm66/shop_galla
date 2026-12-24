@@ -701,5 +701,18 @@
   "removeLine": "সরান",
   "noProductsYetBill": "এখনও কোনো পণ্য নেই। আগে যা বিক্রি করেন যোগ করুন।",
   "pickFromProducts": "পণ্য থেকে বেছে নিন",
-  "moreQty": "বেশি"
+  "moreQty": "বেশি",
+  "supplierBill": "সাপ্লায়ারের বিল",
+  "customerBill": "কাস্টমারের বিল",
+  "flash": "ফ্ল্যাশ",
+  "pickFromGallery": "গ্যালারি থেকে নিন",
+  "takePhoto": "ছবি তুলুন",
+  "typeInstead": "টাইপ করে দিন",
+  "fitBillHint": "বিলটি কোণগুলোর ভেতরে রাখুন",
+  "cameraDenied": "বিল স্ক্যান করতে ক্যামেরার অনুমতি দিন",
+  "cameraMissing": "ক্যামেরা পাওয়া যাচ্ছে না। ছবি বেছে নিন বা টাইপ করুন।",
+  "tryAgain": "আবার চেষ্টা করুন",
+  "photoNotRead": "ছবিটি খোলা যায়নি",
+  "removePhoto": "ছবি সরান",
+  "zoom": "বড় করুন"
 }

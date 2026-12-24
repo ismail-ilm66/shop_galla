@@ -2507,6 +2507,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreQty => 'More';
+
+  @override
+  String get supplierBill => 'Supplier bill';
+
+  @override
+  String get customerBill => 'Customer bill';
+
+  @override
+  String get flash => 'Flash';
+
+  @override
+  String get pickFromGallery => 'Pick from gallery';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get typeInstead => 'Type it instead';
+
+  @override
+  String get fitBillHint => 'Fit the bill inside the corners';
+
+  @override
+  String get cameraDenied => 'Allow the camera to scan bills';
+
+  @override
+  String get cameraMissing =>
+      'Camera not available. Pick a photo or type it instead.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get photoNotRead => 'Couldn\'t open that photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get zoom => 'Zoom';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

@@ -2462,4 +2462,43 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get moreQty => 'زیادہ';
+
+  @override
+  String get supplierBill => 'سپلائر کا بل';
+
+  @override
+  String get customerBill => 'گاہک کا بل';
+
+  @override
+  String get flash => 'روشنی';
+
+  @override
+  String get pickFromGallery => 'گیلری سے چنیں';
+
+  @override
+  String get takePhoto => 'تصویر لیں';
+
+  @override
+  String get typeInstead => 'لکھ کر ڈالیں';
+
+  @override
+  String get fitBillHint => 'بل کو کونوں کے اندر رکھیں';
+
+  @override
+  String get cameraDenied => 'بل اسکین کرنے کے لیے کیمرے کی اجازت دیں';
+
+  @override
+  String get cameraMissing => 'کیمرا دستیاب نہیں۔ تصویر چنیں یا لکھ کر ڈالیں۔';
+
+  @override
+  String get tryAgain => 'دوبارہ کوشش کریں';
+
+  @override
+  String get photoNotRead => 'یہ تصویر نہیں کھلی';
+
+  @override
+  String get removePhoto => 'تصویر ہٹائیں';
+
+  @override
+  String get zoom => 'بڑا کریں';
 }

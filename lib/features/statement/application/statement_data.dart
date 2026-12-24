@@ -84,6 +84,10 @@ class StatementData {
     required DateTime to,
     bool photos = false,
     String Function(String account)? paymentVia,
+
+    /// Finds a stored photo (paths in the DB are relative to the app
+    /// folder).
+    Future<File> Function(String path)? photoFile,
   }) async {
     final start = DateTime(from.year, from.month, from.day);
     final end = DateTime(to.year, to.month, to.day + 1);
@@ -174,7 +178,11 @@ class StatementData {
     final decoded = <StatementPhoto>[];
     if (photos) {
       for (final e in withPhoto) {
-        final img = await _decode(e.photoPath!);
+        final img = await _decode(
+          photoFile == null
+              ? File(e.photoPath!)
+              : await photoFile(e.photoPath!),
+        );
         if (img != null) decoded.add(StatementPhoto(e, img));
       }
     }
@@ -197,8 +205,7 @@ class StatementData {
     );
   }
 
-  static Future<ui.Image?> _decode(String path) async {
-    final f = File(path);
+  static Future<ui.Image?> _decode(File f) async {
     if (!f.existsSync()) return null;
     try {
       final codec = await ui.instantiateImageCodec(

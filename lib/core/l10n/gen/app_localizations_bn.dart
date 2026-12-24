@@ -2461,4 +2461,44 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get moreQty => 'বেশি';
+
+  @override
+  String get supplierBill => 'সাপ্লায়ারের বিল';
+
+  @override
+  String get customerBill => 'কাস্টমারের বিল';
+
+  @override
+  String get flash => 'ফ্ল্যাশ';
+
+  @override
+  String get pickFromGallery => 'গ্যালারি থেকে নিন';
+
+  @override
+  String get takePhoto => 'ছবি তুলুন';
+
+  @override
+  String get typeInstead => 'টাইপ করে দিন';
+
+  @override
+  String get fitBillHint => 'বিলটি কোণগুলোর ভেতরে রাখুন';
+
+  @override
+  String get cameraDenied => 'বিল স্ক্যান করতে ক্যামেরার অনুমতি দিন';
+
+  @override
+  String get cameraMissing =>
+      'ক্যামেরা পাওয়া যাচ্ছে না। ছবি বেছে নিন বা টাইপ করুন।';
+
+  @override
+  String get tryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String get photoNotRead => 'ছবিটি খোলা যায়নি';
+
+  @override
+  String get removePhoto => 'ছবি সরান';
+
+  @override
+  String get zoom => 'বড় করুন';
 }
