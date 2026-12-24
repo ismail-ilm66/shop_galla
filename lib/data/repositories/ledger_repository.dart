@@ -26,6 +26,7 @@ class LedgerRepository {
     if (d.items != null) await _writeItems(id, d.items!);
     final e = await _entry(id);
     await _apply(e, 1);
+    await _learn(e);
     if (d.dueDate != null && d.partyId != null) {
       await (db.update(db.parties)..where((p) => p.id.equals(d.partyId!)))
           .write(PartiesCompanion(dueDate: Value(d.dueDate)));
@@ -276,8 +277,73 @@ class LedgerRepository {
     )..where((x) => x.transferId.equals(e.transferId!))).get();
   }
 
-  /// Applies (sign = 1) or reverses (sign = −1) an entry's balance effect.
+  /// Stock moves with bill lines: a sale (udhaar given, cash sale) takes
+  /// it out, a purchase (bought from a supplier) puts it in. Null for
+  /// entries that leave stock alone.
+  static int? _stockSign(Entry e) => switch (e.kind) {
+    EntryKind.gave => -1,
+    EntryKind.cashIn when e.isSale => -1,
+    EntryKind.bought => 1,
+    _ => null,
+  };
+
+  Future<List<EntryItem>> _items(int entryId) => (db.select(
+    db.entryItems,
+  )..where((i) => i.entryId.equals(entryId) & i.productId.isNotNull())).get();
+
+  /// A new bill teaches its products: latest sell price, sales count and
+  /// last sale (sales), or the buy price (purchases) (brief 7.13.6).
+  Future<void> _learn(Entry e) async {
+    final dir = _stockSign(e);
+    if (dir == null) return;
+    for (final i in await _items(e.id)) {
+      if (dir < 0) {
+        await db.customUpdate(
+          'UPDATE products SET sold_count = sold_count + 1, '
+          'last_sold_at = CASE WHEN last_sold_at IS NULL '
+          'OR last_sold_at < ?1 THEN ?1 ELSE last_sold_at END, '
+          'unit_price = CASE WHEN ?2 > 0 THEN ?2 ELSE unit_price END '
+          'WHERE id = ?3',
+          variables: [
+            Variable.withDateTime(e.date),
+            Variable.withInt(i.unitPrice),
+            Variable.withInt(i.productId!),
+          ],
+          updates: {db.products},
+          updateKind: UpdateKind.update,
+        );
+      } else if (i.unitPrice > 0) {
+        await db.customUpdate(
+          'UPDATE products SET buy_price = ? WHERE id = ?',
+          variables: [
+            Variable.withInt(i.unitPrice),
+            Variable.withInt(i.productId!),
+          ],
+          updates: {db.products},
+          updateKind: UpdateKind.update,
+        );
+      }
+    }
+  }
+
+  /// Applies (sign = 1) or reverses (sign = −1) an entry's balance effect,
+  /// and its lines' effect on stock.
   Future<void> _apply(Entry e, int sign) async {
+    final dir = _stockSign(e);
+    if (dir != null) {
+      for (final i in await _items(e.id)) {
+        await db.customUpdate(
+          'UPDATE products SET stock = stock + ? '
+          'WHERE id = ? AND stock IS NOT NULL',
+          variables: [
+            Variable.withInt(i.qty * dir * sign),
+            Variable.withInt(i.productId!),
+          ],
+          updates: {db.products},
+          updateKind: UpdateKind.update,
+        );
+      }
+    }
     if (e.partyId != null) {
       final delta = Effects.party(e.kind, e.amount) * sign;
       if (delta != 0) {

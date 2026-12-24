@@ -4196,6 +4196,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{names} +{count}'**
   String andMore(String names, int count);
+
+  /// No description provided for @newBill.
+  ///
+  /// In en, this message translates to:
+  /// **'New bill'**
+  String get newBill;
+
+  /// No description provided for @newBillSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick products, then save as credit or cash sale'**
+  String get newBillSub;
+
+  /// No description provided for @walkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get walkIn;
+
+  /// No description provided for @pickCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick customer'**
+  String get pickCustomer;
+
+  /// No description provided for @inThisBill.
+  ///
+  /// In en, this message translates to:
+  /// **'IN THIS BILL · {count}'**
+  String inThisBill(int count);
+
+  /// No description provided for @amountCol.
+  ///
+  /// In en, this message translates to:
+  /// **'AMOUNT'**
+  String get amountCol;
+
+  /// No description provided for @eachPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String eachPrice(String amount);
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @addToKhata.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} to khata'**
+  String addToKhata(String amount);
+
+  /// No description provided for @paidNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid now'**
+  String get paidNow;
+
+  /// No description provided for @addItemNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addItemNamed(String name);
+
+  /// No description provided for @less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get less;
+
+  /// No description provided for @onlyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'only {qty} left'**
+  String onlyLeft(String qty);
+
+  /// No description provided for @editLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Change line'**
+  String get editLine;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @pricePer.
+  ///
+  /// In en, this message translates to:
+  /// **'Price / {unit}'**
+  String pricePer(String unit);
+
+  /// No description provided for @removeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeLine;
+
+  /// No description provided for @noProductsYetBill.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet. Add the things you sell first.'**
+  String get noProductsYetBill;
+
+  /// No description provided for @pickFromProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from products'**
+  String get pickFromProducts;
+
+  /// No description provided for @moreQty.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreQty;
 }
 
 class _AppLocalizationsDelegate

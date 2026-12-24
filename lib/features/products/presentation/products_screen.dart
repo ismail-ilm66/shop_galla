@@ -73,6 +73,16 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
+        actions: [
+          if (products.isNotEmpty)
+            IconButton(
+              key: const Key('productsNewBill'),
+              tooltip: l10n.newBill,
+              icon: const Icon(Icons.receipt_long_outlined),
+              onPressed: () => context.push(Routes.bill()),
+            ),
+          const SizedBox(width: 4),
+        ],
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

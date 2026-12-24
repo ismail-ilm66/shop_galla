@@ -28,6 +28,7 @@ import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
+import '../features/bill/presentation/bill_screen.dart';
 import '../features/products/presentation/product_edit_screen.dart';
 import '../features/products/presentation/products_screen.dart';
 import '../features/reports/presentation/profit_screen.dart';
@@ -45,6 +46,9 @@ abstract final class Routes {
   static const more = '/more';
   static const reminders = '/reminders';
   static const profit = '/profit';
+  static const billPath = '/bill';
+  static String bill({int? partyId}) =>
+      partyId == null ? billPath : '$billPath?party=$partyId';
   static const products = '/products';
   static const lowStockProducts = '/products?low=1';
   static const newProduct = '/products/new';
@@ -179,6 +183,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.profit,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ProfitScreen(),
+      ),
+      GoRoute(
+        path: Routes.billPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => BillScreen(
+          partyId: int.tryParse(state.uri.queryParameters['party'] ?? ''),
+        ),
       ),
       GoRoute(
         path: Routes.products,

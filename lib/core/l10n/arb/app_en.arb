@@ -1717,5 +1717,67 @@
         "type": "int"
       }
     }
-  }
+  },
+  "newBill": "New bill",
+  "newBillSub": "Pick products, then save as credit or cash sale",
+  "walkIn": "Walk-in",
+  "pickCustomer": "Pick customer",
+  "inThisBill": "IN THIS BILL · {count}",
+  "@inThisBill": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "amountCol": "AMOUNT",
+  "eachPrice": "{amount} each",
+  "@eachPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Total",
+  "addToKhata": "Add {amount} to khata",
+  "@addToKhata": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidNow": "Paid now",
+  "addItemNamed": "Add {name}",
+  "@addItemNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "less": "Less",
+  "onlyLeft": "only {qty} left",
+  "@onlyLeft": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "editLine": "Change line",
+  "quantity": "Quantity",
+  "pricePer": "Price / {unit}",
+  "@pricePer": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "removeLine": "Remove",
+  "noProductsYetBill": "No products yet. Add the things you sell first.",
+  "pickFromProducts": "Pick from products",
+  "moreQty": "More"
 }

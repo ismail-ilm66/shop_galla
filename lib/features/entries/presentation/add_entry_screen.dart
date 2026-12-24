@@ -326,7 +326,21 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
                           maxLength: 200,
                           textCapitalization: TextCapitalization.sentences,
                           textInputAction: TextInputAction.done,
-                          decoration: const InputDecoration(counterText: ''),
+                          decoration: InputDecoration(
+                            counterText: '',
+                            suffixIcon: _kind == EntryKind.gave
+                                ? IconButton(
+                                    key: const Key('entryPickProducts'),
+                                    tooltip: l10n.pickFromProducts,
+                                    icon: const Icon(
+                                      Icons.inventory_2_outlined,
+                                    ),
+                                    onPressed: () => context.pushReplacement(
+                                      Routes.bill(partyId: widget.partyId),
+                                    ),
+                                  )
+                                : null,
+                          ),
                           onSubmitted: (_) => _noteFocus.unfocus(),
                         ),
                       ],

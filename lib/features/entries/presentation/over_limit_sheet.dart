@@ -37,12 +37,15 @@ Future<OverLimitChoice?> showOverLimitSheet(
   BuildContext context, {
   required Party party,
   required int amount,
+  bool allowPartial = true,
 }) => showModalBottomSheet<OverLimitChoice>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
   backgroundColor: AppColors.background,
-  builder: (context) => _OverLimitSheet(party: party, amount: amount),
+  useRootNavigator: true,
+  builder: (context) =>
+      _OverLimitSheet(party: party, amount: amount, allowPartial: allowPartial),
 );
 
 final _lastPaymentProvider = FutureProvider.autoDispose.family<DateTime?, int>((
@@ -62,10 +65,17 @@ final _lastPaymentProvider = FutureProvider.autoDispose.family<DateTime?, int>((
 });
 
 class _OverLimitSheet extends ConsumerWidget {
-  const _OverLimitSheet({required this.party, required this.amount});
+  const _OverLimitSheet({
+    required this.party,
+    required this.amount,
+    required this.allowPartial,
+  });
 
   final Party party;
   final int amount;
+
+  /// "Give only up to the limit" (not for a bill of fixed items).
+  final bool allowPartial;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -210,7 +220,7 @@ class _OverLimitSheet extends ConsumerWidget {
                 ),
               ],
             ),
-            if (room > 0 && room < amount)
+            if (allowPartial && room > 0 && room < amount)
               TextButton(
                 key: const Key('giveUpToLimit'),
                 style: TextButton.styleFrom(

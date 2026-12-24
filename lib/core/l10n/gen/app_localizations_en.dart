@@ -2434,6 +2434,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String andMore(String names, int count) {
     return '$names +$count';
   }
+
+  @override
+  String get newBill => 'New bill';
+
+  @override
+  String get newBillSub => 'Pick products, then save as credit or cash sale';
+
+  @override
+  String get walkIn => 'Walk-in';
+
+  @override
+  String get pickCustomer => 'Pick customer';
+
+  @override
+  String inThisBill(int count) {
+    return 'IN THIS BILL · $count';
+  }
+
+  @override
+  String get amountCol => 'AMOUNT';
+
+  @override
+  String eachPrice(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String addToKhata(String amount) {
+    return 'Add $amount to khata';
+  }
+
+  @override
+  String get paidNow => 'Paid now';
+
+  @override
+  String addItemNamed(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String onlyLeft(String qty) {
+    return 'only $qty left';
+  }
+
+  @override
+  String get editLine => 'Change line';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String pricePer(String unit) {
+    return 'Price / $unit';
+  }
+
+  @override
+  String get removeLine => 'Remove';
+
+  @override
+  String get noProductsYetBill =>
+      'No products yet. Add the things you sell first.';
+
+  @override
+  String get pickFromProducts => 'Pick from products';
+
+  @override
+  String get moreQty => 'More';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -2532,6 +2605,9 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
   @override
   String get listBuildsItselfSub =>
       'Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.';
+
+  @override
+  String get newBillSub => 'Pick products, then save as udhaar or cash sale';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -2642,6 +2718,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get unitBundle => 'gaddi';
+
+  @override
+  String get newBillSub => 'Pick products, then save as udhaar or cash sale';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -2752,4 +2831,7 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get unitBundle => 'gaddi';
+
+  @override
+  String get newBillSub => 'Pick products, then save as udhaar or cash sale';
 }

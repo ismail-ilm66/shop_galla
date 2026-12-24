@@ -2389,4 +2389,77 @@ class AppLocalizationsHi extends AppLocalizations {
   String andMore(String names, int count) {
     return '$names +$count';
   }
+
+  @override
+  String get newBill => 'नया बिल';
+
+  @override
+  String get newBillSub => 'सामान चुनें, फिर उधार या नक़द बिक्री में सेव करें';
+
+  @override
+  String get walkIn => 'आम ग्राहक';
+
+  @override
+  String get pickCustomer => 'ग्राहक चुनें';
+
+  @override
+  String inThisBill(int count) {
+    return 'इस बिल में · $count';
+  }
+
+  @override
+  String get amountCol => 'रक़म';
+
+  @override
+  String eachPrice(String amount) {
+    return '$amount प्रति';
+  }
+
+  @override
+  String get total => 'कुल';
+
+  @override
+  String addToKhata(String amount) {
+    return '$amount खाते में डालें';
+  }
+
+  @override
+  String get paidNow => 'अभी चुकाया';
+
+  @override
+  String addItemNamed(String name) {
+    return '$name जोड़ें';
+  }
+
+  @override
+  String get less => 'कम';
+
+  @override
+  String onlyLeft(String qty) {
+    return 'सिर्फ़ $qty बचे';
+  }
+
+  @override
+  String get editLine => 'लाइन बदलें';
+
+  @override
+  String get quantity => 'मात्रा';
+
+  @override
+  String pricePer(String unit) {
+    return 'क़ीमत / $unit';
+  }
+
+  @override
+  String get removeLine => 'हटाएँ';
+
+  @override
+  String get noProductsYetBill =>
+      'अभी कोई सामान नहीं। पहले जो बेचते हैं जोड़ें।';
+
+  @override
+  String get pickFromProducts => 'सामान से चुनें';
+
+  @override
+  String get moreQty => 'ज़्यादा';
 }

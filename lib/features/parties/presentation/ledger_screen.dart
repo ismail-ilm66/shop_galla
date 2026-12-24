@@ -217,13 +217,21 @@ class _Header extends ConsumerWidget {
             tooltip: l10n.moreOptions,
             icon: const Icon(Icons.more_vert_rounded),
             onSelected: (v) async {
-              if (v == 'edit') {
+              if (v == 'bill') {
+                await context.push(Routes.bill(partyId: party.id));
+              } else if (v == 'edit') {
                 await context.push(Routes.editParty(party.id));
               } else if (v == 'delete') {
                 await _confirmDelete(context, ref);
               }
             },
             itemBuilder: (context) => [
+              if (party.kind.isCustomer)
+                PopupMenuItem(
+                  key: const Key('ledgerNewBill'),
+                  value: 'bill',
+                  child: Text(l10n.newBill),
+                ),
               PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
               PopupMenuItem(
                 value: 'delete',

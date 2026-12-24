@@ -131,11 +131,13 @@ void main() {
     final left = await repo.watchAll(b).first;
     expect(left.map((p) => p.name), ['Cheeni']);
     final k = left.single;
-    expect(k.stock, 6500);
+    // 4 kg + (2.5 kg − the 1 kg sold on the bill).
+    expect(k.stock, 5500);
     expect(k.unitPrice, 16000);
     expect(k.buyPrice, 14000);
     expect(k.barcode, '123');
-    expect(k.soldCount, 5);
+    // 3 + (2 + the bill).
+    expect(k.soldCount, 6);
     expect(k.lastSoldAt, DateTime(2026, 12, 20));
     final aliases = await repo.watchAliases(b).first;
     expect(aliases[cheeni]!.map((a) => a.aliasText).toSet(), {'چینی', 'chini'});
