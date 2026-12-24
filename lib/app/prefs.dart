@@ -39,6 +39,7 @@ abstract final class PrefKeys {
   static const voiceMic = 'voiceMic';
   static const voicePriceCheck = 'voicePriceCheck';
   static const voiceOnlineNotice = 'voiceOnlineNotice';
+  static const voiceBillTip = 'voiceBillTip';
 }
 
 /// Typed, synchronous view of the settings table.

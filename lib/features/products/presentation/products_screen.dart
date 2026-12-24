@@ -76,6 +76,12 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
         titleSpacing: 0,
         actions: [
           IconButton(
+            key: const Key('productsVoiceBill'),
+            tooltip: l10n.voiceBill,
+            icon: const Icon(Icons.mic_none_rounded),
+            onPressed: () => context.push(Routes.voiceBill),
+          ),
+          IconButton(
             key: const Key('productsScan'),
             tooltip: l10n.scanProduct,
             icon: const Icon(Icons.qr_code_scanner_rounded),

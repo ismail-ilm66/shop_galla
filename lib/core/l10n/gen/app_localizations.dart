@@ -4922,6 +4922,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speak'**
   String get speak;
+
+  /// No description provided for @voiceBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice bill'**
+  String get voiceBill;
+
+  /// No description provided for @voiceBillSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Say each item: name · quantity · price'**
+  String get voiceBillSub;
+
+  /// No description provided for @voiceBillMoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the items, Galla writes the bill'**
+  String get voiceBillMoreSub;
+
+  /// No description provided for @billSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'BILL SO FAR · {count}'**
+  String billSoFar(int count);
+
+  /// No description provided for @holdMicToSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the mic and speak'**
+  String get holdMicToSpeak;
+
+  /// No description provided for @tapMicToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic to start'**
+  String get tapMicToStart;
+
+  /// No description provided for @listeningLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… lift your finger when done'**
+  String get listeningLift;
+
+  /// No description provided for @listeningTapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… tap to stop'**
+  String get listeningTapStop;
+
+  /// No description provided for @worksOfflineLangs.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline · Urdu, Hindi or English'**
+  String get worksOfflineLangs;
+
+  /// No description provided for @needsInternetLangs.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs internet on this phone · Urdu, Hindi or English'**
+  String get needsInternetLangs;
+
+  /// No description provided for @voiceBillTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the mic and say: daal aadha kilo 150'**
+  String get voiceBillTip;
+
+  /// No description provided for @checkAndSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check & save'**
+  String get checkAndSave;
+
+  /// No description provided for @discardThisBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this bill?'**
+  String get discardThisBill;
+
+  /// No description provided for @discardBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The lines you said will be lost.'**
+  String get discardBillBody;
+
+  /// No description provided for @keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keep;
+
+  /// No description provided for @voiceBillToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice bill · today {time}'**
+  String voiceBillToday(String time);
+
+  /// No description provided for @linesNeedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line needs a price. Tap it to fix.} other{{count} lines need a price. Tap to fix.}}'**
+  String linesNeedPrice(int count);
+
+  /// No description provided for @linesNeedCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line needs a check. Tap it to fix.} other{{count} lines need a check. Tap to fix.}}'**
+  String linesNeedCheck(int count);
+
+  /// No description provided for @priceNotHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'price not heard'**
+  String get priceNotHeard;
+
+  /// No description provided for @useAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {amount}'**
+  String useAmount(String amount);
+
+  /// No description provided for @lastTimeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time {amount}'**
+  String lastTimeAmount(String amount);
+
+  /// No description provided for @whichItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Which item?'**
+  String get whichItem;
+
+  /// No description provided for @newItem.
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get newItem;
+
+  /// No description provided for @newItemTag.
+  ///
+  /// In en, this message translates to:
+  /// **'new'**
+  String get newItemTag;
+
+  /// No description provided for @addByVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by voice'**
+  String get addByVoice;
+
+  /// No description provided for @typeAnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Type an item'**
+  String get typeAnItem;
+
+  /// No description provided for @whenPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {names} when priced'**
+  String whenPriced(String names);
+
+  /// No description provided for @fixThisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix this line'**
+  String get fixThisLine;
+
+  /// No description provided for @heardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard: “{text}”'**
+  String heardText(String text);
+
+  /// No description provided for @priceIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Price ({symbol})'**
+  String priceIn(String symbol);
+
+  /// No description provided for @lastSoldFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sold for {amount} · {date}'**
+  String lastSoldFor(String amount, String date);
+
+  /// No description provided for @lastPriceFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Last price {amount}'**
+  String lastPriceFor(String amount);
+
+  /// No description provided for @saveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save line'**
+  String get saveLine;
+
+  /// No description provided for @voiceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get voiceSettings;
+
+  /// No description provided for @voiceSettingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, mic style, price check'**
+  String get voiceSettingsSub;
+
+  /// No description provided for @voiceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get voiceLanguage;
+
+  /// No description provided for @langAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get langAuto;
+
+  /// No description provided for @langUrdu.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu'**
+  String get langUrdu;
+
+  /// No description provided for @langHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi'**
+  String get langHindi;
+
+  /// No description provided for @langEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langEnglish;
+
+  /// No description provided for @micStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mic style'**
+  String get micStyle;
+
+  /// No description provided for @holdToTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to talk'**
+  String get holdToTalk;
+
+  /// No description provided for @tapStartStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start / tap to stop'**
+  String get tapStartStop;
+
+  /// No description provided for @offlineVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline voice'**
+  String get offlineVoice;
+
+  /// No description provided for @offlineVoiceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla uses your phone\'s own voice typing. Add Urdu or Hindi offline in the phone\'s voice settings.'**
+  String get offlineVoiceSub;
+
+  /// No description provided for @priceCheckWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Price check warning'**
+  String get priceCheckWarning;
+
+  /// No description provided for @priceCheckSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber when a price is far from the last one'**
+  String get priceCheckSub;
+
+  /// No description provided for @sayAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Say again'**
+  String get sayAgain;
 }
 
 class _AppLocalizationsDelegate

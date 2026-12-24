@@ -2841,4 +2841,185 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get speak => 'بولیں';
+
+  @override
+  String get voiceBill => 'آواز سے بل';
+
+  @override
+  String get voiceBillSub => 'ہر چیز بولیں: نام · مقدار · قیمت';
+
+  @override
+  String get voiceBillMoreSub => 'چیزیں بولیں، گلہ بل لکھ دے گا';
+
+  @override
+  String billSoFar(int count) {
+    return 'اب تک بل · $count';
+  }
+
+  @override
+  String get holdMicToSpeak => 'مائیک دبائے رکھیں اور بولیں';
+
+  @override
+  String get tapMicToStart => 'شروع کرنے کے لیے مائیک دبائیں';
+
+  @override
+  String get listeningLift => 'سن رہا ہے… ختم ہو تو انگلی اٹھا لیں';
+
+  @override
+  String get listeningTapStop => 'سن رہا ہے… روکنے کے لیے دبائیں';
+
+  @override
+  String get worksOfflineLangs =>
+      'بغیر انٹرنیٹ چلتا ہے · اردو، ہندی یا انگریزی';
+
+  @override
+  String get needsInternetLangs =>
+      'اس فون پر انٹرنیٹ چاہیے · اردو، ہندی یا انگریزی';
+
+  @override
+  String get voiceBillTip => 'مائیک دبائے رکھیں اور کہیں: دال آدھا کلو 150';
+
+  @override
+  String get checkAndSave => 'دیکھیں اور محفوظ کریں';
+
+  @override
+  String get discardThisBill => 'یہ بل ختم کر دیں؟';
+
+  @override
+  String get discardBillBody => 'بولی گئی لائنیں ختم ہو جائیں گی۔';
+
+  @override
+  String get keep => 'رکھیں';
+
+  @override
+  String voiceBillToday(String time) {
+    return 'آواز سے بل · آج $time';
+  }
+
+  @override
+  String linesNeedPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count لائنوں کی قیمت چاہیے۔ ٹھیک کرنے کے لیے دبائیں۔',
+      one: '1 لائن کی قیمت چاہیے۔ ٹھیک کرنے کے لیے دبائیں۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linesNeedCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count لائنیں دیکھنی ہیں۔ ٹھیک کرنے کے لیے دبائیں۔',
+      one: '1 لائن دیکھنی ہے۔ ٹھیک کرنے کے لیے دبائیں۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priceNotHeard => 'قیمت سنائی نہیں دی';
+
+  @override
+  String useAmount(String amount) {
+    return '$amount لگائیں';
+  }
+
+  @override
+  String lastTimeAmount(String amount) {
+    return 'پچھلی بار $amount';
+  }
+
+  @override
+  String get whichItem => 'کون سی چیز؟';
+
+  @override
+  String get newItem => 'نئی چیز';
+
+  @override
+  String get newItemTag => 'نئی';
+
+  @override
+  String get addByVoice => 'بول کر شامل کریں';
+
+  @override
+  String get typeAnItem => 'چیز لکھیں';
+
+  @override
+  String whenPriced(String names) {
+    return '+ $names قیمت لگنے پر';
+  }
+
+  @override
+  String get fixThisLine => 'یہ لائن ٹھیک کریں';
+
+  @override
+  String heardText(String text) {
+    return 'سنا: “$text”';
+  }
+
+  @override
+  String priceIn(String symbol) {
+    return 'قیمت ($symbol)';
+  }
+
+  @override
+  String lastSoldFor(String amount, String date) {
+    return 'پچھلی بار $amount میں بکا · $date';
+  }
+
+  @override
+  String lastPriceFor(String amount) {
+    return 'پچھلی قیمت $amount';
+  }
+
+  @override
+  String get saveLine => 'لائن محفوظ کریں';
+
+  @override
+  String get voiceSettings => 'آواز';
+
+  @override
+  String get voiceSettingsSub => 'زبان، مائیک کا طریقہ، قیمت کی جانچ';
+
+  @override
+  String get voiceLanguage => 'زبان';
+
+  @override
+  String get langAuto => 'خودکار';
+
+  @override
+  String get langUrdu => 'اردو';
+
+  @override
+  String get langHindi => 'ہندی';
+
+  @override
+  String get langEnglish => 'انگریزی';
+
+  @override
+  String get micStyle => 'مائیک کا طریقہ';
+
+  @override
+  String get holdToTalk => 'دبا کر بولیں';
+
+  @override
+  String get tapStartStop => 'شروع کے لیے دبائیں / روکنے کے لیے دبائیں';
+
+  @override
+  String get offlineVoice => 'بغیر انٹرنیٹ آواز';
+
+  @override
+  String get offlineVoiceSub =>
+      'گلہ فون کی اپنی وائس ٹائپنگ استعمال کرتا ہے۔ فون کی آواز کی سیٹنگز میں اردو یا ہندی آف لائن شامل کریں۔';
+
+  @override
+  String get priceCheckWarning => 'قیمت کی جانچ کی تنبیہ';
+
+  @override
+  String get priceCheckSub => 'قیمت پچھلی سے بہت مختلف ہو تو پیلا';
+
+  @override
+  String get sayAgain => 'دوبارہ بولیں';
 }

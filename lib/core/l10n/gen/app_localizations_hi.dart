@@ -2841,4 +2841,185 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get speak => 'बोलें';
+
+  @override
+  String get voiceBill => 'बोलकर बिल';
+
+  @override
+  String get voiceBillSub => 'हर चीज़ बोलें: नाम · मात्रा · दाम';
+
+  @override
+  String get voiceBillMoreSub => 'चीज़ें बोलें, गल्ला बिल लिख देगा';
+
+  @override
+  String billSoFar(int count) {
+    return 'अब तक बिल · $count';
+  }
+
+  @override
+  String get holdMicToSpeak => 'माइक दबाए रखें और बोलें';
+
+  @override
+  String get tapMicToStart => 'शुरू करने के लिए माइक दबाएँ';
+
+  @override
+  String get listeningLift => 'सुन रहा है… हो जाए तो उंगली हटा लें';
+
+  @override
+  String get listeningTapStop => 'सुन रहा है… रोकने के लिए दबाएँ';
+
+  @override
+  String get worksOfflineLangs =>
+      'बिना इंटरनेट चलता है · उर्दू, हिंदी या अंग्रेज़ी';
+
+  @override
+  String get needsInternetLangs =>
+      'इस फ़ोन पर इंटरनेट चाहिए · उर्दू, हिंदी या अंग्रेज़ी';
+
+  @override
+  String get voiceBillTip => 'माइक दबाए रखें और कहें: दाल आधा किलो 150';
+
+  @override
+  String get checkAndSave => 'देखें और सेव करें';
+
+  @override
+  String get discardThisBill => 'यह बिल हटा दें?';
+
+  @override
+  String get discardBillBody => 'बोली गई लाइनें हट जाएँगी।';
+
+  @override
+  String get keep => 'रखें';
+
+  @override
+  String voiceBillToday(String time) {
+    return 'बोलकर बिल · आज $time';
+  }
+
+  @override
+  String linesNeedPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लाइनों का दाम चाहिए। ठीक करने के लिए दबाएँ।',
+      one: '1 लाइन का दाम चाहिए। ठीक करने के लिए दबाएँ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linesNeedCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लाइनें देखनी हैं। ठीक करने के लिए दबाएँ।',
+      one: '1 लाइन देखनी है। ठीक करने के लिए दबाएँ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priceNotHeard => 'दाम सुनाई नहीं दिया';
+
+  @override
+  String useAmount(String amount) {
+    return '$amount लगाएँ';
+  }
+
+  @override
+  String lastTimeAmount(String amount) {
+    return 'पिछली बार $amount';
+  }
+
+  @override
+  String get whichItem => 'कौन सी चीज़?';
+
+  @override
+  String get newItem => 'नई चीज़';
+
+  @override
+  String get newItemTag => 'नई';
+
+  @override
+  String get addByVoice => 'बोलकर जोड़ें';
+
+  @override
+  String get typeAnItem => 'चीज़ लिखें';
+
+  @override
+  String whenPriced(String names) {
+    return '+ $names दाम लगने पर';
+  }
+
+  @override
+  String get fixThisLine => 'यह लाइन ठीक करें';
+
+  @override
+  String heardText(String text) {
+    return 'सुना: “$text”';
+  }
+
+  @override
+  String priceIn(String symbol) {
+    return 'दाम ($symbol)';
+  }
+
+  @override
+  String lastSoldFor(String amount, String date) {
+    return 'पिछली बार $amount में बिका · $date';
+  }
+
+  @override
+  String lastPriceFor(String amount) {
+    return 'पिछला दाम $amount';
+  }
+
+  @override
+  String get saveLine => 'लाइन सेव करें';
+
+  @override
+  String get voiceSettings => 'आवाज़';
+
+  @override
+  String get voiceSettingsSub => 'भाषा, माइक का तरीका, दाम जाँच';
+
+  @override
+  String get voiceLanguage => 'भाषा';
+
+  @override
+  String get langAuto => 'अपने आप';
+
+  @override
+  String get langUrdu => 'उर्दू';
+
+  @override
+  String get langHindi => 'हिंदी';
+
+  @override
+  String get langEnglish => 'अंग्रेज़ी';
+
+  @override
+  String get micStyle => 'माइक का तरीका';
+
+  @override
+  String get holdToTalk => 'दबाकर बोलें';
+
+  @override
+  String get tapStartStop => 'शुरू के लिए दबाएँ / रोकने के लिए दबाएँ';
+
+  @override
+  String get offlineVoice => 'बिना इंटरनेट आवाज़';
+
+  @override
+  String get offlineVoiceSub =>
+      'गल्ला फ़ोन की अपनी वॉइस टाइपिंग इस्तेमाल करता है। फ़ोन की आवाज़ सेटिंग में उर्दू या हिंदी ऑफ़लाइन जोड़ें।';
+
+  @override
+  String get priceCheckWarning => 'दाम जाँच चेतावनी';
+
+  @override
+  String get priceCheckSub => 'दाम पिछले से बहुत अलग हो तो पीला';
+
+  @override
+  String get sayAgain => 'फिर बोलें';
 }

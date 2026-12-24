@@ -273,7 +273,7 @@ List<_Item> _items(List<SpeechTok> toks) {
 }
 
 /// How many of [to] one [from] is, if they measure the same thing.
-double? _convert(String from, String to) {
+double? convertUnit(String from, String to) {
   if (from == to) return 1;
   const weight = {'kg': 1000.0, 'g': 1.0};
   const volume = {'litre': 1000.0, 'ml': 1.0};
@@ -378,7 +378,7 @@ List<VoiceLine> parseVoiceBill(
     int? last;
     final unitPrice = product?.unitPrice;
     if (product != null && unitPrice != null && unitPrice > 0) {
-      final f = _convert(unit, product.unit);
+      final f = convertUnit(unit, product.unit);
       if (f != null) last = (unitPrice * amount * f).round();
     }
 

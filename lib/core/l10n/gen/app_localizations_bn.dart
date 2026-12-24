@@ -2841,4 +2841,185 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get speak => 'বলুন';
+
+  @override
+  String get voiceBill => 'ভয়েস বিল';
+
+  @override
+  String get voiceBillSub => 'প্রতিটি জিনিস বলুন: নাম · পরিমাণ · দাম';
+
+  @override
+  String get voiceBillMoreSub => 'জিনিস বলুন, গাল্লা বিল লিখবে';
+
+  @override
+  String billSoFar(int count) {
+    return 'এ পর্যন্ত বিল · $count';
+  }
+
+  @override
+  String get holdMicToSpeak => 'মাইক চেপে ধরে বলুন';
+
+  @override
+  String get tapMicToStart => 'শুরু করতে মাইক চাপুন';
+
+  @override
+  String get listeningLift => 'শুনছে… শেষ হলে আঙুল তুলুন';
+
+  @override
+  String get listeningTapStop => 'শুনছে… থামাতে চাপুন';
+
+  @override
+  String get worksOfflineLangs =>
+      'ইন্টারনেট ছাড়া চলে · উর্দু, হিন্দি বা ইংরেজি';
+
+  @override
+  String get needsInternetLangs =>
+      'এই ফোনে ইন্টারনেট লাগবে · উর্দু, হিন্দি বা ইংরেজি';
+
+  @override
+  String get voiceBillTip => 'মাইক চেপে বলুন: ডাল আধা কেজি ১৫০';
+
+  @override
+  String get checkAndSave => 'দেখে সেভ করুন';
+
+  @override
+  String get discardThisBill => 'এই বিল বাদ দেবেন?';
+
+  @override
+  String get discardBillBody => 'বলা লাইনগুলো মুছে যাবে।';
+
+  @override
+  String get keep => 'রাখুন';
+
+  @override
+  String voiceBillToday(String time) {
+    return 'ভয়েস বিল · আজ $time';
+  }
+
+  @override
+  String linesNeedPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি লাইনের দাম দরকার। ঠিক করতে চাপুন।',
+      one: '১টি লাইনের দাম দরকার। ঠিক করতে চাপুন।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linesNeedCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি লাইন দেখতে হবে। ঠিক করতে চাপুন।',
+      one: '১টি লাইন দেখতে হবে। ঠিক করতে চাপুন।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priceNotHeard => 'দাম শোনা যায়নি';
+
+  @override
+  String useAmount(String amount) {
+    return '$amount নিন';
+  }
+
+  @override
+  String lastTimeAmount(String amount) {
+    return 'গতবার $amount';
+  }
+
+  @override
+  String get whichItem => 'কোন জিনিস?';
+
+  @override
+  String get newItem => 'নতুন জিনিস';
+
+  @override
+  String get newItemTag => 'নতুন';
+
+  @override
+  String get addByVoice => 'বলে যোগ করুন';
+
+  @override
+  String get typeAnItem => 'জিনিস লিখুন';
+
+  @override
+  String whenPriced(String names) {
+    return '+ $names দাম দিলে';
+  }
+
+  @override
+  String get fixThisLine => 'এই লাইন ঠিক করুন';
+
+  @override
+  String heardText(String text) {
+    return 'শোনা: “$text”';
+  }
+
+  @override
+  String priceIn(String symbol) {
+    return 'দাম ($symbol)';
+  }
+
+  @override
+  String lastSoldFor(String amount, String date) {
+    return 'গতবার $amount-এ বিক্রি · $date';
+  }
+
+  @override
+  String lastPriceFor(String amount) {
+    return 'শেষ দাম $amount';
+  }
+
+  @override
+  String get saveLine => 'লাইন সেভ করুন';
+
+  @override
+  String get voiceSettings => 'ভয়েস';
+
+  @override
+  String get voiceSettingsSub => 'ভাষা, মাইকের ধরন, দাম যাচাই';
+
+  @override
+  String get voiceLanguage => 'ভাষা';
+
+  @override
+  String get langAuto => 'স্বয়ংক্রিয়';
+
+  @override
+  String get langUrdu => 'উর্দু';
+
+  @override
+  String get langHindi => 'হিন্দি';
+
+  @override
+  String get langEnglish => 'ইংরেজি';
+
+  @override
+  String get micStyle => 'মাইকের ধরন';
+
+  @override
+  String get holdToTalk => 'চেপে ধরে বলুন';
+
+  @override
+  String get tapStartStop => 'শুরু করতে চাপুন / থামাতে চাপুন';
+
+  @override
+  String get offlineVoice => 'অফলাইন ভয়েস';
+
+  @override
+  String get offlineVoiceSub =>
+      'গাল্লা ফোনের নিজের ভয়েস টাইপিং ব্যবহার করে। ফোনের ভয়েস সেটিংসে উর্দু বা হিন্দি অফলাইন যোগ করুন।';
+
+  @override
+  String get priceCheckWarning => 'দাম যাচাই সতর্কতা';
+
+  @override
+  String get priceCheckSub => 'দাম আগের থেকে অনেক আলাদা হলে হলুদ';
+
+  @override
+  String get sayAgain => 'আবার বলুন';
 }

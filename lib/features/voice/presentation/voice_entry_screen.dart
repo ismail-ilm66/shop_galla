@@ -13,6 +13,7 @@ import '../../../app/router.dart';
 import '../../../core/domain/party_kind.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_fonts.dart';
 import '../../../core/voice/speech_engine.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/repositories/entry_draft.dart';
@@ -416,6 +417,8 @@ class _VoiceEntryScreenState extends ConsumerState<VoiceEntryScreen>
                             borderRadius: BorderRadius.circular(14),
                           ),
                           textStyle: const TextStyle(
+                            fontFamily: AppFonts.body,
+                            fontFamilyFallback: AppFonts.fallback,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -438,6 +441,8 @@ class _VoiceEntryScreenState extends ConsumerState<VoiceEntryScreen>
                             borderRadius: BorderRadius.circular(14),
                           ),
                           textStyle: const TextStyle(
+                            fontFamily: AppFonts.body,
+                            fontFamilyFallback: AppFonts.fallback,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -673,26 +678,4 @@ class _VoiceEntryScreenState extends ConsumerState<VoiceEntryScreen>
     EntryKind.bought => l10n.boughtCol,
     _ => kindVerb(l10n, k).toUpperCase(),
   };
-}
-
-/// "Your voice is turned into text by Google…", once.
-Future<void> showVoiceOnlineNotice(BuildContext context, WidgetRef ref) async {
-  final l10n = context.l10n;
-  await ref
-      .read(appPrefsProvider.notifier)
-      .setFlag(PrefKeys.voiceOnlineNotice, true);
-  if (!context.mounted) return;
-  await showDialog<void>(
-    context: context,
-    builder: (d) => AlertDialog(
-      icon: const Icon(Icons.cloud_outlined),
-      content: Text(
-        l10n.voiceOnlineNotice,
-        key: const Key('voiceOnlineNotice'),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(d), child: Text(l10n.gotIt)),
-      ],
-    ),
-  );
 }

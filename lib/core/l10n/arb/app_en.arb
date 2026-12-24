@@ -2074,5 +2074,133 @@
   "gaveOrGot": "Which way did the money go?",
   "micDenied": "Allow the microphone to speak entries.",
   "voiceOnlineNotice": "Your voice is turned into text by Google. Download offline voice to keep it on your phone.",
-  "speak": "Speak"
+  "speak": "Speak",
+  "voiceBill": "Voice bill",
+  "voiceBillSub": "Say each item: name · quantity · price",
+  "voiceBillMoreSub": "Say the items, Galla writes the bill",
+  "billSoFar": "BILL SO FAR · {count}",
+  "@billSoFar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "holdMicToSpeak": "Hold the mic and speak",
+  "tapMicToStart": "Tap the mic to start",
+  "listeningLift": "Listening… lift your finger when done",
+  "listeningTapStop": "Listening… tap to stop",
+  "worksOfflineLangs": "Works offline · Urdu, Hindi or English",
+  "needsInternetLangs": "Needs internet on this phone · Urdu, Hindi or English",
+  "voiceBillTip": "Hold the mic and say: daal aadha kilo 150",
+  "checkAndSave": "Check & save",
+  "discardThisBill": "Discard this bill?",
+  "discardBillBody": "The lines you said will be lost.",
+  "keep": "Keep",
+  "voiceBillToday": "Voice bill · today {time}",
+  "@voiceBillToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linesNeedPrice": "{count, plural, =1{1 line needs a price. Tap it to fix.} other{{count} lines need a price. Tap to fix.}}",
+  "@linesNeedPrice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linesNeedCheck": "{count, plural, =1{1 line needs a check. Tap it to fix.} other{{count} lines need a check. Tap to fix.}}",
+  "@linesNeedCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceNotHeard": "price not heard",
+  "useAmount": "Use {amount}",
+  "@useAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lastTimeAmount": "Last time {amount}",
+  "@lastTimeAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whichItem": "Which item?",
+  "newItem": "New item",
+  "newItemTag": "new",
+  "addByVoice": "Add by voice",
+  "typeAnItem": "Type an item",
+  "whenPriced": "+ {names} when priced",
+  "@whenPriced": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "fixThisLine": "Fix this line",
+  "heardText": "Heard: “{text}”",
+  "@heardText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "priceIn": "Price ({symbol})",
+  "@priceIn": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSoldFor": "Last sold for {amount} · {date}",
+  "@lastSoldFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastPriceFor": "Last price {amount}",
+  "@lastPriceFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saveLine": "Save line",
+  "voiceSettings": "Voice",
+  "voiceSettingsSub": "Language, mic style, price check",
+  "voiceLanguage": "Language",
+  "langAuto": "Auto",
+  "langUrdu": "Urdu",
+  "langHindi": "Hindi",
+  "langEnglish": "English",
+  "micStyle": "Mic style",
+  "holdToTalk": "Hold to talk",
+  "tapStartStop": "Tap to start / tap to stop",
+  "offlineVoice": "Offline voice",
+  "offlineVoiceSub": "Galla uses your phone's own voice typing. Add Urdu or Hindi offline in the phone's voice settings.",
+  "priceCheckWarning": "Price check warning",
+  "priceCheckSub": "Amber when a price is far from the last one",
+  "sayAgain": "Say again"
 }

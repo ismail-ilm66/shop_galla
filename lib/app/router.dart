@@ -31,7 +31,10 @@ import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
 import '../features/products/application/label_fill.dart';
 import '../features/scan/presentation/bill_review_screen.dart';
+import '../features/voice/presentation/voice_bill_check_screen.dart';
+import '../features/voice/presentation/voice_bill_screen.dart';
 import '../features/voice/presentation/voice_entry_screen.dart';
+import '../features/voice/presentation/voice_settings_screen.dart';
 import '../features/scan/presentation/scan_product_screen.dart';
 import '../features/scan/presentation/bills_to_complete_screen.dart';
 import '../features/scan/presentation/complete_bill_screen.dart';
@@ -75,6 +78,9 @@ abstract final class Routes {
   static String product(int id) => '/products/$id';
   static const voiceEntryPath = '/voice';
   static const voiceEntry = voiceEntryPath;
+  static const voiceBill = '/voice-bill';
+  static const voiceBillCheck = '/voice-bill/check';
+  static const voiceSettings = '/settings/voice';
   static const partyPath = '/party/:id';
   static const addPartyPath = '/add-party/:kind';
   static const quickEntryPath = '/quick/:kind';
@@ -276,6 +282,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.voiceEntryPath,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const VoiceEntryScreen(),
+      ),
+      GoRoute(
+        path: Routes.voiceBill,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => VoiceBillScreen(
+          args: state.extra as VoiceBillArgs? ?? const VoiceBillArgs(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.voiceBillCheck,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            VoiceBillCheckScreen(draft: state.extra! as VoiceBillDraft),
+      ),
+      GoRoute(
+        path: Routes.voiceSettings,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const VoiceSettingsScreen(),
       ),
       GoRoute(
         path: Routes.partyPath,

@@ -27,6 +27,8 @@ import '../../entries/presentation/over_limit_sheet.dart';
 import '../../parties/application/party_providers.dart';
 import '../../products/application/product_providers.dart';
 import '../../products/presentation/product_scan_flow.dart';
+import '../../voice/application/voice_bill.dart';
+import '../../voice/presentation/voice_bill_screen.dart';
 import 'customer_picker.dart';
 
 import 'bill_lines.dart';
@@ -109,6 +111,30 @@ class _BillScreenState extends ConsumerState<BillScreen> {
       l.qty = out.qty;
       l.price = out.price;
     });
+  }
+
+  /// Carries the bill over to Voice bill, which adds what is said.
+  void _addByVoice() {
+    final lines = [
+      for (final l in _lines)
+        BillVoiceLine(
+          heard: '',
+          name: l.product.name,
+          qty: l.qty,
+          unit: l.product.unit,
+          price: l.total,
+          product: l.product,
+          source: LineSource.list,
+        ),
+    ];
+    _lines.clear();
+    context.pushReplacement(
+      Routes.voiceBill,
+      extra: VoiceBillArgs(
+        partyId: widget.partyId ?? _picked?.id,
+        lines: lines,
+      ),
+    );
   }
 
   Future<void> _save({required bool udhaar}) async {
@@ -281,6 +307,18 @@ class _BillScreenState extends ConsumerState<BillScreen> {
                                   _query = '';
                                 }),
                               ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: PillButton(
+                        key: const Key('billAddByVoice'),
+                        icon: Icons.mic_none_rounded,
+                        label: l10n.addByVoice,
+                        onPressed: _addByVoice,
                       ),
                     ),
                   ),

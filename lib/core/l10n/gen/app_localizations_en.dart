@@ -2886,6 +2886,186 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speak => 'Speak';
+
+  @override
+  String get voiceBill => 'Voice bill';
+
+  @override
+  String get voiceBillSub => 'Say each item: name · quantity · price';
+
+  @override
+  String get voiceBillMoreSub => 'Say the items, Galla writes the bill';
+
+  @override
+  String billSoFar(int count) {
+    return 'BILL SO FAR · $count';
+  }
+
+  @override
+  String get holdMicToSpeak => 'Hold the mic and speak';
+
+  @override
+  String get tapMicToStart => 'Tap the mic to start';
+
+  @override
+  String get listeningLift => 'Listening… lift your finger when done';
+
+  @override
+  String get listeningTapStop => 'Listening… tap to stop';
+
+  @override
+  String get worksOfflineLangs => 'Works offline · Urdu, Hindi or English';
+
+  @override
+  String get needsInternetLangs =>
+      'Needs internet on this phone · Urdu, Hindi or English';
+
+  @override
+  String get voiceBillTip => 'Hold the mic and say: daal aadha kilo 150';
+
+  @override
+  String get checkAndSave => 'Check & save';
+
+  @override
+  String get discardThisBill => 'Discard this bill?';
+
+  @override
+  String get discardBillBody => 'The lines you said will be lost.';
+
+  @override
+  String get keep => 'Keep';
+
+  @override
+  String voiceBillToday(String time) {
+    return 'Voice bill · today $time';
+  }
+
+  @override
+  String linesNeedPrice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines need a price. Tap to fix.',
+      one: '1 line needs a price. Tap it to fix.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linesNeedCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines need a check. Tap to fix.',
+      one: '1 line needs a check. Tap it to fix.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get priceNotHeard => 'price not heard';
+
+  @override
+  String useAmount(String amount) {
+    return 'Use $amount';
+  }
+
+  @override
+  String lastTimeAmount(String amount) {
+    return 'Last time $amount';
+  }
+
+  @override
+  String get whichItem => 'Which item?';
+
+  @override
+  String get newItem => 'New item';
+
+  @override
+  String get newItemTag => 'new';
+
+  @override
+  String get addByVoice => 'Add by voice';
+
+  @override
+  String get typeAnItem => 'Type an item';
+
+  @override
+  String whenPriced(String names) {
+    return '+ $names when priced';
+  }
+
+  @override
+  String get fixThisLine => 'Fix this line';
+
+  @override
+  String heardText(String text) {
+    return 'Heard: “$text”';
+  }
+
+  @override
+  String priceIn(String symbol) {
+    return 'Price ($symbol)';
+  }
+
+  @override
+  String lastSoldFor(String amount, String date) {
+    return 'Last sold for $amount · $date';
+  }
+
+  @override
+  String lastPriceFor(String amount) {
+    return 'Last price $amount';
+  }
+
+  @override
+  String get saveLine => 'Save line';
+
+  @override
+  String get voiceSettings => 'Voice';
+
+  @override
+  String get voiceSettingsSub => 'Language, mic style, price check';
+
+  @override
+  String get voiceLanguage => 'Language';
+
+  @override
+  String get langAuto => 'Auto';
+
+  @override
+  String get langUrdu => 'Urdu';
+
+  @override
+  String get langHindi => 'Hindi';
+
+  @override
+  String get langEnglish => 'English';
+
+  @override
+  String get micStyle => 'Mic style';
+
+  @override
+  String get holdToTalk => 'Hold to talk';
+
+  @override
+  String get tapStartStop => 'Tap to start / tap to stop';
+
+  @override
+  String get offlineVoice => 'Offline voice';
+
+  @override
+  String get offlineVoiceSub =>
+      'Galla uses your phone\'s own voice typing. Add Urdu or Hindi offline in the phone\'s voice settings.';
+
+  @override
+  String get priceCheckWarning => 'Price check warning';
+
+  @override
+  String get priceCheckSub => 'Amber when a price is far from the last one';
+
+  @override
+  String get sayAgain => 'Say again';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

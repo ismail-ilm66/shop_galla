@@ -21,6 +21,14 @@ class MoreScreen extends ConsumerWidget {
       body: ListView(
         children: [
           ListTile(
+            key: const Key('moreVoiceBill'),
+            leading: const Icon(Icons.mic_none_rounded),
+            title: Text(l10n.voiceBill),
+            subtitle: Text(l10n.voiceBillMoreSub),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(Routes.voiceBill),
+          ),
+          ListTile(
             key: const Key('moreAccounts'),
             leading: const Icon(Icons.account_balance_outlined),
             title: Text(l10n.bankAndWallets),
@@ -66,6 +74,14 @@ class MoreScreen extends ConsumerWidget {
               ],
             ),
             onTap: () => context.push(Routes.billsToComplete),
+          ),
+          ListTile(
+            key: const Key('moreVoice'),
+            leading: const Icon(Icons.record_voice_over_outlined),
+            title: Text(l10n.voiceSettings),
+            subtitle: Text(l10n.voiceSettingsSub),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(Routes.voiceSettings),
           ),
           ListTile(
             key: const Key('moreTrash'),
