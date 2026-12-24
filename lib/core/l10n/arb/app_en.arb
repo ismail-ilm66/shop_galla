@@ -1069,5 +1069,104 @@
   "smsText": "SMS text",
   "savedCopy": "Saved",
   "sendSlipOnWhatsapp": "Send slip on WhatsApp",
-  "sentToOtherApps": "WhatsApp not found. Choose an app to send it."
+  "sentToOtherApps": "WhatsApp not found. Choose an app to send it.",
+  "statementPdf": "Statement PDF",
+  "thisMonth": "This month",
+  "last3Months": "Last 3 months",
+  "customRange": "Custom",
+  "accountStatement": "Account statement",
+  "openingCol": "Opening",
+  "gaveGotCol": "Gave / Got",
+  "boughtPaidCol": "Bought / Paid",
+  "dueNow": "Due now",
+  "youOweNow": "You owe now",
+  "detailsCol": "Details",
+  "gaveCol": "Gave",
+  "gotCol": "Got",
+  "openingBalanceRow": "Opening balance",
+  "payNoteDateVia": "Please pay {amount} by {date} via {accounts} or at the shop.",
+  "@payNoteDateVia": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "accounts": {
+        "type": "String"
+      }
+    }
+  },
+  "payNoteDate": "Please pay {amount} by {date}.",
+  "@payNoteDate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payNoteVia": "Please pay {amount} via {accounts} or at the shop.",
+  "@payNoteVia": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "accounts": {
+        "type": "String"
+      }
+    }
+  },
+  "payNote": "Please pay {amount} at your earliest.",
+  "@payNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pageOf": "Page {page} of {pages} · Made with Galla",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "includeBillPhotos": "Include bill photos",
+  "savePdf": "Save PDF",
+  "shareOtherApps": "Share to other apps",
+  "whatsappName": "WhatsApp {name}",
+  "@whatsappName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "billPhotos": "Bill photos",
+  "editLog": "Changes after saving",
+  "noEntriesInRange": "No entries in these dates",
+  "statementMessage": "{shop}: your statement, {period}. Balance: {balance}.",
+  "@statementMessage": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "stmtBoughtCol": "Bought",
+  "stmtPaidCol": "Paid"
 }

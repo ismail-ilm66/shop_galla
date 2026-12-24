@@ -16,6 +16,7 @@ import '../../../shared/widgets/kind_widgets.dart';
 import '../../../shared/widgets/toast.dart';
 import '../application/entry_providers.dart';
 import 'entry_text.dart';
+import 'history_text.dart';
 
 /// Edit history log (brief §7.8 #38): every change, cannot be erased,
 /// "Restore old amount" (the restore itself is logged too).
@@ -147,8 +148,8 @@ class EditHistoryScreen extends ConsumerWidget {
                     children: [
                       for (final h in history) ...[
                         _LogTile(
-                          title: _title(l10n, h.field),
-                          detail: _detail(l10n, fmt, h, names),
+                          title: historyTitle(l10n, h.field),
+                          detail: historyDetail(l10n, fmt, h, names),
                           when:
                               '${monthDay(l10n, h.changedAt)}, '
                               '${timeOfDay(l10n, h.changedAt)}'
@@ -236,46 +237,6 @@ class EditHistoryScreen extends ConsumerWidget {
       '${kindVerb(l10n, kind)} ${fmt.format(amount)}',
       if (note != null && note.isNotEmpty) note,
     ].join(' · ');
-  }
-
-  String _title(AppLocalizations l10n, String field) => switch (field) {
-    'amount' => l10n.amountChanged,
-    'note' => l10n.noteChanged,
-    'date' => l10n.dateChanged,
-    'kind' => l10n.typeChanged,
-    'dueDate' => l10n.dueChanged,
-    'partyId' => l10n.partyChanged,
-    'accountId' => l10n.accountChanged,
-    'photoPath' => l10n.photoAdded,
-    'deleted' => l10n.movedToTrashLog,
-    'restored' => l10n.restoredLog,
-    _ => l10n.detailsChanged,
-  };
-
-  String? _detail(
-    AppLocalizations l10n,
-    MoneyFormat fmt,
-    EntryChange h,
-    Map<int, String> names,
-  ) {
-    String? show(String? v) {
-      if (v == null || v.isEmpty) return null;
-      return switch (h.field) {
-        'amount' => fmt.format(int.tryParse(v) ?? 0),
-        'kind' => kindVerb(l10n, EntryKind.values.byName(v)),
-        'date' || 'dueDate' => shortDate(l10n, DateTime.parse(v)),
-        'partyId' => names[int.tryParse(v)] ?? v,
-        'note' => '“$v”',
-        'photoPath' => l10n.photoAttached,
-        _ => null,
-      };
-    }
-
-    if (h.field == 'deleted' || h.field == 'restored') return null;
-    if (h.field == 'photoPath') return show(h.newValue);
-    final a = show(h.oldValue) ?? '—';
-    final b = show(h.newValue) ?? '—';
-    return '$a → $b';
   }
 }
 

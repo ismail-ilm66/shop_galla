@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Merge new strings into the ARB files.
 
-Usage: python3 -I tool/arb_add.py strings.json
+Usage: python3 -I tool/arb_add.py strings.json [--replace]
+
+Refuses keys that already exist (so a new string can't silently change
+an old one) unless --replace is given.
 
 strings.json: {"key": {"en": "...", "ur": "...", "hi": "...", "bn": "...",
                        "local": "...",            # optional en_PK/en_IN/en_BD override
@@ -33,6 +36,10 @@ def main():
     with open(sys.argv[1], encoding='utf-8') as f:
         items = json.load(f, object_pairs_hook=collections.OrderedDict)
     files = {n: load(n) for n in LANGS + LOCAL}
+    if '--replace' not in sys.argv[2:]:
+        taken = [k for k in items if k in files['en'][1]]
+        if taken:
+            sys.exit('Already exist (use --replace): ' + ', '.join(taken))
     for key, v in items.items():
         for lang in LANGS:
             text = v.get(lang)

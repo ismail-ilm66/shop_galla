@@ -1608,6 +1608,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sentToOtherApps => 'WhatsApp not found. Choose an app to send it.';
+
+  @override
+  String get statementPdf => 'Statement PDF';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get last3Months => 'Last 3 months';
+
+  @override
+  String get customRange => 'Custom';
+
+  @override
+  String get accountStatement => 'Account statement';
+
+  @override
+  String get openingCol => 'Opening';
+
+  @override
+  String get gaveGotCol => 'Gave / Got';
+
+  @override
+  String get boughtPaidCol => 'Bought / Paid';
+
+  @override
+  String get dueNow => 'Due now';
+
+  @override
+  String get youOweNow => 'You owe now';
+
+  @override
+  String get detailsCol => 'Details';
+
+  @override
+  String get gaveCol => 'Gave';
+
+  @override
+  String get gotCol => 'Got';
+
+  @override
+  String get openingBalanceRow => 'Opening balance';
+
+  @override
+  String payNoteDateVia(String amount, String date, String accounts) {
+    return 'Please pay $amount by $date via $accounts or at the shop.';
+  }
+
+  @override
+  String payNoteDate(String amount, String date) {
+    return 'Please pay $amount by $date.';
+  }
+
+  @override
+  String payNoteVia(String amount, String accounts) {
+    return 'Please pay $amount via $accounts or at the shop.';
+  }
+
+  @override
+  String payNote(String amount) {
+    return 'Please pay $amount at your earliest.';
+  }
+
+  @override
+  String pageOf(int page, int pages) {
+    return 'Page $page of $pages · Made with Galla';
+  }
+
+  @override
+  String get includeBillPhotos => 'Include bill photos';
+
+  @override
+  String get savePdf => 'Save PDF';
+
+  @override
+  String get shareOtherApps => 'Share to other apps';
+
+  @override
+  String whatsappName(String name) {
+    return 'WhatsApp $name';
+  }
+
+  @override
+  String get billPhotos => 'Bill photos';
+
+  @override
+  String get editLog => 'Changes after saving';
+
+  @override
+  String get noEntriesInRange => 'No entries in these dates';
+
+  @override
+  String statementMessage(String shop, String period, String balance) {
+    return '$shop: your statement, $period. Balance: $balance.';
+  }
+
+  @override
+  String get stmtBoughtCol => 'Bought';
+
+  @override
+  String get stmtPaidCol => 'Paid';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

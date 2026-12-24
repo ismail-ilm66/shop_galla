@@ -2846,6 +2846,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp not found. Choose an app to send it.'**
   String get sentToOtherApps;
+
+  /// No description provided for @statementPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement PDF'**
+  String get statementPdf;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get thisMonth;
+
+  /// No description provided for @last3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get last3Months;
+
+  /// No description provided for @customRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customRange;
+
+  /// No description provided for @accountStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Account statement'**
+  String get accountStatement;
+
+  /// No description provided for @openingCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get openingCol;
+
+  /// No description provided for @gaveGotCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Gave / Got'**
+  String get gaveGotCol;
+
+  /// No description provided for @boughtPaidCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought / Paid'**
+  String get boughtPaidCol;
+
+  /// No description provided for @dueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get dueNow;
+
+  /// No description provided for @youOweNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe now'**
+  String get youOweNow;
+
+  /// No description provided for @detailsCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsCol;
+
+  /// No description provided for @gaveCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Gave'**
+  String get gaveCol;
+
+  /// No description provided for @gotCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Got'**
+  String get gotCol;
+
+  /// No description provided for @openingBalanceRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get openingBalanceRow;
+
+  /// No description provided for @payNoteDateVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay {amount} by {date} via {accounts} or at the shop.'**
+  String payNoteDateVia(String amount, String date, String accounts);
+
+  /// No description provided for @payNoteDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay {amount} by {date}.'**
+  String payNoteDate(String amount, String date);
+
+  /// No description provided for @payNoteVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay {amount} via {accounts} or at the shop.'**
+  String payNoteVia(String amount, String accounts);
+
+  /// No description provided for @payNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay {amount} at your earliest.'**
+  String payNote(String amount);
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages} · Made with Galla'**
+  String pageOf(int page, int pages);
+
+  /// No description provided for @includeBillPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Include bill photos'**
+  String get includeBillPhotos;
+
+  /// No description provided for @savePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF'**
+  String get savePdf;
+
+  /// No description provided for @shareOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to other apps'**
+  String get shareOtherApps;
+
+  /// No description provided for @whatsappName.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp {name}'**
+  String whatsappName(String name);
+
+  /// No description provided for @billPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill photos'**
+  String get billPhotos;
+
+  /// No description provided for @editLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes after saving'**
+  String get editLog;
+
+  /// No description provided for @noEntriesInRange.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries in these dates'**
+  String get noEntriesInRange;
+
+  /// No description provided for @statementMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{shop}: your statement, {period}. Balance: {balance}.'**
+  String statementMessage(String shop, String period, String balance);
+
+  /// No description provided for @stmtBoughtCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get stmtBoughtCol;
+
+  /// No description provided for @stmtPaidCol.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get stmtPaidCol;
 }
 
 class _AppLocalizationsDelegate

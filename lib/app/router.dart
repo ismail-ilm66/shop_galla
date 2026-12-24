@@ -27,6 +27,7 @@ import '../features/reports/presentation/reports_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
 import '../features/share/presentation/share_entry_screen.dart';
+import '../features/statement/presentation/statement_screen.dart';
 import 'app_shell.dart';
 import 'prefs.dart';
 
@@ -49,6 +50,7 @@ abstract final class Routes {
   static const editEntryPath = '/entry/:id/edit';
   static const entryHistoryPath = '/entry/:id/history';
   static const shareEntryPath = '/entry/:id/share';
+  static const statementPath = '/party/:id/statement';
   static const trash = '/trash';
   static const saved = '/saved';
   static const accounts = '/accounts';
@@ -64,6 +66,7 @@ abstract final class Routes {
   static String editEntry(int id) => '/entry/$id/edit';
   static String entryHistory(int id) => '/entry/$id/history';
   static String shareEntry(int id) => '/entry/$id/share';
+  static String statement(int partyId) => '/party/$partyId/statement';
   static String addParty(PartyKind kind) => '/add-party/${kind.name}';
   static String quickEntry(PartyKind kind) => '/quick/${kind.name}';
   static String account(int id) => '/accounts/$id';
@@ -239,6 +242,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) =>
             EditHistoryScreen(entryId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.statementPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            StatementScreen(partyId: int.parse(state.pathParameters['id']!)),
       ),
       GoRoute(
         path: Routes.shareEntryPath,

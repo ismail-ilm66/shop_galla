@@ -1587,4 +1587,105 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sentToOtherApps => 'واٹس ایپ نہیں ملا۔ بھیجنے کے لیے ایپ چنیں۔';
+
+  @override
+  String get statementPdf => 'اسٹیٹمنٹ PDF';
+
+  @override
+  String get thisMonth => 'اس مہینے';
+
+  @override
+  String get last3Months => 'پچھلے 3 مہینے';
+
+  @override
+  String get customRange => 'اپنی تاریخیں';
+
+  @override
+  String get accountStatement => 'کھاتے کی تفصیل';
+
+  @override
+  String get openingCol => 'شروع کا بیلنس';
+
+  @override
+  String get gaveGotCol => 'دیا / لیا';
+
+  @override
+  String get boughtPaidCol => 'خریدا / ادا کیا';
+
+  @override
+  String get dueNow => 'اب واجب';
+
+  @override
+  String get youOweNow => 'آپ کو دینے ہیں';
+
+  @override
+  String get detailsCol => 'تفصیل';
+
+  @override
+  String get gaveCol => 'دیا';
+
+  @override
+  String get gotCol => 'لیا';
+
+  @override
+  String get openingBalanceRow => 'شروع کا بیلنس';
+
+  @override
+  String payNoteDateVia(String amount, String date, String accounts) {
+    return 'براہ کرم $amount $date تک $accounts یا دکان پر ادا کریں۔';
+  }
+
+  @override
+  String payNoteDate(String amount, String date) {
+    return 'براہ کرم $amount $date تک ادا کریں۔';
+  }
+
+  @override
+  String payNoteVia(String amount, String accounts) {
+    return 'براہ کرم $amount $accounts یا دکان پر ادا کریں۔';
+  }
+
+  @override
+  String payNote(String amount) {
+    return 'براہ کرم $amount جلد ادا کریں۔';
+  }
+
+  @override
+  String pageOf(int page, int pages) {
+    return 'صفحہ $page از $pages · Galla سے بنایا گیا';
+  }
+
+  @override
+  String get includeBillPhotos => 'بل کی تصویریں شامل کریں';
+
+  @override
+  String get savePdf => 'PDF محفوظ کریں';
+
+  @override
+  String get shareOtherApps => 'دوسری ایپس پر بھیجیں';
+
+  @override
+  String whatsappName(String name) {
+    return '$name کو واٹس ایپ';
+  }
+
+  @override
+  String get billPhotos => 'بل کی تصویریں';
+
+  @override
+  String get editLog => 'محفوظ کرنے کے بعد تبدیلیاں';
+
+  @override
+  String get noEntriesInRange => 'ان تاریخوں میں کوئی اندراج نہیں';
+
+  @override
+  String statementMessage(String shop, String period, String balance) {
+    return '$shop: آپ کی اسٹیٹمنٹ، $period۔ بیلنس: $balance۔';
+  }
+
+  @override
+  String get stmtBoughtCol => 'خریدا';
+
+  @override
+  String get stmtPaidCol => 'ادا کیا';
 }

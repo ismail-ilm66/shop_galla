@@ -1587,4 +1587,105 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sentToOtherApps => 'WhatsApp পাওয়া যায়নি। পাঠাতে অ্যাপ বাছুন।';
+
+  @override
+  String get statementPdf => 'স্টেটমেন্ট PDF';
+
+  @override
+  String get thisMonth => 'এই মাস';
+
+  @override
+  String get last3Months => 'গত ৩ মাস';
+
+  @override
+  String get customRange => 'নিজের তারিখ';
+
+  @override
+  String get accountStatement => 'হিসাবের স্টেটমেন্ট';
+
+  @override
+  String get openingCol => 'শুরুর';
+
+  @override
+  String get gaveGotCol => 'দিলেন / পেলেন';
+
+  @override
+  String get boughtPaidCol => 'কিনলেন / দিলেন';
+
+  @override
+  String get dueNow => 'এখন বাকি';
+
+  @override
+  String get youOweNow => 'আপনাকে দিতে হবে';
+
+  @override
+  String get detailsCol => 'বিবরণ';
+
+  @override
+  String get gaveCol => 'দিলেন';
+
+  @override
+  String get gotCol => 'পেলেন';
+
+  @override
+  String get openingBalanceRow => 'শুরুর ব্যালেন্স';
+
+  @override
+  String payNoteDateVia(String amount, String date, String accounts) {
+    return 'অনুগ্রহ করে $amount $date-এর মধ্যে $accounts বা দোকানে দিন।';
+  }
+
+  @override
+  String payNoteDate(String amount, String date) {
+    return 'অনুগ্রহ করে $amount $date-এর মধ্যে দিন।';
+  }
+
+  @override
+  String payNoteVia(String amount, String accounts) {
+    return 'অনুগ্রহ করে $amount $accounts বা দোকানে দিন।';
+  }
+
+  @override
+  String payNote(String amount) {
+    return 'অনুগ্রহ করে $amount তাড়াতাড়ি দিন।';
+  }
+
+  @override
+  String pageOf(int page, int pages) {
+    return 'পৃষ্ঠা $page / $pages · Galla দিয়ে তৈরি';
+  }
+
+  @override
+  String get includeBillPhotos => 'বিলের ছবি যোগ করুন';
+
+  @override
+  String get savePdf => 'PDF সেভ করুন';
+
+  @override
+  String get shareOtherApps => 'অন্য অ্যাপে পাঠান';
+
+  @override
+  String whatsappName(String name) {
+    return '$name-কে WhatsApp';
+  }
+
+  @override
+  String get billPhotos => 'বিলের ছবি';
+
+  @override
+  String get editLog => 'সেভের পরে পরিবর্তন';
+
+  @override
+  String get noEntriesInRange => 'এই তারিখগুলোতে কোনো এন্ট্রি নেই';
+
+  @override
+  String statementMessage(String shop, String period, String balance) {
+    return '$shop: আপনার স্টেটমেন্ট, $period। ব্যালেন্স: $balance।';
+  }
+
+  @override
+  String get stmtBoughtCol => 'কিনলেন';
+
+  @override
+  String get stmtPaidCol => 'দিলেন';
 }

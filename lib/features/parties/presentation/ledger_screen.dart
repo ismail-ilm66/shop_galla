@@ -443,7 +443,7 @@ class _Actions extends ConsumerWidget {
           ActionTile(
             icon: Icons.description_outlined,
             label: l10n.statement,
-            onTap: soon,
+            onTap: () => context.push(Routes.statement(party.id)),
           ),
           if (isCustomer)
             ActionTile(
