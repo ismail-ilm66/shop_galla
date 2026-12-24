@@ -1773,6 +1773,120 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingDue => 'Nothing due right now';
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String phoneAlertAt(String time) {
+    return 'Phone alert at $time each day';
+  }
+
+  @override
+  String get phoneAlertOff => 'Phone alerts are off';
+
+  @override
+  String get reminderSettings => 'Reminder settings';
+
+  @override
+  String get filterCollect => 'Collect';
+
+  @override
+  String get filterPay => 'Pay';
+
+  @override
+  String get filterBills => 'Bills';
+
+  @override
+  String get filterTodo => 'To-do';
+
+  @override
+  String todaySection(String date) {
+    return 'Today · $date';
+  }
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get laterSection => 'Later';
+
+  @override
+  String collectFrom(String name) {
+    return 'Collect from $name';
+  }
+
+  @override
+  String payTo(String name) {
+    return 'Pay $name';
+  }
+
+  @override
+  String get promisedToday => 'Promised today';
+
+  @override
+  String promisedOn(String date) {
+    return 'Promised $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'Overdue · $date';
+  }
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get everyWeek => 'Every week';
+
+  @override
+  String get markDone => 'Mark done';
+
+  @override
+  String get markedDone => 'Marked done';
+
+  @override
+  String get addReminder => 'Add reminder';
+
+  @override
+  String get noReminders =>
+      'Nothing to remind you about. Add a reminder, or set a collect-by date on a customer.';
+
+  @override
+  String get reminderWho => 'Who';
+
+  @override
+  String get chooseParty => 'Choose';
+
+  @override
+  String get whatToDo => 'What to do';
+
+  @override
+  String get whatToDoHint => 'e.g. Order canola oil';
+
+  @override
+  String get repeatLabel => 'Repeat';
+
+  @override
+  String get noRepeat => 'Once';
+
+  @override
+  String get reminderSaved => 'Reminder added';
+
+  @override
+  String get dailyAlert => 'Daily phone alert';
+
+  @override
+  String get dailyAlertSub => 'One summary of what is due that day';
+
+  @override
+  String get alertTime => 'Alert time';
+
+  @override
+  String filterAllCount(int count) {
+    return 'All $count';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

@@ -241,7 +241,7 @@ class ShopExpensesView extends ConsumerWidget {
                       _BillRow(
                         bill: bills[i],
                         fmt: fmt,
-                        onPaid: () => _payBill(context, bills[i], categories),
+                        onPaid: () => payBill(context, bills[i], categories),
                         onRemove: () => ref
                             .read(reminderRepositoryProvider)
                             .remove(bills[i].id),
@@ -274,32 +274,6 @@ class ShopExpensesView extends ConsumerWidget {
 
   /// Paying a bill: the expense form, filled in from the bill; the
   /// category is guessed from the bill's name ("Electricity bill").
-  void _payBill(
-    BuildContext context,
-    Reminder bill,
-    List<ExpenseCategory> categories,
-  ) {
-    final title = (bill.title ?? '').toLowerCase();
-    final l10n = context.l10n;
-    final guess = categories.where((c) {
-      final names = {
-        c.name.toLowerCase(),
-        categoryLabel(l10n, c).toLowerCase(),
-      };
-      return c.systemKey == null &&
-          names.any((n) => n.isNotEmpty && title.contains(n));
-    }).firstOrNull;
-    context.push(
-      Routes.cashEntry(
-        EntryKind.expense,
-        amount: bill.amount,
-        note: bill.title,
-        categoryId: guess?.id,
-        billId: bill.id,
-      ),
-    );
-  }
-
   Future<void> _addCategory(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final name = await showTextPrompt(
@@ -712,4 +686,29 @@ class _AddBillSheetState extends ConsumerState<_AddBillSheet> {
       ),
     );
   }
+}
+
+/// "Paid" on a bill: Add expense, filled in from the bill (category
+/// guessed from its name); saving marks the bill done.
+void payBill(
+  BuildContext context,
+  Reminder bill,
+  List<ExpenseCategory> categories,
+) {
+  final title = (bill.title ?? '').toLowerCase();
+  final l10n = context.l10n;
+  final guess = categories.where((c) {
+    final names = {c.name.toLowerCase(), categoryLabel(l10n, c).toLowerCase()};
+    return c.systemKey == null &&
+        names.any((n) => n.isNotEmpty && title.contains(n));
+  }).firstOrNull;
+  context.push(
+    Routes.cashEntry(
+      EntryKind.expense,
+      amount: bill.amount,
+      note: bill.title,
+      categoryId: guess?.id,
+      billId: bill.id,
+    ),
+  );
 }

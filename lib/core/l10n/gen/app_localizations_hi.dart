@@ -1753,4 +1753,118 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nothingDue => 'अभी कुछ बकाया नहीं';
+
+  @override
+  String get remindersTitle => 'रिमाइंडर';
+
+  @override
+  String phoneAlertAt(String time) {
+    return 'रोज़ $time बजे फ़ोन अलर्ट';
+  }
+
+  @override
+  String get phoneAlertOff => 'फ़ोन अलर्ट बंद हैं';
+
+  @override
+  String get reminderSettings => 'रिमाइंडर सेटिंग';
+
+  @override
+  String get filterCollect => 'वसूली';
+
+  @override
+  String get filterPay => 'भुगतान';
+
+  @override
+  String get filterBills => 'बिल';
+
+  @override
+  String get filterTodo => 'काम';
+
+  @override
+  String todaySection(String date) {
+    return 'आज · $date';
+  }
+
+  @override
+  String get thisWeek => 'इस हफ़्ते';
+
+  @override
+  String get laterSection => 'बाद में';
+
+  @override
+  String collectFrom(String name) {
+    return '$name से वसूलें';
+  }
+
+  @override
+  String payTo(String name) {
+    return '$name को चुकाएँ';
+  }
+
+  @override
+  String get promisedToday => 'आज का वादा';
+
+  @override
+  String promisedOn(String date) {
+    return 'वादा $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'देर · $date';
+  }
+
+  @override
+  String get everyDay => 'हर दिन';
+
+  @override
+  String get everyWeek => 'हर हफ़्ते';
+
+  @override
+  String get markDone => 'हो गया';
+
+  @override
+  String get markedDone => 'पूरा हुआ';
+
+  @override
+  String get addReminder => 'रिमाइंडर जोड़ें';
+
+  @override
+  String get noReminders =>
+      'अभी कोई रिमाइंडर नहीं। नया जोड़ें या ग्राहक पर वसूली की तारीख़ रखें।';
+
+  @override
+  String get reminderWho => 'कौन';
+
+  @override
+  String get chooseParty => 'चुनें';
+
+  @override
+  String get whatToDo => 'क्या करना है';
+
+  @override
+  String get whatToDoHint => 'जैसे कनोला तेल मँगाना';
+
+  @override
+  String get repeatLabel => 'दोहराएँ';
+
+  @override
+  String get noRepeat => 'एक बार';
+
+  @override
+  String get reminderSaved => 'रिमाइंडर जुड़ गया';
+
+  @override
+  String get dailyAlert => 'रोज़ फ़ोन अलर्ट';
+
+  @override
+  String get dailyAlertSub => 'उस दिन के बकाया का एक सारांश';
+
+  @override
+  String get alertTime => 'अलर्ट का समय';
+
+  @override
+  String filterAllCount(int count) {
+    return 'सभी $count';
+  }
 }

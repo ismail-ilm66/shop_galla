@@ -1752,4 +1752,118 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nothingDue => 'এখন কিছু বাকি নেই';
+
+  @override
+  String get remindersTitle => 'রিমাইন্ডার';
+
+  @override
+  String phoneAlertAt(String time) {
+    return 'প্রতিদিন $time-এ ফোন অ্যালার্ট';
+  }
+
+  @override
+  String get phoneAlertOff => 'ফোন অ্যালার্ট বন্ধ';
+
+  @override
+  String get reminderSettings => 'রিমাইন্ডার সেটিংস';
+
+  @override
+  String get filterCollect => 'আদায়';
+
+  @override
+  String get filterPay => 'দেওয়া';
+
+  @override
+  String get filterBills => 'বিল';
+
+  @override
+  String get filterTodo => 'করণীয়';
+
+  @override
+  String todaySection(String date) {
+    return 'আজ · $date';
+  }
+
+  @override
+  String get thisWeek => 'এই সপ্তাহ';
+
+  @override
+  String get laterSection => 'পরে';
+
+  @override
+  String collectFrom(String name) {
+    return '$name-এর কাছ থেকে আদায়';
+  }
+
+  @override
+  String payTo(String name) {
+    return '$name-কে দিন';
+  }
+
+  @override
+  String get promisedToday => 'আজ দেওয়ার কথা';
+
+  @override
+  String promisedOn(String date) {
+    return 'কথা $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'দেরি · $date';
+  }
+
+  @override
+  String get everyDay => 'প্রতিদিন';
+
+  @override
+  String get everyWeek => 'প্রতি সপ্তাহে';
+
+  @override
+  String get markDone => 'হয়ে গেছে';
+
+  @override
+  String get markedDone => 'সম্পন্ন';
+
+  @override
+  String get addReminder => 'রিমাইন্ডার যোগ করুন';
+
+  @override
+  String get noReminders =>
+      'এখন কোনো রিমাইন্ডার নেই। নতুন যোগ করুন বা কাস্টমারের আদায়ের তারিখ দিন।';
+
+  @override
+  String get reminderWho => 'কে';
+
+  @override
+  String get chooseParty => 'বাছুন';
+
+  @override
+  String get whatToDo => 'কী করতে হবে';
+
+  @override
+  String get whatToDoHint => 'যেমন ক্যানোলা তেল অর্ডার';
+
+  @override
+  String get repeatLabel => 'পুনরাবৃত্তি';
+
+  @override
+  String get noRepeat => 'একবার';
+
+  @override
+  String get reminderSaved => 'রিমাইন্ডার যোগ হয়েছে';
+
+  @override
+  String get dailyAlert => 'প্রতিদিনের ফোন অ্যালার্ট';
+
+  @override
+  String get dailyAlertSub => 'সেদিনের বাকির একটি সারাংশ';
+
+  @override
+  String get alertTime => 'অ্যালার্টের সময়';
+
+  @override
+  String filterAllCount(int count) {
+    return 'সব $count';
+  }
 }

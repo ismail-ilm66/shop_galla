@@ -3128,6 +3128,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing due right now'**
   String get nothingDue;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @phoneAlertAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone alert at {time} each day'**
+  String phoneAlertAt(String time);
+
+  /// No description provided for @phoneAlertOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone alerts are off'**
+  String get phoneAlertOff;
+
+  /// No description provided for @reminderSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder settings'**
+  String get reminderSettings;
+
+  /// No description provided for @filterCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get filterCollect;
+
+  /// No description provided for @filterPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get filterPay;
+
+  /// No description provided for @filterBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get filterBills;
+
+  /// No description provided for @filterTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do'**
+  String get filterTodo;
+
+  /// No description provided for @todaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {date}'**
+  String todaySection(String date);
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @laterSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get laterSection;
+
+  /// No description provided for @collectFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect from {name}'**
+  String collectFrom(String name);
+
+  /// No description provided for @payTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}'**
+  String payTo(String name);
+
+  /// No description provided for @promisedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised today'**
+  String get promisedToday;
+
+  /// No description provided for @promisedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised {date}'**
+  String promisedOn(String date);
+
+  /// No description provided for @overdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue · {date}'**
+  String overdueSince(String date);
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @everyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get everyWeek;
+
+  /// No description provided for @markDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get markDone;
+
+  /// No description provided for @markedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked done'**
+  String get markedDone;
+
+  /// No description provided for @addReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get addReminder;
+
+  /// No description provided for @noReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to remind you about. Add a reminder, or set a collect-by date on a customer.'**
+  String get noReminders;
+
+  /// No description provided for @reminderWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get reminderWho;
+
+  /// No description provided for @chooseParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get chooseParty;
+
+  /// No description provided for @whatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do'**
+  String get whatToDo;
+
+  /// No description provided for @whatToDoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Order canola oil'**
+  String get whatToDoHint;
+
+  /// No description provided for @repeatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeatLabel;
+
+  /// No description provided for @noRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get noRepeat;
+
+  /// No description provided for @reminderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder added'**
+  String get reminderSaved;
+
+  /// No description provided for @dailyAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily phone alert'**
+  String get dailyAlert;
+
+  /// No description provided for @dailyAlertSub.
+  ///
+  /// In en, this message translates to:
+  /// **'One summary of what is due that day'**
+  String get dailyAlertSub;
+
+  /// No description provided for @alertTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert time'**
+  String get alertTime;
+
+  /// No description provided for @filterAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String filterAllCount(int count);
 }
 
 class _AppLocalizationsDelegate

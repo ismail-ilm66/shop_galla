@@ -226,7 +226,7 @@ class _HomeHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final business = ref.watch(currentBusinessProvider).value;
-    final reminders = ref.watch(dueRemindersCountProvider).value ?? 0;
+    final reminders = ref.watch(dueRemindersCountProvider);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Row(

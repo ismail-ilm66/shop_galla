@@ -1752,4 +1752,118 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get nothingDue => 'ابھی کچھ واجب نہیں';
+
+  @override
+  String get remindersTitle => 'یاد دہانیاں';
+
+  @override
+  String phoneAlertAt(String time) {
+    return 'روزانہ $time بجے فون الرٹ';
+  }
+
+  @override
+  String get phoneAlertOff => 'فون الرٹ بند ہیں';
+
+  @override
+  String get reminderSettings => 'یاد دہانی کی ترتیبات';
+
+  @override
+  String get filterCollect => 'وصولی';
+
+  @override
+  String get filterPay => 'ادائیگی';
+
+  @override
+  String get filterBills => 'بل';
+
+  @override
+  String get filterTodo => 'کرنے کے کام';
+
+  @override
+  String todaySection(String date) {
+    return 'آج · $date';
+  }
+
+  @override
+  String get thisWeek => 'اس ہفتے';
+
+  @override
+  String get laterSection => 'بعد میں';
+
+  @override
+  String collectFrom(String name) {
+    return '$name سے وصول کریں';
+  }
+
+  @override
+  String payTo(String name) {
+    return '$name کو ادا کریں';
+  }
+
+  @override
+  String get promisedToday => 'آج کا وعدہ';
+
+  @override
+  String promisedOn(String date) {
+    return 'وعدہ $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'تاخیر · $date';
+  }
+
+  @override
+  String get everyDay => 'روزانہ';
+
+  @override
+  String get everyWeek => 'ہر ہفتے';
+
+  @override
+  String get markDone => 'ہو گیا';
+
+  @override
+  String get markedDone => 'مکمل ہو گیا';
+
+  @override
+  String get addReminder => 'یاد دہانی شامل کریں';
+
+  @override
+  String get noReminders =>
+      'ابھی کوئی یاد دہانی نہیں۔ نئی شامل کریں یا گاہک پر وصولی کی تاریخ رکھیں۔';
+
+  @override
+  String get reminderWho => 'کون';
+
+  @override
+  String get chooseParty => 'چنیں';
+
+  @override
+  String get whatToDo => 'کیا کرنا ہے';
+
+  @override
+  String get whatToDoHint => 'مثلاً کنولا تیل منگوانا';
+
+  @override
+  String get repeatLabel => 'دہرائیں';
+
+  @override
+  String get noRepeat => 'ایک بار';
+
+  @override
+  String get reminderSaved => 'یاد دہانی شامل ہو گئی';
+
+  @override
+  String get dailyAlert => 'روزانہ فون الرٹ';
+
+  @override
+  String get dailyAlertSub => 'اس دن کے واجبات کا ایک خلاصہ';
+
+  @override
+  String get alertTime => 'الرٹ کا وقت';
+
+  @override
+  String filterAllCount(int count) {
+    return 'سب $count';
+  }
 }

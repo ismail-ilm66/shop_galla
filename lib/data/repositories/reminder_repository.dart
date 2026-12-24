@@ -44,6 +44,15 @@ class ReminderRepository {
     );
   });
 
+  /// Undo for [done]: puts [before] back as it was.
+  Future<void> restore(Reminder before) =>
+      (db.update(db.reminders)..where((x) => x.id.equals(before.id))).write(
+        RemindersCompanion(
+          dueAt: Value(before.dueAt),
+          doneAt: Value(before.doneAt),
+        ),
+      );
+
   Future<void> remove(int id) =>
       (db.delete(db.reminders)..where((x) => x.id.equals(id))).go();
 

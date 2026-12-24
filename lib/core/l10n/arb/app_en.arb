@@ -1233,5 +1233,87 @@
   "last30DaysEntries": "Last 30 days of entries",
   "sms": "SMS",
   "sendOnWhatsapp": "Send on WhatsApp",
-  "nothingDue": "Nothing due right now"
+  "nothingDue": "Nothing due right now",
+  "remindersTitle": "Reminders",
+  "phoneAlertAt": "Phone alert at {time} each day",
+  "@phoneAlertAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneAlertOff": "Phone alerts are off",
+  "reminderSettings": "Reminder settings",
+  "filterCollect": "Collect",
+  "filterPay": "Pay",
+  "filterBills": "Bills",
+  "filterTodo": "To-do",
+  "todaySection": "Today · {date}",
+  "@todaySection": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "thisWeek": "This week",
+  "laterSection": "Later",
+  "collectFrom": "Collect from {name}",
+  "@collectFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payTo": "Pay {name}",
+  "@payTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "promisedToday": "Promised today",
+  "promisedOn": "Promised {date}",
+  "@promisedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueSince": "Overdue · {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "everyDay": "Every day",
+  "everyWeek": "Every week",
+  "markDone": "Mark done",
+  "markedDone": "Marked done",
+  "addReminder": "Add reminder",
+  "noReminders": "Nothing to remind you about. Add a reminder, or set a collect-by date on a customer.",
+  "reminderWho": "Who",
+  "chooseParty": "Choose",
+  "whatToDo": "What to do",
+  "whatToDoHint": "e.g. Order canola oil",
+  "repeatLabel": "Repeat",
+  "noRepeat": "Once",
+  "reminderSaved": "Reminder added",
+  "dailyAlert": "Daily phone alert",
+  "dailyAlertSub": "One summary of what is due that day",
+  "alertTime": "Alert time",
+  "filterAllCount": "All {count}",
+  "@filterAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

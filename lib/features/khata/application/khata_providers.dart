@@ -1,5 +1,6 @@
-import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../reminders/application/reminder_items.dart';
 
 import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
@@ -30,20 +31,12 @@ final customerDuesByAgeProvider = StreamProvider<DuesByAge>((ref) {
 });
 
 /// Reminders due today or earlier and not done (Home bell badge).
-final dueRemindersCountProvider = StreamProvider<int>((ref) {
-  final biz = ref.watch(businessIdProvider);
-  final db = ref.watch(databaseProvider);
+final dueRemindersCountProvider = Provider.autoDispose<int>((ref) {
+  final items = ref.watch(reminderItemsProvider) ?? const <ReminderItem>[];
   final now = DateTime.now();
-  final endOfDay = DateTime(now.year, now.month, now.day + 1);
-  final count = db.reminders.id.count();
-  final q = db.selectOnly(db.reminders)
-    ..addColumns([count])
-    ..where(
-      db.reminders.businessId.equals(biz) &
-          db.reminders.doneAt.isNull() &
-          db.reminders.dueAt.isSmallerThanValue(endOfDay),
-    );
-  return q.watchSingle().map((r) => r.read(count) ?? 0);
+  return items
+      .where((i) => sectionOf(i.date, now) == ReminderSection.today)
+      .length;
 });
 
 /// All businesses (Home switcher).

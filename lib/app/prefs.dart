@@ -18,6 +18,13 @@ abstract final class PrefKeys {
   static const homeTipShown = 'homeTipShown';
   static const sounds = 'sounds';
   static const currency = 'currency';
+
+  /// Daily reminder alert: on unless 'false'; time as "HH:MM".
+  static const alertOn = 'alertOn';
+  static const alertTime = 'alertTime';
+
+  /// Notification permission was asked once (at the first reminder).
+  static const notifAsked = 'notifAsked';
 }
 
 /// Typed, synchronous view of the settings table.
@@ -33,6 +40,17 @@ class AppPrefs {
   Country get country => Country.of(raw[PrefKeys.country] ?? 'PK');
   bool get hasCountry => raw[PrefKeys.country] != null;
   bool flag(String key) => raw[key] == 'true';
+  bool get alertOn => raw[PrefKeys.alertOn] != 'false';
+
+  /// Hour and minute of the daily alert (9:00 by default).
+  (int, int) get alertTime {
+    final p = (raw[PrefKeys.alertTime] ?? '').split(':');
+    final h = p.length == 2 ? int.tryParse(p[0]) : null;
+    final m = p.length == 2 ? int.tryParse(p[1]) : null;
+    if (h == null || m == null || h > 23 || m > 59) return (9, 0);
+    return (h, m);
+  }
+
   String? operator [](String key) => raw[key];
 }
 
