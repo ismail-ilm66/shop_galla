@@ -1405,5 +1405,50 @@
       }
     }
   },
-  "profit": "Profit"
+  "profit": "Profit",
+  "profitSub": "{month} · sales minus costs and expenses",
+  "@profitSub": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sales": "Sales",
+  "cogs": "Cost of goods sold",
+  "grossProfit": "Gross profit",
+  "netProfit": "Net profit",
+  "profitByWeek": "Profit by week",
+  "weekN": "Week {n}",
+  "@weekN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mostProfitableItems": "Most profitable items",
+  "soldEach": "{qty} sold · {amount} each",
+  "@soldEach": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noItemCost": "{amount} of sales have no item cost, so profit may look higher than it is. Add items with a buy price to see the real profit.",
+  "@noItemCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noProfitItems": "Sell products with a buy price to see which ones earn the most",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "profitThisMonth": "Profit this month"
 }

@@ -3518,6 +3518,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profit'**
   String get profit;
+
+  /// No description provided for @profitSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} · sales minus costs and expenses'**
+  String profitSub(String month);
+
+  /// No description provided for @sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get sales;
+
+  /// No description provided for @cogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of goods sold'**
+  String get cogs;
+
+  /// No description provided for @grossProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross profit'**
+  String get grossProfit;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit'**
+  String get netProfit;
+
+  /// No description provided for @profitByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit by week'**
+  String get profitByWeek;
+
+  /// No description provided for @weekN.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n}'**
+  String weekN(int n);
+
+  /// No description provided for @mostProfitableItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Most profitable items'**
+  String get mostProfitableItems;
+
+  /// No description provided for @soldEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} sold · {amount} each'**
+  String soldEach(String qty, String amount);
+
+  /// No description provided for @noItemCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of sales have no item cost, so profit may look higher than it is. Add items with a buy price to see the real profit.'**
+  String noItemCost(String amount);
+
+  /// No description provided for @noProfitItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell products with a buy price to see which ones earn the most'**
+  String get noProfitItems;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @profitThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit this month'**
+  String get profitThisMonth;
 }
 
 class _AppLocalizationsDelegate

@@ -1976,4 +1976,55 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get profit => 'منافع';
+
+  @override
+  String profitSub(String month) {
+    return '$month · فروخت میں سے لاگت اور خرچے';
+  }
+
+  @override
+  String get sales => 'فروخت';
+
+  @override
+  String get cogs => 'بیچے گئے مال کی لاگت';
+
+  @override
+  String get grossProfit => 'مجموعی منافع';
+
+  @override
+  String get netProfit => 'خالص منافع';
+
+  @override
+  String get profitByWeek => 'ہفتہ وار منافع';
+
+  @override
+  String weekN(int n) {
+    return 'ہفتہ $n';
+  }
+
+  @override
+  String get mostProfitableItems => 'سب سے زیادہ منافع والی اشیاء';
+
+  @override
+  String soldEach(String qty, String amount) {
+    return '$qty بکے · $amount فی عدد';
+  }
+
+  @override
+  String noItemCost(String amount) {
+    return '$amount کی فروخت میں اشیاء کی لاگت نہیں، اس لیے منافع زیادہ لگ سکتا ہے۔ اصل منافع کے لیے خرید قیمت والی اشیاء شامل کریں۔';
+  }
+
+  @override
+  String get noProfitItems =>
+      'خرید قیمت والی اشیاء بیچیں تاکہ پتا چلے کون سی زیادہ کماتی ہیں';
+
+  @override
+  String get previousMonth => 'پچھلا مہینہ';
+
+  @override
+  String get nextMonth => 'اگلا مہینہ';
+
+  @override
+  String get profitThisMonth => 'اس مہینے کا منافع';
 }

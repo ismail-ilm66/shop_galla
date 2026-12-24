@@ -1976,4 +1976,55 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get profit => 'লাভ';
+
+  @override
+  String profitSub(String month) {
+    return '$month · বিক্রি থেকে খরচ ও ব্যয় বাদে';
+  }
+
+  @override
+  String get sales => 'বিক্রি';
+
+  @override
+  String get cogs => 'বিক্রি হওয়া মালের খরচ';
+
+  @override
+  String get grossProfit => 'মোট লাভ';
+
+  @override
+  String get netProfit => 'নিট লাভ';
+
+  @override
+  String get profitByWeek => 'সপ্তাহ অনুযায়ী লাভ';
+
+  @override
+  String weekN(int n) {
+    return 'সপ্তাহ $n';
+  }
+
+  @override
+  String get mostProfitableItems => 'সবচেয়ে লাভের পণ্য';
+
+  @override
+  String soldEach(String qty, String amount) {
+    return '$qtyটি বিক্রি · প্রতিটি $amount';
+  }
+
+  @override
+  String noItemCost(String amount) {
+    return '$amount বিক্রিতে পণ্যের খরচ নেই, তাই লাভ বেশি দেখাতে পারে। আসল লাভ দেখতে কেনা দামসহ পণ্য যোগ করুন।';
+  }
+
+  @override
+  String get noProfitItems =>
+      'কেনা দামসহ পণ্য বিক্রি করুন, তাহলে দেখবেন কোনটা বেশি লাভ দেয়';
+
+  @override
+  String get previousMonth => 'আগের মাস';
+
+  @override
+  String get nextMonth => 'পরের মাস';
+
+  @override
+  String get profitThisMonth => 'এই মাসের লাভ';
 }

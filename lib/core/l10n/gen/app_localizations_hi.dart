@@ -1977,4 +1977,55 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profit => 'मुनाफ़ा';
+
+  @override
+  String profitSub(String month) {
+    return '$month · बिक्री में से लागत और ख़र्च';
+  }
+
+  @override
+  String get sales => 'बिक्री';
+
+  @override
+  String get cogs => 'बेचे गए माल की लागत';
+
+  @override
+  String get grossProfit => 'कुल मुनाफ़ा';
+
+  @override
+  String get netProfit => 'शुद्ध मुनाफ़ा';
+
+  @override
+  String get profitByWeek => 'हफ़्तेवार मुनाफ़ा';
+
+  @override
+  String weekN(int n) {
+    return 'हफ़्ता $n';
+  }
+
+  @override
+  String get mostProfitableItems => 'सबसे ज़्यादा मुनाफ़े वाला सामान';
+
+  @override
+  String soldEach(String qty, String amount) {
+    return '$qty बिके · $amount प्रति';
+  }
+
+  @override
+  String noItemCost(String amount) {
+    return '$amount की बिक्री में सामान की लागत नहीं है, इसलिए मुनाफ़ा ज़्यादा दिख सकता है। असली मुनाफ़े के लिए ख़रीद क़ीमत वाला सामान जोड़ें।';
+  }
+
+  @override
+  String get noProfitItems =>
+      'ख़रीद क़ीमत वाला सामान बेचें ताकि पता चले कौन सा ज़्यादा कमाता है';
+
+  @override
+  String get previousMonth => 'पिछला महीना';
+
+  @override
+  String get nextMonth => 'अगला महीना';
+
+  @override
+  String get profitThisMonth => 'इस महीने का मुनाफ़ा';
 }

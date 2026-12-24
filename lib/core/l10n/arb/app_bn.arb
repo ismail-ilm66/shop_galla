@@ -568,5 +568,19 @@
   "colPhone": "ফোন",
   "colWho": "কাস্টমার / সাপ্লায়ার",
   "weekOf": "{start}–{end}",
-  "profit": "লাভ"
+  "profit": "লাভ",
+  "profitSub": "{month} · বিক্রি থেকে খরচ ও ব্যয় বাদে",
+  "sales": "বিক্রি",
+  "cogs": "বিক্রি হওয়া মালের খরচ",
+  "grossProfit": "মোট লাভ",
+  "netProfit": "নিট লাভ",
+  "profitByWeek": "সপ্তাহ অনুযায়ী লাভ",
+  "weekN": "সপ্তাহ {n}",
+  "mostProfitableItems": "সবচেয়ে লাভের পণ্য",
+  "soldEach": "{qty}টি বিক্রি · প্রতিটি {amount}",
+  "noItemCost": "{amount} বিক্রিতে পণ্যের খরচ নেই, তাই লাভ বেশি দেখাতে পারে। আসল লাভ দেখতে কেনা দামসহ পণ্য যোগ করুন।",
+  "noProfitItems": "কেনা দামসহ পণ্য বিক্রি করুন, তাহলে দেখবেন কোনটা বেশি লাভ দেয়",
+  "previousMonth": "আগের মাস",
+  "nextMonth": "পরের মাস",
+  "profitThisMonth": "এই মাসের লাভ"
 }

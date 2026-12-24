@@ -49,6 +49,28 @@ class MoneyFormat {
   /// Digits only, grouped ("3,450"), no symbol or sign.
   String number(int minor) => parts(minor.abs()).number;
 
+  /// Short label for charts, no symbol: "950", "6.2k", "10.75k", and above
+  /// a lakh "1.5L" / "2.3Cr" (rupees) or "150k" / "1.5M" (others).
+  String compact(int minor) {
+    final sign = minor < 0 ? minusSign : '';
+    final v = minor.abs() / Paisa.perUnit;
+    String d(double x) {
+      final t = x >= 100 ? x.toStringAsFixed(0) : x.toStringAsFixed(2);
+      return t.contains('.')
+          ? t.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '')
+          : t;
+    }
+
+    if (v < 1000) return '$sign${d(v.roundToDouble())}';
+    if (currency.lakhGrouping) {
+      if (v >= 1e7) return '$sign${d(v / 1e7)}Cr';
+      if (v >= 1e5) return '$sign${d(v / 1e5)}L';
+      return '$sign${d(v / 1e3)}k';
+    }
+    if (v >= 1e6) return '$sign${d(v / 1e6)}M';
+    return '$sign${d(v / 1e3)}k';
+  }
+
   /// Plain editable number without grouping: 120050 → "1200.5".
   static String plain(int minor) {
     final whole = minor ~/ Paisa.perUnit;

@@ -32,6 +32,17 @@ void main() {
       expect(pk.format(-100000), '−Rs 1,000');
       expect(pk.format(200000, signed: true), '+Rs 2,000');
     });
+    test('compact', () {
+      expect(pk.compact(95000), '950');
+      expect(pk.compact(620000), '6.2k');
+      expect(pk.compact(1075000), '10.75k');
+      expect(pk.compact(15000000), '1.5L');
+      expect(pk.compact(2300000000), '2.3Cr');
+      expect(pk.compact(-380000), '−3.8k');
+      expect(us.compact(15000000), '150k');
+      expect(us.compact(150000000), '1.5M');
+      expect(us.compact(0), '0');
+    });
     test('plain', () {
       expect(MoneyFormat.plain(120050), '1200.5');
       expect(MoneyFormat.plain(120000), '1200');

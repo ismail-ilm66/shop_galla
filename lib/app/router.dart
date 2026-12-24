@@ -28,6 +28,7 @@ import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
+import '../features/reports/presentation/profit_screen.dart';
 import '../features/share/presentation/share_entry_screen.dart';
 import '../features/statement/presentation/statement_screen.dart';
 import 'app_shell.dart';
@@ -41,6 +42,7 @@ abstract final class Routes {
   static const reports = '/reports';
   static const more = '/more';
   static const reminders = '/reminders';
+  static const profit = '/profit';
   static const voiceEntryPath = '/voice';
   static const voiceEntry = voiceEntryPath;
   static const partyPath = '/party/:id';
@@ -165,6 +167,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.reminders,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const RemindersScreen(),
+      ),
+      GoRoute(
+        path: Routes.profit,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ProfitScreen(),
       ),
       for (final path in [Routes.voiceEntryPath])
         GoRoute(

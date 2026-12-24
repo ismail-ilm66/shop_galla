@@ -129,6 +129,8 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 ),
               ),
             const SizedBox(height: 14),
+            _ProfitRow(now: widget.now ?? DateTime.now(), fmt: fmt),
+            const SizedBox(height: 12),
             AppCard(
               padding: const EdgeInsets.all(16),
               child: _FlowChart(flow: flow, range: range, fmt: fmt),
@@ -414,6 +416,59 @@ class _DuesByAge extends StatelessWidget {
         row(l10n.age31to60, a.days31to60, AppColors.saffron, const Key('age1')),
         row(l10n.age60plus, a.over60, AppColors.red, const Key('age2')),
       ],
+    );
+  }
+}
+
+/// This month's net profit; opens Profit.
+class _ProfitRow extends ConsumerWidget {
+  const _ProfitRow({required this.now, required this.fmt});
+
+  final DateTime now;
+  final MoneyFormat fmt;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final p = ref.watch(profitProvider(ReportRange.month(now))).value;
+    final net = p?.net ?? 0;
+    final parts = fmt.parts(net);
+    return AppCard(
+      child: ListTile(
+        key: const Key('openProfit'),
+        contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+        leading: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: const Color(0xFFE7F4EE),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Icon(Icons.trending_up_rounded, color: AppColors.green),
+        ),
+        title: Text(
+          l10n.profitThisMonth,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+        ),
+        subtitle: Text(
+          l10n.netProfit,
+          style: const TextStyle(color: AppColors.muted, fontSize: 12.5),
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AmountText(
+              symbol: parts.symbol,
+              number: '${parts.sign}${parts.number}',
+              size: 15,
+              symbolSize: 11,
+              color: net < 0 ? AppColors.red : AppColors.green,
+            ),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+          ],
+        ),
+        onTap: () => context.push(Routes.profit),
+      ),
     );
   }
 }

@@ -2022,6 +2022,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profit => 'Profit';
+
+  @override
+  String profitSub(String month) {
+    return '$month · sales minus costs and expenses';
+  }
+
+  @override
+  String get sales => 'Sales';
+
+  @override
+  String get cogs => 'Cost of goods sold';
+
+  @override
+  String get grossProfit => 'Gross profit';
+
+  @override
+  String get netProfit => 'Net profit';
+
+  @override
+  String get profitByWeek => 'Profit by week';
+
+  @override
+  String weekN(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get mostProfitableItems => 'Most profitable items';
+
+  @override
+  String soldEach(String qty, String amount) {
+    return '$qty sold · $amount each';
+  }
+
+  @override
+  String noItemCost(String amount) {
+    return '$amount of sales have no item cost, so profit may look higher than it is. Add items with a buy price to see the real profit.';
+  }
+
+  @override
+  String get noProfitItems =>
+      'Sell products with a buy price to see which ones earn the most';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get profitThisMonth => 'Profit this month';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

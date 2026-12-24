@@ -568,5 +568,19 @@
   "colPhone": "فون",
   "colWho": "گاہک / سپلائر",
   "weekOf": "{start}–{end}",
-  "profit": "منافع"
+  "profit": "منافع",
+  "profitSub": "{month} · فروخت میں سے لاگت اور خرچے",
+  "sales": "فروخت",
+  "cogs": "بیچے گئے مال کی لاگت",
+  "grossProfit": "مجموعی منافع",
+  "netProfit": "خالص منافع",
+  "profitByWeek": "ہفتہ وار منافع",
+  "weekN": "ہفتہ {n}",
+  "mostProfitableItems": "سب سے زیادہ منافع والی اشیاء",
+  "soldEach": "{qty} بکے · {amount} فی عدد",
+  "noItemCost": "{amount} کی فروخت میں اشیاء کی لاگت نہیں، اس لیے منافع زیادہ لگ سکتا ہے۔ اصل منافع کے لیے خرید قیمت والی اشیاء شامل کریں۔",
+  "noProfitItems": "خرید قیمت والی اشیاء بیچیں تاکہ پتا چلے کون سی زیادہ کماتی ہیں",
+  "previousMonth": "پچھلا مہینہ",
+  "nextMonth": "اگلا مہینہ",
+  "profitThisMonth": "اس مہینے کا منافع"
 }
