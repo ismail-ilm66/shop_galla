@@ -3407,4 +3407,68 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backupIncludePhotosSub => 'ڈرائیو کی زیادہ جگہ لیتا ہے';
+
+  @override
+  String get importTitle => 'گاہک امپورٹ کریں';
+
+  @override
+  String get importFromContactsTitle => 'اپنے کانٹیکٹس سے';
+
+  @override
+  String get importFromContactsSub =>
+      'ایک ایک کر کے چنیں۔ گلہ آپ کی پوری کانٹیکٹ لسٹ نہیں پڑھتا۔';
+
+  @override
+  String get pickAContact => 'کانٹیکٹ چنیں';
+
+  @override
+  String get importFromFileTitle => 'ایکسل یا CSV سے';
+
+  @override
+  String get importFromFileSub =>
+      'کالم: نام، فون، بقایا، قسم (گاہک یا سپلائر)۔ بقایا یعنی آج کتنا باقی ہے؛ ایڈوانس کے لیے − لگائیں۔';
+
+  @override
+  String get chooseFile => 'فائل چنیں';
+
+  @override
+  String get importAddAs => 'بطور شامل کریں';
+
+  @override
+  String importToAdd(int count) {
+    return 'شامل ہوں گے · $count';
+  }
+
+  @override
+  String get importAlreadyIn => 'پہلے سے گلہ میں ہے';
+
+  @override
+  String importAddCount(int count) {
+    return '$count شامل کریں';
+  }
+
+  @override
+  String importDone(int count) {
+    return '$count آپ کے کھاتے میں شامل';
+  }
+
+  @override
+  String importSkippedRows(int count) {
+    return 'بغیر نام کی $count قطاریں چھوڑ دی گئیں';
+  }
+
+  @override
+  String get importBadFile =>
+      'یہ فائل نہیں پڑھی جا سکی۔ اسے .xlsx یا .csv میں محفوظ کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get importNothing => 'اس فائل میں کوئی گاہک نہیں ملا';
+
+  @override
+  String advanceAmount(String amount) {
+    return 'ایڈوانس $amount';
+  }
+
+  @override
+  String get removeRow => 'ہٹائیں';
 }

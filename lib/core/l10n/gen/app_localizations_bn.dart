@@ -3405,4 +3405,68 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get backupIncludePhotosSub => 'Drive-এ বেশি জায়গা লাগে';
+
+  @override
+  String get importTitle => 'গ্রাহক ইমপোর্ট করুন';
+
+  @override
+  String get importFromContactsTitle => 'আপনার কন্টাক্ট থেকে';
+
+  @override
+  String get importFromContactsSub =>
+      'একটি একটি করে বাছুন। গাল্লা আপনার পুরো কন্টাক্ট তালিকা পড়ে না।';
+
+  @override
+  String get pickAContact => 'কন্টাক্ট বাছুন';
+
+  @override
+  String get importFromFileTitle => 'Excel বা CSV থেকে';
+
+  @override
+  String get importFromFileSub =>
+      'কলাম: নাম, ফোন, বাকি, ধরন (গ্রাহক বা সাপ্লায়ার)। বাকি মানে আজ কত পাওনা; অগ্রিমের জন্য − দিন।';
+
+  @override
+  String get chooseFile => 'ফাইল বাছুন';
+
+  @override
+  String get importAddAs => 'যেভাবে যোগ হবে';
+
+  @override
+  String importToAdd(int count) {
+    return 'যোগ হবে · $count';
+  }
+
+  @override
+  String get importAlreadyIn => 'আগে থেকেই গাল্লায় আছে';
+
+  @override
+  String importAddCount(int count) {
+    return '$count যোগ করুন';
+  }
+
+  @override
+  String importDone(int count) {
+    return '$count আপনার খাতায় যোগ হয়েছে';
+  }
+
+  @override
+  String importSkippedRows(int count) {
+    return 'নামহীন $countটি সারি বাদ দেওয়া হয়েছে';
+  }
+
+  @override
+  String get importBadFile =>
+      'ফাইলটি পড়া যায়নি। .xlsx বা .csv হিসেবে সেভ করে আবার চেষ্টা করুন।';
+
+  @override
+  String get importNothing => 'এই ফাইলে কোনো গ্রাহক পাওয়া যায়নি';
+
+  @override
+  String advanceAmount(String amount) {
+    return 'অগ্রিম $amount';
+  }
+
+  @override
+  String get removeRow => 'সরান';
 }

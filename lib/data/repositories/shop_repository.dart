@@ -86,6 +86,7 @@ class ShopRepository {
     int? creditLimit,
     int openingBalance = 0,
     DateTime? openingDate,
+    EntrySource source = EntrySource.manual,
   }) => db.transaction(() async {
     final id = await db
         .into(db.parties)
@@ -107,7 +108,7 @@ class ShopRepository {
           kind: EntryKind.opening,
           amount: openingBalance,
           date: openingDate ?? DateTime.now(),
-          source: EntrySource.manual,
+          source: source,
         ),
       );
     }

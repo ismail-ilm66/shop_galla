@@ -963,5 +963,22 @@
   "connectedAs": "جڑ گیا · {email}",
   "wrongGoogleAccount": "یہ وہ گوگل اکاؤنٹ نہیں جو بیک اپ کے لیے استعمال ہوا۔",
   "backupIncludePhotos": "بل کی تصویریں بھی",
-  "backupIncludePhotosSub": "ڈرائیو کی زیادہ جگہ لیتا ہے"
+  "backupIncludePhotosSub": "ڈرائیو کی زیادہ جگہ لیتا ہے",
+  "importTitle": "گاہک امپورٹ کریں",
+  "importFromContactsTitle": "اپنے کانٹیکٹس سے",
+  "importFromContactsSub": "ایک ایک کر کے چنیں۔ گلہ آپ کی پوری کانٹیکٹ لسٹ نہیں پڑھتا۔",
+  "pickAContact": "کانٹیکٹ چنیں",
+  "importFromFileTitle": "ایکسل یا CSV سے",
+  "importFromFileSub": "کالم: نام، فون، بقایا، قسم (گاہک یا سپلائر)۔ بقایا یعنی آج کتنا باقی ہے؛ ایڈوانس کے لیے − لگائیں۔",
+  "chooseFile": "فائل چنیں",
+  "importAddAs": "بطور شامل کریں",
+  "importToAdd": "شامل ہوں گے · {count}",
+  "importAlreadyIn": "پہلے سے گلہ میں ہے",
+  "importAddCount": "{count} شامل کریں",
+  "importDone": "{count} آپ کے کھاتے میں شامل",
+  "importSkippedRows": "بغیر نام کی {count} قطاریں چھوڑ دی گئیں",
+  "importBadFile": "یہ فائل نہیں پڑھی جا سکی۔ اسے .xlsx یا .csv میں محفوظ کر کے دوبارہ کوشش کریں۔",
+  "importNothing": "اس فائل میں کوئی گاہک نہیں ملا",
+  "advanceAmount": "ایڈوانس {amount}",
+  "removeRow": "ہٹائیں"
 }

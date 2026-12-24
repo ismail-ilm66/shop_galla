@@ -18,6 +18,7 @@ import '../features/entries/presentation/edit_history_screen.dart';
 import '../features/entries/presentation/quick_entry_screen.dart';
 import '../features/entries/presentation/success_screen.dart';
 import '../features/entries/presentation/trash_screen.dart';
+import '../features/import_data/presentation/import_screen.dart';
 import '../features/khata/presentation/khata_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/onboarding/presentation/onboarding_flow.dart';
@@ -337,11 +338,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const BackupScreen(),
       ),
-      // Import arrives with M9.4.
       GoRoute(
         path: Routes.importData,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ComingSoonScreen(),
+        builder: (context, state) => const ImportScreen(),
       ),
       GoRoute(
         path: Routes.partyPath,

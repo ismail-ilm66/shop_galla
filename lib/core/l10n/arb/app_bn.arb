@@ -963,5 +963,22 @@
   "connectedAs": "যুক্ত · {email}",
   "wrongGoogleAccount": "এটি ব্যাকআপের Google অ্যাকাউন্ট নয়।",
   "backupIncludePhotos": "বিলের ছবিও",
-  "backupIncludePhotosSub": "Drive-এ বেশি জায়গা লাগে"
+  "backupIncludePhotosSub": "Drive-এ বেশি জায়গা লাগে",
+  "importTitle": "গ্রাহক ইমপোর্ট করুন",
+  "importFromContactsTitle": "আপনার কন্টাক্ট থেকে",
+  "importFromContactsSub": "একটি একটি করে বাছুন। গাল্লা আপনার পুরো কন্টাক্ট তালিকা পড়ে না।",
+  "pickAContact": "কন্টাক্ট বাছুন",
+  "importFromFileTitle": "Excel বা CSV থেকে",
+  "importFromFileSub": "কলাম: নাম, ফোন, বাকি, ধরন (গ্রাহক বা সাপ্লায়ার)। বাকি মানে আজ কত পাওনা; অগ্রিমের জন্য − দিন।",
+  "chooseFile": "ফাইল বাছুন",
+  "importAddAs": "যেভাবে যোগ হবে",
+  "importToAdd": "যোগ হবে · {count}",
+  "importAlreadyIn": "আগে থেকেই গাল্লায় আছে",
+  "importAddCount": "{count} যোগ করুন",
+  "importDone": "{count} আপনার খাতায় যোগ হয়েছে",
+  "importSkippedRows": "নামহীন {count}টি সারি বাদ দেওয়া হয়েছে",
+  "importBadFile": "ফাইলটি পড়া যায়নি। .xlsx বা .csv হিসেবে সেভ করে আবার চেষ্টা করুন।",
+  "importNothing": "এই ফাইলে কোনো গ্রাহক পাওয়া যায়নি",
+  "advanceAmount": "অগ্রিম {amount}",
+  "removeRow": "সরান"
 }

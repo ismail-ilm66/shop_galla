@@ -963,5 +963,22 @@
   "connectedAs": "जुड़ गया · {email}",
   "wrongGoogleAccount": "यह वह Google खाता नहीं जो बैकअप के लिए इस्तेमाल हुआ।",
   "backupIncludePhotos": "बिल की फ़ोटो भी",
-  "backupIncludePhotosSub": "Drive में ज़्यादा जगह लेता है"
+  "backupIncludePhotosSub": "Drive में ज़्यादा जगह लेता है",
+  "importTitle": "ग्राहक इम्पोर्ट करें",
+  "importFromContactsTitle": "अपने कॉन्टैक्ट से",
+  "importFromContactsSub": "एक-एक करके चुनें। गल्ला आपकी पूरी कॉन्टैक्ट सूची नहीं पढ़ता।",
+  "pickAContact": "कॉन्टैक्ट चुनें",
+  "importFromFileTitle": "Excel या CSV से",
+  "importFromFileSub": "कॉलम: नाम, फ़ोन, बकाया, प्रकार (ग्राहक या सप्लायर)। बकाया यानी आज कितना बाकी है; एडवांस के लिए − लगाएँ।",
+  "chooseFile": "फ़ाइल चुनें",
+  "importAddAs": "इस रूप में जोड़ें",
+  "importToAdd": "जुड़ेंगे · {count}",
+  "importAlreadyIn": "पहले से गल्ला में है",
+  "importAddCount": "{count} जोड़ें",
+  "importDone": "{count} आपके खाते में जुड़े",
+  "importSkippedRows": "बिना नाम की {count} पंक्तियाँ छोड़ दी गईं",
+  "importBadFile": "यह फ़ाइल पढ़ी नहीं जा सकी। इसे .xlsx या .csv में सेव करके फिर कोशिश करें।",
+  "importNothing": "इस फ़ाइल में कोई ग्राहक नहीं मिला",
+  "advanceAmount": "एडवांस {amount}",
+  "removeRow": "हटाएँ"
 }

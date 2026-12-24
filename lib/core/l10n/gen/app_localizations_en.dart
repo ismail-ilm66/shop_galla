@@ -3465,6 +3465,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupIncludePhotosSub => 'Uses more Drive space';
+
+  @override
+  String get importTitle => 'Import customers';
+
+  @override
+  String get importFromContactsTitle => 'From your contacts';
+
+  @override
+  String get importFromContactsSub =>
+      'Pick one at a time. Galla never reads your whole contact list.';
+
+  @override
+  String get pickAContact => 'Pick a contact';
+
+  @override
+  String get importFromFileTitle => 'From Excel or CSV';
+
+  @override
+  String get importFromFileSub =>
+      'Columns: Name, Phone, Balance, Type (customer or supplier). Balance is what\'s due today; use − for an advance.';
+
+  @override
+  String get chooseFile => 'Choose file';
+
+  @override
+  String get importAddAs => 'Add as';
+
+  @override
+  String importToAdd(int count) {
+    return 'TO ADD · $count';
+  }
+
+  @override
+  String get importAlreadyIn => 'Already in Galla';
+
+  @override
+  String importAddCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count',
+      one: 'Add 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count added to your khata',
+      one: '1 added to your khata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importSkippedRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows without a name were skipped',
+      one: '1 row without a name was skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importBadFile =>
+      'Couldn\'t read this file. Save it as .xlsx or .csv and try again.';
+
+  @override
+  String get importNothing => 'No customers found in this file';
+
+  @override
+  String advanceAmount(String amount) {
+    return 'Advance $amount';
+  }
+
+  @override
+  String get removeRow => 'Remove';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

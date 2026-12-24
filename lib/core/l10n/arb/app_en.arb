@@ -2439,5 +2439,57 @@
   },
   "wrongGoogleAccount": "That isn't the Google account used for backup.",
   "backupIncludePhotos": "Include bill photos",
-  "backupIncludePhotosSub": "Uses more Drive space"
+  "backupIncludePhotosSub": "Uses more Drive space",
+  "importTitle": "Import customers",
+  "importFromContactsTitle": "From your contacts",
+  "importFromContactsSub": "Pick one at a time. Galla never reads your whole contact list.",
+  "pickAContact": "Pick a contact",
+  "importFromFileTitle": "From Excel or CSV",
+  "importFromFileSub": "Columns: Name, Phone, Balance, Type (customer or supplier). Balance is what's due today; use − for an advance.",
+  "chooseFile": "Choose file",
+  "importAddAs": "Add as",
+  "importToAdd": "TO ADD · {count}",
+  "@importToAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAlreadyIn": "Already in Galla",
+  "importAddCount": "{count, plural, =1{Add 1} other{Add {count}}}",
+  "@importAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "{count, plural, =1{1 added to your khata} other{{count} added to your khata}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importSkippedRows": "{count, plural, =1{1 row without a name was skipped} other{{count} rows without a name were skipped}}",
+  "@importSkippedRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importBadFile": "Couldn't read this file. Save it as .xlsx or .csv and try again.",
+  "importNothing": "No customers found in this file",
+  "advanceAmount": "Advance {amount}",
+  "@advanceAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "removeRow": "Remove"
 }

@@ -73,6 +73,7 @@ dependencies:
   workmanager: ^0.10.10
   crypto: ^3.0.7
   package_info_plus: ^10.2.2
+  xml: ^6.6.1
 
 dev_dependencies:
   flutter_test:

@@ -5888,6 +5888,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uses more Drive space'**
   String get backupIncludePhotosSub;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import customers'**
+  String get importTitle;
+
+  /// No description provided for @importFromContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From your contacts'**
+  String get importFromContactsTitle;
+
+  /// No description provided for @importFromContactsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one at a time. Galla never reads your whole contact list.'**
+  String get importFromContactsSub;
+
+  /// No description provided for @pickAContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a contact'**
+  String get pickAContact;
+
+  /// No description provided for @importFromFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From Excel or CSV'**
+  String get importFromFileTitle;
+
+  /// No description provided for @importFromFileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns: Name, Phone, Balance, Type (customer or supplier). Balance is what\'s due today; use − for an advance.'**
+  String get importFromFileSub;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get chooseFile;
+
+  /// No description provided for @importAddAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as'**
+  String get importAddAs;
+
+  /// No description provided for @importToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'TO ADD · {count}'**
+  String importToAdd(int count);
+
+  /// No description provided for @importAlreadyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Galla'**
+  String get importAlreadyIn;
+
+  /// No description provided for @importAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1} other{Add {count}}}'**
+  String importAddCount(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 added to your khata} other{{count} added to your khata}}'**
+  String importDone(int count);
+
+  /// No description provided for @importSkippedRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row without a name was skipped} other{{count} rows without a name were skipped}}'**
+  String importSkippedRows(int count);
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read this file. Save it as .xlsx or .csv and try again.'**
+  String get importBadFile;
+
+  /// No description provided for @importNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No customers found in this file'**
+  String get importNothing;
+
+  /// No description provided for @advanceAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance {amount}'**
+  String advanceAmount(String amount);
+
+  /// No description provided for @removeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeRow;
 }
 
 class _AppLocalizationsDelegate
