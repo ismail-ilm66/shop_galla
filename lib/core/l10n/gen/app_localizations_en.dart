@@ -2824,6 +2824,68 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get speakEntrySub => 'Urdu, Hindi or English';
+
+  @override
+  String get listening => 'Listening…';
+
+  @override
+  String get tapMicToSpeak => 'Tap the mic and speak';
+
+  @override
+  String get gallaUnderstood => 'GALLA UNDERSTOOD';
+
+  @override
+  String noteAndDay(String note, String day) {
+    return 'Note: $note · $day';
+  }
+
+  @override
+  String savingInEdit(int seconds) {
+    return 'Saving in $seconds s · tap Edit to change';
+  }
+
+  @override
+  String get youCanAlsoSay => 'You can also say';
+
+  @override
+  String get voiceExampleGot => '“Sana ne 5000 diye” → You got';
+
+  @override
+  String get voiceExampleGave => '“Hamza 650 udhaar” → You gave';
+
+  @override
+  String get voiceExamplePaid => '“Paid Usman Traders 3500” → Supplier payment';
+
+  @override
+  String get saveNow => 'Save now';
+
+  @override
+  String get didntCatch => 'Didn\'t catch that. Tap the mic and say it again.';
+
+  @override
+  String get whoIsIt => 'Who is it?';
+
+  @override
+  String get someoneElse => 'Someone else';
+
+  @override
+  String get sayTheAmount => 'No amount heard. Say it again or tap Edit.';
+
+  @override
+  String get gaveOrGot => 'Which way did the money go?';
+
+  @override
+  String get micDenied => 'Allow the microphone to speak entries.';
+
+  @override
+  String get voiceOnlineNotice =>
+      'Your voice is turned into text by Google. Download offline voice to keep it on your phone.';
+
+  @override
+  String get speak => 'Speak';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

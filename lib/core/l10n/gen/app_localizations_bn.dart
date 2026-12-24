@@ -2778,4 +2778,67 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get speakEntrySub => 'উর্দু, হিন্দি বা ইংরেজি';
+
+  @override
+  String get listening => 'শুনছে…';
+
+  @override
+  String get tapMicToSpeak => 'মাইক চেপে বলুন';
+
+  @override
+  String get gallaUnderstood => 'গাল্লা বুঝেছে';
+
+  @override
+  String noteAndDay(String note, String day) {
+    return 'নোট: $note · $day';
+  }
+
+  @override
+  String savingInEdit(int seconds) {
+    return '$seconds সেকেন্ডে সেভ · বদলাতে Edit চাপুন';
+  }
+
+  @override
+  String get youCanAlsoSay => 'আপনি এটাও বলতে পারেন';
+
+  @override
+  String get voiceExampleGot => '“সানা ৫০০০ দিল” → আপনি পেলেন';
+
+  @override
+  String get voiceExampleGave => '“হামজা ৬৫০ বাকি” → আপনি দিলেন';
+
+  @override
+  String get voiceExamplePaid =>
+      '“উসমান ট্রেডার্সকে ৩৫০০ দিলাম” → সাপ্লায়ারকে পেমেন্ট';
+
+  @override
+  String get saveNow => 'এখনই সেভ করুন';
+
+  @override
+  String get didntCatch => 'বোঝা যায়নি। মাইক চেপে আবার বলুন।';
+
+  @override
+  String get whoIsIt => 'কে?';
+
+  @override
+  String get someoneElse => 'অন্য কেউ';
+
+  @override
+  String get sayTheAmount => 'টাকার অঙ্ক শোনা যায়নি। আবার বলুন বা Edit চাপুন।';
+
+  @override
+  String get gaveOrGot => 'টাকা কোন দিকে গেল?';
+
+  @override
+  String get micDenied => 'বলে এন্ট্রি করতে মাইকের অনুমতি দিন।';
+
+  @override
+  String get voiceOnlineNotice =>
+      'আপনার কণ্ঠ Google লেখায় বদলায়। ফোনেই রাখতে অফলাইন ভয়েস ডাউনলোড করুন।';
+
+  @override
+  String get speak => 'বলুন';
 }

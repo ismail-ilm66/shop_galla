@@ -2038,5 +2038,41 @@
         "type": "int"
       }
     }
-  }
+  },
+  "speakEntrySub": "Urdu, Hindi or English",
+  "listening": "Listening…",
+  "tapMicToSpeak": "Tap the mic and speak",
+  "gallaUnderstood": "GALLA UNDERSTOOD",
+  "noteAndDay": "Note: {note} · {day}",
+  "@noteAndDay": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "savingInEdit": "Saving in {seconds} s · tap Edit to change",
+  "@savingInEdit": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "youCanAlsoSay": "You can also say",
+  "voiceExampleGot": "“Sana ne 5000 diye” → You got",
+  "voiceExampleGave": "“Hamza 650 udhaar” → You gave",
+  "voiceExamplePaid": "“Paid Usman Traders 3500” → Supplier payment",
+  "saveNow": "Save now",
+  "didntCatch": "Didn't catch that. Tap the mic and say it again.",
+  "whoIsIt": "Who is it?",
+  "someoneElse": "Someone else",
+  "sayTheAmount": "No amount heard. Say it again or tap Edit.",
+  "gaveOrGot": "Which way did the money go?",
+  "micDenied": "Allow the microphone to speak entries.",
+  "voiceOnlineNotice": "Your voice is turned into text by Google. Download offline voice to keep it on your phone.",
+  "speak": "Speak"
 }

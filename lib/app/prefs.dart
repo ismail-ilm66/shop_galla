@@ -31,6 +31,14 @@ abstract final class PrefKeys {
 
   /// Day the "Check expiry" to-do was marked done.
   static const expirySeen = 'expirySeen';
+
+  /// Voice: language (auto / ur / hi / en), mic style ('tap' or hold),
+  /// price check (on unless 'false'), and the one-time notice that the
+  /// phone's recognizer works online.
+  static const voiceLang = 'voiceLang';
+  static const voiceMic = 'voiceMic';
+  static const voicePriceCheck = 'voicePriceCheck';
+  static const voiceOnlineNotice = 'voiceOnlineNotice';
 }
 
 /// Typed, synchronous view of the settings table.

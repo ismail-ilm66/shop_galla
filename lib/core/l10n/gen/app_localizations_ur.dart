@@ -2778,4 +2778,67 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get speakEntrySub => 'اردو، ہندی یا انگریزی';
+
+  @override
+  String get listening => 'سن رہا ہے…';
+
+  @override
+  String get tapMicToSpeak => 'مائیک دبا کر بولیں';
+
+  @override
+  String get gallaUnderstood => 'گلہ نے سمجھا';
+
+  @override
+  String noteAndDay(String note, String day) {
+    return 'نوٹ: $note · $day';
+  }
+
+  @override
+  String savingInEdit(int seconds) {
+    return '$seconds سیکنڈ میں محفوظ · بدلنے کے لیے Edit دبائیں';
+  }
+
+  @override
+  String get youCanAlsoSay => 'آپ یہ بھی کہہ سکتے ہیں';
+
+  @override
+  String get voiceExampleGot => '“ثنا نے 5000 دیے” ← آپ کو ملے';
+
+  @override
+  String get voiceExampleGave => '“حمزہ 650 ادھار” ← آپ نے دیے';
+
+  @override
+  String get voiceExamplePaid =>
+      '“عثمان ٹریڈرز کو 3500 دیے” ← سپلائر کو ادائیگی';
+
+  @override
+  String get saveNow => 'ابھی محفوظ کریں';
+
+  @override
+  String get didntCatch => 'سمجھ نہیں آیا۔ مائیک دبا کر دوبارہ بولیں۔';
+
+  @override
+  String get whoIsIt => 'کون ہے؟';
+
+  @override
+  String get someoneElse => 'کوئی اور';
+
+  @override
+  String get sayTheAmount => 'رقم سنائی نہیں دی۔ دوبارہ بولیں یا Edit دبائیں۔';
+
+  @override
+  String get gaveOrGot => 'پیسے کس طرف گئے؟';
+
+  @override
+  String get micDenied => 'بول کر اندراج کے لیے مائیک کی اجازت دیں۔';
+
+  @override
+  String get voiceOnlineNotice =>
+      'آپ کی آواز کو Google متن میں بدلتا ہے۔ اسے فون پر ہی رکھنے کے لیے آف لائن آواز ڈاؤن لوڈ کریں۔';
+
+  @override
+  String get speak => 'بولیں';
 }

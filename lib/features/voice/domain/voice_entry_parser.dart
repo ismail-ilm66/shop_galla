@@ -68,6 +68,12 @@ VoiceEntry parseVoiceEntry(String heard) {
     verb = VoiceVerb.give;
   }
 
+  // "Sana ne 5000 diye": the party did it, so the money came to us.
+  final byThem = words.any(const {'ne', 'نے', 'ने'}.contains);
+  if (byThem && !words.any(_back.contains) && verb != null) {
+    verb = verb == VoiceVerb.give ? VoiceVerb.take : VoiceVerb.give;
+  }
+
   final amountAt = toks.indexWhere((t) => t is SpeechNum);
   final amount = amountAt < 0
       ? null

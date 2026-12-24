@@ -31,6 +31,7 @@ import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
 import '../features/products/application/label_fill.dart';
 import '../features/scan/presentation/bill_review_screen.dart';
+import '../features/voice/presentation/voice_entry_screen.dart';
 import '../features/scan/presentation/scan_product_screen.dart';
 import '../features/scan/presentation/bills_to_complete_screen.dart';
 import '../features/scan/presentation/complete_bill_screen.dart';
@@ -271,12 +272,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             ProductEditScreen(id: int.parse(state.pathParameters['id']!)),
       ),
-      for (final path in [Routes.voiceEntryPath])
-        GoRoute(
-          path: path,
-          parentNavigatorKey: rootNavigatorKey,
-          builder: (context, state) => const ComingSoonScreen(),
-        ),
+      GoRoute(
+        path: Routes.voiceEntryPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const VoiceEntryScreen(),
+      ),
       GoRoute(
         path: Routes.partyPath,
         parentNavigatorKey: rootNavigatorKey,
@@ -387,6 +387,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => AddEntryScreen(
           partyId: int.parse(state.pathParameters['id']!),
           kind: EntryKind.values.byName(state.pathParameters['kind']!),
+          prefill: state.extra as EntryPrefill?,
         ),
       ),
       GoRoute(

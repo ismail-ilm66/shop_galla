@@ -34,13 +34,30 @@ import '../../scan/presentation/scan_pill.dart';
 /// Add entry (detailed, brief §7.1 #3): amount with + − × =, items/note,
 /// date, scan bill, due date (udhaar) or "Paid via" (payments), and the
 /// Over-limit warning before saving udhaar past the limit.
+/// What a spoken entry already said (Voice entry → Edit).
+class EntryPrefill {
+  const EntryPrefill({this.amount, this.note, this.voiceText});
+
+  final int? amount;
+  final String? note;
+
+  /// What was heard; the entry is then saved as a voice entry.
+  final String? voiceText;
+}
+
 class AddEntryScreen extends ConsumerStatefulWidget {
-  const AddEntryScreen({super.key, required this.partyId, required this.kind});
+  const AddEntryScreen({
+    super.key,
+    required this.partyId,
+    required this.kind,
+    this.prefill,
+  });
 
   final int partyId;
 
   /// gave / got (customer) or bought / paid (supplier).
   final EntryKind kind;
+  final EntryPrefill? prefill;
 
   @override
   ConsumerState<AddEntryScreen> createState() => _AddEntryScreenState();
@@ -68,6 +85,13 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
   void initState() {
     super.initState();
     _photos = ref.read(photoStoreProvider);
+    final fill = widget.prefill;
+    if (fill != null) {
+      if (fill.amount case final a? when a > 0) {
+        _calc = CalcBuffer.fromMinor(a);
+      }
+      _note.text = fill.note ?? '';
+    }
     _note.addListener(() => setState(() {}));
     _noteFocus.addListener(() => setState(() {}));
   }
@@ -203,7 +227,10 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
               accountId: accountId,
               photoPath: _photo?.photo,
               thumbPath: _photo?.thumb,
-              source: EntrySource.manual,
+              source: widget.prefill?.voiceText != null
+                  ? EntrySource.voice
+                  : EntrySource.manual,
+              voiceText: widget.prefill?.voiceText,
             ),
           );
       _photo = null;

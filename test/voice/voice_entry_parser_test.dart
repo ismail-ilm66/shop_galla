@@ -16,6 +16,16 @@ void main() {
     ));
   });
 
+  test('the design examples: ne flips who gave', () {
+    expect(say('Sana ne 5000 diye'), ('Sana', 500000, VoiceVerb.take, null));
+    expect(say('Hamza 650 udhaar'), ('Hamza', 65000, VoiceVerb.give, null));
+    expect(
+      say('Imran ne 1200 ka saman liya').$3,
+      VoiceVerb.give,
+      reason: 'Imran took goods on credit',
+    );
+  });
+
   test('got, number words, udhaar, wapas', () {
     expect(say('Ali se 500 mile'), ('Ali', 50000, VoiceVerb.take, null));
     expect(say('Imran Butt ko dhai hazaar udhaar'), (

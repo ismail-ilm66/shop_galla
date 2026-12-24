@@ -4808,6 +4808,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item expiring within 30 days} other{{count} items expiring within 30 days}}'**
   String expiringSoon(int count);
+
+  /// No description provided for @speakEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu, Hindi or English'**
+  String get speakEntrySub;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get listening;
+
+  /// No description provided for @tapMicToSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and speak'**
+  String get tapMicToSpeak;
+
+  /// No description provided for @gallaUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'GALLA UNDERSTOOD'**
+  String get gallaUnderstood;
+
+  /// No description provided for @noteAndDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note} · {day}'**
+  String noteAndDay(String note, String day);
+
+  /// No description provided for @savingInEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving in {seconds} s · tap Edit to change'**
+  String savingInEdit(int seconds);
+
+  /// No description provided for @youCanAlsoSay.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also say'**
+  String get youCanAlsoSay;
+
+  /// No description provided for @voiceExampleGot.
+  ///
+  /// In en, this message translates to:
+  /// **'“Sana ne 5000 diye” → You got'**
+  String get voiceExampleGot;
+
+  /// No description provided for @voiceExampleGave.
+  ///
+  /// In en, this message translates to:
+  /// **'“Hamza 650 udhaar” → You gave'**
+  String get voiceExampleGave;
+
+  /// No description provided for @voiceExamplePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'“Paid Usman Traders 3500” → Supplier payment'**
+  String get voiceExamplePaid;
+
+  /// No description provided for @saveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Save now'**
+  String get saveNow;
+
+  /// No description provided for @didntCatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t catch that. Tap the mic and say it again.'**
+  String get didntCatch;
+
+  /// No description provided for @whoIsIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it?'**
+  String get whoIsIt;
+
+  /// No description provided for @someoneElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get someoneElse;
+
+  /// No description provided for @sayTheAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'No amount heard. Say it again or tap Edit.'**
+  String get sayTheAmount;
+
+  /// No description provided for @gaveOrGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Which way did the money go?'**
+  String get gaveOrGot;
+
+  /// No description provided for @micDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the microphone to speak entries.'**
+  String get micDenied;
+
+  /// No description provided for @voiceOnlineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice is turned into text by Google. Download offline voice to keep it on your phone.'**
+  String get voiceOnlineNotice;
+
+  /// No description provided for @speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get speak;
 }
 
 class _AppLocalizationsDelegate
