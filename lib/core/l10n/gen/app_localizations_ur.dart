@@ -1895,4 +1895,85 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notifChannelDesc => 'وصولی، بل اور کام';
+
+  @override
+  String get reportPdfExcel => 'PDF / Excel';
+
+  @override
+  String get rangeWeek => 'اس ہفتے';
+
+  @override
+  String get rangeMonth => 'مہینہ';
+
+  @override
+  String get creditVsCollected => 'دیا گیا ادھار بمقابلہ وصولی';
+
+  @override
+  String legendGave(String amount) {
+    return 'دیا $amount';
+  }
+
+  @override
+  String legendGot(String amount) {
+    return 'لیا $amount';
+  }
+
+  @override
+  String get duesByAge => 'بقایا کی عمر';
+
+  @override
+  String get age0to30 => '0–30 دن';
+
+  @override
+  String get age31to60 => '31–60 دن';
+
+  @override
+  String get age60plus => '60+ دن';
+
+  @override
+  String get highestDues => 'سب سے زیادہ بقایا';
+
+  @override
+  String get noDues => 'ابھی کسی پر بقایا نہیں';
+
+  @override
+  String get exportReport => 'رپورٹ بھیجیں';
+
+  @override
+  String get exportPdfSub => 'خلاصہ، بقایا کی عمر اور سب بقایا دار';
+
+  @override
+  String get excel => 'Excel';
+
+  @override
+  String get exportExcelSub => 'اندراج اور بیلنس، Excel یا Sheets میں کھولیں';
+
+  @override
+  String get reportTitle => 'رپورٹ';
+
+  @override
+  String get everyoneWhoOwes => 'سب بقایا دار';
+
+  @override
+  String get sheetEntries => 'اندراج';
+
+  @override
+  String get sheetBalances => 'بیلنس';
+
+  @override
+  String get colType => 'قسم';
+
+  @override
+  String get colPhone => 'فون';
+
+  @override
+  String get colWho => 'گاہک / سپلائر';
+
+  @override
+  String weekOf(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get profit => 'منافع';
 }

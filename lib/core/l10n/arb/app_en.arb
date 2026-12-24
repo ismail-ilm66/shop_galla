@@ -1356,5 +1356,54 @@
     }
   },
   "notifChannel": "Reminders",
-  "notifChannelDesc": "Money to collect, bills to pay and to-dos"
+  "notifChannelDesc": "Money to collect, bills to pay and to-dos",
+  "reportPdfExcel": "PDF / Excel",
+  "rangeWeek": "This week",
+  "rangeMonth": "Month",
+  "creditVsCollected": "Credit given vs collected",
+  "legendGave": "Gave {amount}",
+  "@legendGave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "legendGot": "Got {amount}",
+  "@legendGot": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "duesByAge": "Dues by age",
+  "age0to30": "0–30 days",
+  "age31to60": "31–60 days",
+  "age60plus": "60+ days",
+  "highestDues": "Highest dues",
+  "noDues": "No one owes you right now",
+  "exportReport": "Export report",
+  "exportPdfSub": "Summary, dues by age and everyone who owes",
+  "excel": "Excel",
+  "exportExcelSub": "Entries and balances, to open in Excel or Sheets",
+  "reportTitle": "Report",
+  "everyoneWhoOwes": "Everyone who owes",
+  "sheetEntries": "Entries",
+  "sheetBalances": "Balances",
+  "colType": "Type",
+  "colPhone": "Phone",
+  "colWho": "Customer / supplier",
+  "weekOf": "{start}–{end}",
+  "@weekOf": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "profit": "Profit"
 }

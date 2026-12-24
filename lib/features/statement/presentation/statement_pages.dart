@@ -4,6 +4,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/money_format.dart';
+import '../../../core/share/a4_pages.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_fonts.dart';
 import '../../../data/db/app_database.dart';
@@ -32,8 +33,6 @@ class StatementPages {
   final AppLocalizations l10n;
   final MoneyFormat fmt;
 
-  static const _margin = EdgeInsets.fromLTRB(32, 30, 32, 22);
-  static const _footer = 18.0;
   static const _rowH = 20.0;
   static const _headH = 22.0;
   static const _editH = 28.0;
@@ -48,7 +47,7 @@ class StatementPages {
   int get count => _pages.length;
 
   /// Page [i] (0-based), to be shown at [a4] logical size.
-  Widget page(int i) => _Page(
+  Widget page(int i) => A4Page(
     rtl: _rtl,
     footer: l10n.pageOf(i + 1, _pages.length),
     style: _t(8, color: AppColors.muted),
@@ -60,65 +59,28 @@ class StatementPages {
   // ---- layout ----
 
   List<List<Widget>> _paginate() {
-    const avail = 841.89 - 30 - 22 - _footer - 6;
-    final pages = <List<Widget>>[];
-    var cur = <Widget>[];
-    var used = 0.0;
-    var inTable = false;
-
-    void newPage() {
-      pages.add(cur);
-      cur = <Widget>[];
-      used = 0;
-    }
-
-    void add(double h, Widget w, {bool row = false}) {
-      if (used + h > avail && cur.isNotEmpty) {
-        newPage();
-        if (row && inTable) {
-          cur.add(_tableHead());
-          used += _headH;
-        }
-      }
-      cur.add(SizedBox(height: h, child: w));
-      used += h;
-    }
-
-    add(data.party.phone == null ? 96 : 108, _header());
-    add(70, _summary());
-    inTable = true;
-    add(_headH, _tableHead());
-    if (data.lines.isEmpty) {
-      add(
-        40,
-        Center(
-          child: Text(
-            l10n.noEntriesInRange,
-            style: _t(10, color: AppColors.muted),
+    final blocks = <A4Block>[
+      A4Block(data.party.phone == null ? 96 : 108, _header()),
+      A4Block(70, _summary()),
+      A4Block(_headH, _tableHead()),
+      if (data.lines.isEmpty)
+        A4Block(
+          40,
+          Center(
+            child: Text(
+              l10n.noEntriesInRange,
+              style: _t(10, color: AppColors.muted),
+            ),
           ),
         ),
-      );
-    }
-    for (final l in data.lines) {
-      add(_rowH, _row(l), row: true);
-    }
-    inTable = false;
-    final note = _note();
-    if (note != null) add(48, note);
-    if (data.photos.isNotEmpty) {
-      add(_titleH + _photoH, _photo(data.photos.first, title: true));
-      for (final p in data.photos.skip(1)) {
-        add(_photoH, _photo(p));
-      }
-    }
-    if (data.edits.isNotEmpty) {
-      add(_titleH + _editH, _edit(data.edits.first, title: true));
-      for (final e in data.edits.skip(1)) {
-        add(_editH, _edit(e));
-      }
-    }
-    pages.add(cur);
-    return pages;
+      for (final l in data.lines) A4Block(_rowH, _row(l), repeatsHeader: true),
+      if (_note() case final note?) A4Block(48, note),
+      for (final (i, p) in data.photos.indexed)
+        A4Block(i == 0 ? _titleH + _photoH : _photoH, _photo(p, title: i == 0)),
+      for (final (i, e) in data.edits.indexed)
+        A4Block(i == 0 ? _titleH + _editH : _editH, _edit(e, title: i == 0)),
+    ];
+    return paginateA4(blocks, header: A4Block(_headH, _tableHead()));
   }
 
   // ---- blocks ----
@@ -417,45 +379,4 @@ class StatementPages {
     decoration: TextDecoration.none,
     height: 1.3,
   );
-}
-
-class _Page extends StatelessWidget {
-  const _Page({
-    required this.rtl,
-    required this.footer,
-    required this.style,
-    required this.children,
-  });
-
-  final bool rtl;
-  final String footer;
-  final TextStyle style;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: DefaultTextStyle(
-        style: style,
-        child: ColoredBox(
-          color: Colors.white,
-          child: Padding(
-            padding: StatementPages._margin,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ...children,
-                const Spacer(),
-                SizedBox(
-                  height: StatementPages._footer,
-                  child: Center(child: Text(footer, style: style)),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

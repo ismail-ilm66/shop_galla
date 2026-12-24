@@ -115,6 +115,7 @@ class PillButton extends StatelessWidget {
     this.icon,
     this.onPressed,
     this.highlighted = false,
+    this.selected = false,
     this.height = 36,
   });
 
@@ -122,15 +123,27 @@ class PillButton extends StatelessWidget {
   final IconData? icon;
   final VoidCallback? onPressed;
   final bool highlighted;
+
+  /// The chosen one of a row of filters: indigo fill, white text.
+  final bool selected;
   final double height;
 
   @override
   Widget build(BuildContext context) {
+    final fg = selected ? Colors.white : AppColors.ink;
     return Material(
-      color: highlighted ? AppColors.saffronTint : Colors.white,
+      color: selected
+          ? AppColors.indigo
+          : highlighted
+          ? AppColors.saffronTint
+          : Colors.white,
       shape: StadiumBorder(
         side: BorderSide(
-          color: highlighted ? AppColors.saffron : AppColors.fieldBorder,
+          color: selected
+              ? AppColors.indigo
+              : highlighted
+              ? AppColors.saffron
+              : AppColors.fieldBorder,
         ),
       ),
       child: InkWell(
@@ -144,7 +157,7 @@ class PillButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 17, color: AppColors.ink),
+                  Icon(icon, size: 17, color: fg),
                   const SizedBox(width: 6),
                 ],
                 Flexible(
@@ -152,9 +165,10 @@ class PillButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
+                      color: fg,
                     ),
                   ),
                 ),

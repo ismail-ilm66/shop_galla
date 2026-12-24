@@ -1895,4 +1895,85 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notifChannelDesc => 'আদায়, বিল ও করণীয়';
+
+  @override
+  String get reportPdfExcel => 'PDF / Excel';
+
+  @override
+  String get rangeWeek => 'এই সপ্তাহ';
+
+  @override
+  String get rangeMonth => 'মাস';
+
+  @override
+  String get creditVsCollected => 'দেওয়া বাকি বনাম আদায়';
+
+  @override
+  String legendGave(String amount) {
+    return 'দিলেন $amount';
+  }
+
+  @override
+  String legendGot(String amount) {
+    return 'পেলেন $amount';
+  }
+
+  @override
+  String get duesByAge => 'বাকির বয়স';
+
+  @override
+  String get age0to30 => '০–৩০ দিন';
+
+  @override
+  String get age31to60 => '৩১–৬০ দিন';
+
+  @override
+  String get age60plus => '৬০+ দিন';
+
+  @override
+  String get highestDues => 'সবচেয়ে বেশি বাকি';
+
+  @override
+  String get noDues => 'এখন কারও কাছে বাকি নেই';
+
+  @override
+  String get exportReport => 'রিপোর্ট পাঠান';
+
+  @override
+  String get exportPdfSub => 'সারাংশ, বাকির বয়স ও সব বাকিদার';
+
+  @override
+  String get excel => 'Excel';
+
+  @override
+  String get exportExcelSub => 'এন্ট্রি ও ব্যালেন্স, Excel বা Sheets-এ খুলুন';
+
+  @override
+  String get reportTitle => 'রিপোর্ট';
+
+  @override
+  String get everyoneWhoOwes => 'সব বাকিদার';
+
+  @override
+  String get sheetEntries => 'এন্ট্রি';
+
+  @override
+  String get sheetBalances => 'ব্যালেন্স';
+
+  @override
+  String get colType => 'ধরন';
+
+  @override
+  String get colPhone => 'ফোন';
+
+  @override
+  String get colWho => 'কাস্টমার / সাপ্লায়ার';
+
+  @override
+  String weekOf(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get profit => 'লাভ';
 }

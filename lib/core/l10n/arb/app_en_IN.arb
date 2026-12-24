@@ -24,5 +24,6 @@
   "writtenInLedger": "{amount} written in {name}'s khata",
   "creditCaps": "UDHAAR",
   "slipCreditEntry": "UDHAAR ENTRY",
-  "reminderGreeting": "Namaste {name} ji,"
+  "reminderGreeting": "Namaste {name} ji,",
+  "creditVsCollected": "Udhaar given vs collected"
 }

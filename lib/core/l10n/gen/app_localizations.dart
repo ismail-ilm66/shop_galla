@@ -3368,6 +3368,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money to collect, bills to pay and to-dos'**
   String get notifChannelDesc;
+
+  /// No description provided for @reportPdfExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF / Excel'**
+  String get reportPdfExcel;
+
+  /// No description provided for @rangeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rangeWeek;
+
+  /// No description provided for @rangeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get rangeMonth;
+
+  /// No description provided for @creditVsCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit given vs collected'**
+  String get creditVsCollected;
+
+  /// No description provided for @legendGave.
+  ///
+  /// In en, this message translates to:
+  /// **'Gave {amount}'**
+  String legendGave(String amount);
+
+  /// No description provided for @legendGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Got {amount}'**
+  String legendGot(String amount);
+
+  /// No description provided for @duesByAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Dues by age'**
+  String get duesByAge;
+
+  /// No description provided for @age0to30.
+  ///
+  /// In en, this message translates to:
+  /// **'0–30 days'**
+  String get age0to30;
+
+  /// No description provided for @age31to60.
+  ///
+  /// In en, this message translates to:
+  /// **'31–60 days'**
+  String get age31to60;
+
+  /// No description provided for @age60plus.
+  ///
+  /// In en, this message translates to:
+  /// **'60+ days'**
+  String get age60plus;
+
+  /// No description provided for @highestDues.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest dues'**
+  String get highestDues;
+
+  /// No description provided for @noDues.
+  ///
+  /// In en, this message translates to:
+  /// **'No one owes you right now'**
+  String get noDues;
+
+  /// No description provided for @exportReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get exportReport;
+
+  /// No description provided for @exportPdfSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary, dues by age and everyone who owes'**
+  String get exportPdfSub;
+
+  /// No description provided for @excel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get excel;
+
+  /// No description provided for @exportExcelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries and balances, to open in Excel or Sheets'**
+  String get exportExcelSub;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportTitle;
+
+  /// No description provided for @everyoneWhoOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who owes'**
+  String get everyoneWhoOwes;
+
+  /// No description provided for @sheetEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get sheetEntries;
+
+  /// No description provided for @sheetBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get sheetBalances;
+
+  /// No description provided for @colType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get colType;
+
+  /// No description provided for @colPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get colPhone;
+
+  /// No description provided for @colWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer / supplier'**
+  String get colWho;
+
+  /// No description provided for @weekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}–{end}'**
+  String weekOf(String start, String end);
+
+  /// No description provided for @profit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit'**
+  String get profit;
 }
 
 class _AppLocalizationsDelegate

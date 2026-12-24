@@ -1940,6 +1940,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifChannelDesc => 'Money to collect, bills to pay and to-dos';
+
+  @override
+  String get reportPdfExcel => 'PDF / Excel';
+
+  @override
+  String get rangeWeek => 'This week';
+
+  @override
+  String get rangeMonth => 'Month';
+
+  @override
+  String get creditVsCollected => 'Credit given vs collected';
+
+  @override
+  String legendGave(String amount) {
+    return 'Gave $amount';
+  }
+
+  @override
+  String legendGot(String amount) {
+    return 'Got $amount';
+  }
+
+  @override
+  String get duesByAge => 'Dues by age';
+
+  @override
+  String get age0to30 => '0–30 days';
+
+  @override
+  String get age31to60 => '31–60 days';
+
+  @override
+  String get age60plus => '60+ days';
+
+  @override
+  String get highestDues => 'Highest dues';
+
+  @override
+  String get noDues => 'No one owes you right now';
+
+  @override
+  String get exportReport => 'Export report';
+
+  @override
+  String get exportPdfSub => 'Summary, dues by age and everyone who owes';
+
+  @override
+  String get excel => 'Excel';
+
+  @override
+  String get exportExcelSub =>
+      'Entries and balances, to open in Excel or Sheets';
+
+  @override
+  String get reportTitle => 'Report';
+
+  @override
+  String get everyoneWhoOwes => 'Everyone who owes';
+
+  @override
+  String get sheetEntries => 'Entries';
+
+  @override
+  String get sheetBalances => 'Balances';
+
+  @override
+  String get colType => 'Type';
+
+  @override
+  String get colPhone => 'Phone';
+
+  @override
+  String get colWho => 'Customer / supplier';
+
+  @override
+  String weekOf(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get profit => 'Profit';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -2031,6 +2113,9 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
   String reminderGreeting(String name) {
     return 'Assalamu Alaikum $name bhai,';
   }
+
+  @override
+  String get creditVsCollected => 'Udhaar given vs collected';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -2122,6 +2207,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String reminderGreeting(String name) {
     return 'Namaste $name ji,';
   }
+
+  @override
+  String get creditVsCollected => 'Udhaar given vs collected';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -2213,4 +2301,7 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
   String reminderGreeting(String name) {
     return 'Assalam o Alaikum $name bhai,';
   }
+
+  @override
+  String get creditVsCollected => 'Udhaar given vs collected';
 }

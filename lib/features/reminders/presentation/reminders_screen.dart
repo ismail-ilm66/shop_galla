@@ -150,7 +150,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                       child: PillButton(
                         key: ValueKey('reminderFilter$i'),
                         label: label,
-                        highlighted: _filter == type,
+                        selected: _filter == type,
                         onPressed: () => setState(() => _filter = type),
                       ),
                     ),

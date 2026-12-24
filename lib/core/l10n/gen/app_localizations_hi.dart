@@ -1896,4 +1896,85 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifChannelDesc => 'वसूली, बिल और काम';
+
+  @override
+  String get reportPdfExcel => 'PDF / Excel';
+
+  @override
+  String get rangeWeek => 'इस हफ़्ते';
+
+  @override
+  String get rangeMonth => 'महीना';
+
+  @override
+  String get creditVsCollected => 'दिया गया उधार बनाम वसूली';
+
+  @override
+  String legendGave(String amount) {
+    return 'दिया $amount';
+  }
+
+  @override
+  String legendGot(String amount) {
+    return 'लिया $amount';
+  }
+
+  @override
+  String get duesByAge => 'बकाया की उम्र';
+
+  @override
+  String get age0to30 => '0–30 दिन';
+
+  @override
+  String get age31to60 => '31–60 दिन';
+
+  @override
+  String get age60plus => '60+ दिन';
+
+  @override
+  String get highestDues => 'सबसे ज़्यादा बकाया';
+
+  @override
+  String get noDues => 'अभी किसी पर बकाया नहीं';
+
+  @override
+  String get exportReport => 'रिपोर्ट भेजें';
+
+  @override
+  String get exportPdfSub => 'सारांश, बकाया की उम्र और सभी बकायादार';
+
+  @override
+  String get excel => 'Excel';
+
+  @override
+  String get exportExcelSub => 'एंट्री और बैलेंस, Excel या Sheets में खोलें';
+
+  @override
+  String get reportTitle => 'रिपोर्ट';
+
+  @override
+  String get everyoneWhoOwes => 'सभी बकायादार';
+
+  @override
+  String get sheetEntries => 'एंट्री';
+
+  @override
+  String get sheetBalances => 'बैलेंस';
+
+  @override
+  String get colType => 'प्रकार';
+
+  @override
+  String get colPhone => 'फ़ोन';
+
+  @override
+  String get colWho => 'ग्राहक / सप्लायर';
+
+  @override
+  String weekOf(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get profit => 'मुनाफ़ा';
 }
