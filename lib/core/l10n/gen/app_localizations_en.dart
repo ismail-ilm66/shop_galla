@@ -2675,6 +2675,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String billTotalStays(String amount) {
     return 'Items don\'t match? The bill total stays $amount.';
   }
+
+  @override
+  String get checkBillDetails => 'Check bill details';
+
+  @override
+  String get readFromPhoto => 'Read from photo · tap any field to fix';
+
+  @override
+  String get readingBill => 'Reading the bill…';
+
+  @override
+  String get newSupplierWillSave => 'New supplier · will be saved to your list';
+
+  @override
+  String get newCustomerWillSave => 'New customer · will be saved to your list';
+
+  @override
+  String invoiceNo(String no) {
+    return 'Invoice # $no';
+  }
+
+  @override
+  String get netValueCaps => 'NET VALUE';
+
+  @override
+  String qtyTimesRate(String qty, String rate) {
+    return '$qty × $rate';
+  }
+
+  @override
+  String get itemsMatch => 'items match';
+
+  @override
+  String itemsComeTo(String amount) {
+    return 'items come to $amount';
+  }
+
+  @override
+  String get handwrittenCheck => 'handwritten, please check';
+
+  @override
+  String addToNamesKhata(String name) {
+    return 'Add to $name\'s khata';
+  }
+
+  @override
+  String get payByReminderSet => 'Pay-by date from the bill · reminder set';
+
+  @override
+  String productsAddedRates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products added to your list with their rates',
+      one: '1 product added to your list with its rate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skippedBuyer(String name) {
+    return 'Skipped \"Sale To: $name\" (your own shop)';
+  }
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String saveAmount(String amount) {
+    return 'Save $amount';
+  }
+
+  @override
+  String get changeItem => 'Change item';
+
+  @override
+  String get itemName => 'Item name';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

@@ -2629,4 +2629,81 @@ class AppLocalizationsUr extends AppLocalizations {
   String billTotalStays(String amount) {
     return 'اشیاء میل نہیں کھاتیں؟ بل کی کل رقم $amount ہی رہے گی۔';
   }
+
+  @override
+  String get checkBillDetails => 'بل کی تفصیل دیکھیں';
+
+  @override
+  String get readFromPhoto => 'تصویر سے پڑھا · درست کرنے کے لیے ٹیپ کریں';
+
+  @override
+  String get readingBill => 'بل پڑھا جا رہا ہے…';
+
+  @override
+  String get newSupplierWillSave => 'نیا سپلائر · آپ کی فہرست میں محفوظ ہوگا';
+
+  @override
+  String get newCustomerWillSave => 'نیا گاہک · آپ کی فہرست میں محفوظ ہوگا';
+
+  @override
+  String invoiceNo(String no) {
+    return 'انوائس # $no';
+  }
+
+  @override
+  String get netValueCaps => 'کل قیمت';
+
+  @override
+  String qtyTimesRate(String qty, String rate) {
+    return '$qty × $rate';
+  }
+
+  @override
+  String get itemsMatch => 'اشیاء میل کھاتی ہیں';
+
+  @override
+  String itemsComeTo(String amount) {
+    return 'اشیاء $amount بنتی ہیں';
+  }
+
+  @override
+  String get handwrittenCheck => 'ہاتھ سے لکھا، براہِ کرم دیکھ لیں';
+
+  @override
+  String addToNamesKhata(String name) {
+    return '$name کے کھاتے میں ڈالیں';
+  }
+
+  @override
+  String get payByReminderSet => 'ادائیگی کی تاریخ بل سے · یاد دہانی لگ گئی';
+
+  @override
+  String productsAddedRates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اشیاء قیمتوں سمیت آپ کی فہرست میں شامل',
+      one: '1 شے قیمت سمیت آپ کی فہرست میں شامل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skippedBuyer(String name) {
+    return '\"Sale To: $name\" چھوڑ دیا (آپ کی اپنی دکان)';
+  }
+
+  @override
+  String get retake => 'دوبارہ لیں';
+
+  @override
+  String saveAmount(String amount) {
+    return '$amount محفوظ کریں';
+  }
+
+  @override
+  String get changeItem => 'شے بدلیں';
+
+  @override
+  String get itemName => 'شے کا نام';
 }

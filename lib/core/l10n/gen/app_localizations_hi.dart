@@ -2629,4 +2629,81 @@ class AppLocalizationsHi extends AppLocalizations {
   String billTotalStays(String amount) {
     return 'सामान मेल नहीं खाते? बिल की कुल रक़म $amount ही रहेगी।';
   }
+
+  @override
+  String get checkBillDetails => 'बिल की जानकारी जाँचें';
+
+  @override
+  String get readFromPhoto => 'फ़ोटो से पढ़ा · ठीक करने के लिए टैप करें';
+
+  @override
+  String get readingBill => 'बिल पढ़ा जा रहा है…';
+
+  @override
+  String get newSupplierWillSave => 'नया सप्लायर · आपकी सूची में सेव होगा';
+
+  @override
+  String get newCustomerWillSave => 'नया ग्राहक · आपकी सूची में सेव होगा';
+
+  @override
+  String invoiceNo(String no) {
+    return 'इनवॉइस # $no';
+  }
+
+  @override
+  String get netValueCaps => 'कुल क़ीमत';
+
+  @override
+  String qtyTimesRate(String qty, String rate) {
+    return '$qty × $rate';
+  }
+
+  @override
+  String get itemsMatch => 'सामान मेल खाते हैं';
+
+  @override
+  String itemsComeTo(String amount) {
+    return 'सामान $amount बनते हैं';
+  }
+
+  @override
+  String get handwrittenCheck => 'हाथ से लिखा, कृपया जाँचें';
+
+  @override
+  String addToNamesKhata(String name) {
+    return '$name के खाते में डालें';
+  }
+
+  @override
+  String get payByReminderSet => 'भुगतान की तारीख़ बिल से · रिमाइंडर लगा';
+
+  @override
+  String productsAddedRates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान रेट के साथ आपकी सूची में जुड़े',
+      one: '1 सामान रेट के साथ आपकी सूची में जुड़ा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skippedBuyer(String name) {
+    return '\"Sale To: $name\" छोड़ा (आपकी अपनी दुकान)';
+  }
+
+  @override
+  String get retake => 'फिर से लें';
+
+  @override
+  String saveAmount(String amount) {
+    return '$amount सेव करें';
+  }
+
+  @override
+  String get changeItem => 'सामान बदलें';
+
+  @override
+  String get itemName => 'सामान का नाम';
 }

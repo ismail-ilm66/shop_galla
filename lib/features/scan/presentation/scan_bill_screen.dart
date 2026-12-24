@@ -130,29 +130,34 @@ class _ScanBillScreenState extends ConsumerState<ScanBillScreen> {
                     ),
                     const Spacer(),
                     if (!widget.fixedKind)
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: _glass,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Row(
-                            children: [
-                              _Segment(
-                                key: const Key('scanSupplier'),
-                                label: l10n.supplierBill,
-                                selected: _supplier,
-                                onTap: () => setState(() => _supplier = true),
-                              ),
-                              const SizedBox(width: 4),
-                              _Segment(
-                                key: const Key('scanCustomer'),
-                                label: l10n.customerBill,
-                                selected: !_supplier,
-                                onTap: () => setState(() => _supplier = false),
-                              ),
-                            ],
+                      Flexible(
+                        flex: 20,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: _glass,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _Segment(
+                                  key: const Key('scanSupplier'),
+                                  label: l10n.supplierBill,
+                                  selected: _supplier,
+                                  onTap: () => setState(() => _supplier = true),
+                                ),
+                                const SizedBox(width: 4),
+                                _Segment(
+                                  key: const Key('scanCustomer'),
+                                  label: l10n.customerBill,
+                                  selected: !_supplier,
+                                  onTap: () =>
+                                      setState(() => _supplier = false),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -332,22 +337,28 @@ class _Segment extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: selected ? Colors.white : Colors.transparent,
-    borderRadius: BorderRadius.circular(11),
-    child: InkWell(
+  Widget build(BuildContext context) => Flexible(
+    child: Material(
+      color: selected ? Colors.white : Colors.transparent,
       borderRadius: BorderRadius.circular(11),
-      onTap: onTap,
-      child: Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        alignment: Alignment.center,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13.5,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-            color: selected ? const Color(0xFF141936) : const Color(0xFFD3D7EA),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(11),
+        onTap: onTap,
+        child: Container(
+          height: 36,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          alignment: Alignment.center,
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 13.5,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+              color: selected
+                  ? const Color(0xFF141936)
+                  : const Color(0xFFD3D7EA),
+            ),
           ),
         ),
       ),

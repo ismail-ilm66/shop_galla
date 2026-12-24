@@ -4586,6 +4586,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items don\'t match? The bill total stays {amount}.'**
   String billTotalStays(String amount);
+
+  /// No description provided for @checkBillDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Check bill details'**
+  String get checkBillDetails;
+
+  /// No description provided for @readFromPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from photo · tap any field to fix'**
+  String get readFromPhoto;
+
+  /// No description provided for @readingBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the bill…'**
+  String get readingBill;
+
+  /// No description provided for @newSupplierWillSave.
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier · will be saved to your list'**
+  String get newSupplierWillSave;
+
+  /// No description provided for @newCustomerWillSave.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer · will be saved to your list'**
+  String get newCustomerWillSave;
+
+  /// No description provided for @invoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice # {no}'**
+  String invoiceNo(String no);
+
+  /// No description provided for @netValueCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'NET VALUE'**
+  String get netValueCaps;
+
+  /// No description provided for @qtyTimesRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} × {rate}'**
+  String qtyTimesRate(String qty, String rate);
+
+  /// No description provided for @itemsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'items match'**
+  String get itemsMatch;
+
+  /// No description provided for @itemsComeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'items come to {amount}'**
+  String itemsComeTo(String amount);
+
+  /// No description provided for @handwrittenCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'handwritten, please check'**
+  String get handwrittenCheck;
+
+  /// No description provided for @addToNamesKhata.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {name}\'s khata'**
+  String addToNamesKhata(String name);
+
+  /// No description provided for @payByReminderSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay-by date from the bill · reminder set'**
+  String get payByReminderSet;
+
+  /// No description provided for @productsAddedRates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product added to your list with its rate} other{{count} products added to your list with their rates}}'**
+  String productsAddedRates(int count);
+
+  /// No description provided for @skippedBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped \"Sale To: {name}\" (your own shop)'**
+  String skippedBuyer(String name);
+
+  /// No description provided for @retake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retake;
+
+  /// No description provided for @saveAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {amount}'**
+  String saveAmount(String amount);
+
+  /// No description provided for @changeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Change item'**
+  String get changeItem;
+
+  /// No description provided for @itemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemName;
 }
 
 class _AppLocalizationsDelegate

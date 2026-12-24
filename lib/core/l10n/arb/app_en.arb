@@ -1904,5 +1904,76 @@
         "type": "String"
       }
     }
-  }
+  },
+  "checkBillDetails": "Check bill details",
+  "readFromPhoto": "Read from photo · tap any field to fix",
+  "readingBill": "Reading the bill…",
+  "newSupplierWillSave": "New supplier · will be saved to your list",
+  "newCustomerWillSave": "New customer · will be saved to your list",
+  "invoiceNo": "Invoice # {no}",
+  "@invoiceNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "netValueCaps": "NET VALUE",
+  "qtyTimesRate": "{qty} × {rate}",
+  "@qtyTimesRate": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsMatch": "items match",
+  "itemsComeTo": "items come to {amount}",
+  "@itemsComeTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "handwrittenCheck": "handwritten, please check",
+  "addToNamesKhata": "Add to {name}'s khata",
+  "@addToNamesKhata": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payByReminderSet": "Pay-by date from the bill · reminder set",
+  "productsAddedRates": "{count, plural, =1{1 product added to your list with its rate} other{{count} products added to your list with their rates}}",
+  "@productsAddedRates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skippedBuyer": "Skipped \"Sale To: {name}\" (your own shop)",
+  "@skippedBuyer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "retake": "Retake",
+  "saveAmount": "Save {amount}",
+  "@saveAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeItem": "Change item",
+  "itemName": "Item name"
 }

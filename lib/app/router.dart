@@ -29,6 +29,7 @@ import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
+import '../features/scan/presentation/bill_review_screen.dart';
 import '../features/scan/presentation/bills_to_complete_screen.dart';
 import '../features/scan/presentation/complete_bill_screen.dart';
 import '../features/scan/presentation/hand_bill_screen.dart';
@@ -55,6 +56,7 @@ abstract final class Routes {
       '$scanPath?kind=${supplier ? 'supplier' : 'customer'}'
       '${fixed ? '&fixed=1' : ''}';
   static const handBill = '/hand-bill';
+  static const billReview = '/bill-review';
   static const billsToComplete = '/bills';
   static const completeBillPath = '/bills/:id';
   static String completeBill(int id) => '/bills/$id';
@@ -203,6 +205,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           supplier: state.uri.queryParameters['kind'] != 'customer',
           fixedKind: state.uri.queryParameters['fixed'] == '1',
         ),
+      ),
+      GoRoute(
+        path: Routes.billReview,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            BillReviewScreen(args: state.extra! as BillReviewArgs),
       ),
       GoRoute(
         path: Routes.handBill,
