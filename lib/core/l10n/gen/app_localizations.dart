@@ -3602,6 +3602,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profit this month'**
   String get profitThisMonth;
+
+  /// No description provided for @products.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get products;
+
+  /// No description provided for @productsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick these in any entry, no typing'**
+  String get productsSub;
+
+  /// No description provided for @productsLearnedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items · {voice} learned from voice'**
+  String productsLearnedSub(int count, int voice);
+
+  /// No description provided for @listBuildsItself.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list builds itself'**
+  String get listBuildsItself;
+
+  /// No description provided for @listBuildsItselfSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every new item you say is saved with its unit and last price. Next time, just say the name.'**
+  String get listBuildsItselfSub;
+
+  /// No description provided for @searchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products'**
+  String get searchProducts;
+
+  /// No description provided for @allCount.
+  ///
+  /// In en, this message translates to:
+  /// **'All · {count}'**
+  String allCount(int count);
+
+  /// No description provided for @lowStockCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock · {count}'**
+  String lowStockCount(int count);
+
+  /// No description provided for @productCol.
+  ///
+  /// In en, this message translates to:
+  /// **'PRODUCT'**
+  String get productCol;
+
+  /// No description provided for @sellPriceCol.
+  ///
+  /// In en, this message translates to:
+  /// **'SELL PRICE'**
+  String get sellPriceCol;
+
+  /// No description provided for @buyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {amount}'**
+  String buyAt(String amount);
+
+  /// No description provided for @soldTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sold once} other{Sold {count} times}} · {when}'**
+  String soldTimes(int count, String when);
+
+  /// No description provided for @addedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you · {date}'**
+  String addedByYou(String date);
+
+  /// No description provided for @voiceTag.
+  ///
+  /// In en, this message translates to:
+  /// **'voice'**
+  String get voiceTag;
+
+  /// No description provided for @noPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No price'**
+  String get noPrice;
+
+  /// No description provided for @perUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / {unit}'**
+  String perUnit(String amount, String unit);
+
+  /// No description provided for @stockLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} left'**
+  String stockLeft(String qty);
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @noProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet. Add what you sell, or they fill in by themselves as you make bills.'**
+  String get noProducts;
+
+  /// No description provided for @noProductsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get noProductsMatch;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get addProduct;
+
+  /// No description provided for @newProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'New product'**
+  String get newProduct;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product'**
+  String get editProduct;
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get productName;
+
+  /// No description provided for @productNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Sugar 1kg'**
+  String get productNameHint;
+
+  /// No description provided for @size.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get size;
+
+  /// No description provided for @sizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 3 Litre'**
+  String get sizeHint;
+
+  /// No description provided for @sellPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell price'**
+  String get sellPrice;
+
+  /// No description provided for @buyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy price'**
+  String get buyPrice;
+
+  /// No description provided for @sellPricePer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell price / {unit}'**
+  String sellPricePer(String unit);
+
+  /// No description provided for @buyPricePer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy price / {unit}'**
+  String buyPricePer(String unit);
+
+  /// No description provided for @profitEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit {amount} each'**
+  String profitEach(String amount);
+
+  /// No description provided for @lossEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss {amount} each: the buy price is higher than the sell price'**
+  String lossEach(String amount);
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by'**
+  String get unitLabel;
+
+  /// No description provided for @stockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock now'**
+  String get stockNow;
+
+  /// No description provided for @stockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get stockHint;
+
+  /// No description provided for @lowStockAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock at'**
+  String get lowStockAt;
+
+  /// No description provided for @barcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get barcode;
+
+  /// No description provided for @barcodeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has this barcode'**
+  String barcodeUsed(String name);
+
+  /// No description provided for @expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get expiry;
+
+  /// No description provided for @pickMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick month'**
+  String get pickMonth;
+
+  /// No description provided for @otherNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Other names'**
+  String get otherNames;
+
+  /// No description provided for @otherNamesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Galla matches these when you type or say them'**
+  String get otherNamesSub;
+
+  /// No description provided for @addName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add name'**
+  String get addName;
+
+  /// No description provided for @mergeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge with…'**
+  String get mergeWith;
+
+  /// No description provided for @mergeWithSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Same item saved twice? Fold the other one into this.'**
+  String get mergeWithSub;
+
+  /// No description provided for @mergeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {other} into {keep}?'**
+  String mergeTitle(String other, String keep);
+
+  /// No description provided for @mergeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sales, stock and names move to {keep}. “{other}” becomes another name for it.'**
+  String mergeBody(String other, String keep);
+
+  /// No description provided for @merge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get merge;
+
+  /// No description provided for @merged.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged'**
+  String get merged;
+
+  /// No description provided for @deleteProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete product'**
+  String get deleteProduct;
+
+  /// No description provided for @deleteProductTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteProductTitle(String name);
+
+  /// No description provided for @deleteProductBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves your product list. Old bills keep their lines.'**
+  String get deleteProductBody;
+
+  /// No description provided for @productDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted'**
+  String productDeleted(String name);
+
+  /// No description provided for @saveProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Save product'**
+  String get saveProduct;
+
+  /// No description provided for @soldStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sold once} other{Sold {count} times}} · last {when}'**
+  String soldStats(int count, String when);
+
+  /// No description provided for @unitPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'piece'**
+  String get unitPiece;
+
+  /// No description provided for @unitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get unitKg;
+
+  /// No description provided for @unitG.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get unitG;
+
+  /// No description provided for @unitLitre.
+  ///
+  /// In en, this message translates to:
+  /// **'litre'**
+  String get unitLitre;
+
+  /// No description provided for @unitMl.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get unitMl;
+
+  /// No description provided for @unitDozen.
+  ///
+  /// In en, this message translates to:
+  /// **'dozen'**
+  String get unitDozen;
+
+  /// No description provided for @unitPack.
+  ///
+  /// In en, this message translates to:
+  /// **'pack'**
+  String get unitPack;
+
+  /// No description provided for @unitBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'bottle'**
+  String get unitBottle;
+
+  /// No description provided for @unitBag.
+  ///
+  /// In en, this message translates to:
+  /// **'bag'**
+  String get unitBag;
+
+  /// No description provided for @unitTin.
+  ///
+  /// In en, this message translates to:
+  /// **'tin'**
+  String get unitTin;
+
+  /// No description provided for @unitBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'bundle'**
+  String get unitBundle;
+
+  /// No description provided for @unitMetre.
+  ///
+  /// In en, this message translates to:
+  /// **'metre'**
+  String get unitMetre;
+
+  /// No description provided for @catOilGhee.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil & ghee'**
+  String get catOilGhee;
+
+  /// No description provided for @catFlourRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Flour & rice'**
+  String get catFlourRice;
+
+  /// No description provided for @catDaal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daal & beans'**
+  String get catDaal;
+
+  /// No description provided for @catSugarTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar & tea'**
+  String get catSugarTea;
+
+  /// No description provided for @catSpices.
+  ///
+  /// In en, this message translates to:
+  /// **'Spices'**
+  String get catSpices;
+
+  /// No description provided for @catSoap.
+  ///
+  /// In en, this message translates to:
+  /// **'Soap & detergent'**
+  String get catSoap;
+
+  /// No description provided for @catDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get catDrinks;
+
+  /// No description provided for @catSnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks & biscuits'**
+  String get catSnacks;
+
+  /// No description provided for @catDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk & eggs'**
+  String get catDairy;
+
+  /// No description provided for @catTablets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablets'**
+  String get catTablets;
+
+  /// No description provided for @catSyrups.
+  ///
+  /// In en, this message translates to:
+  /// **'Syrups'**
+  String get catSyrups;
+
+  /// No description provided for @catInjections.
+  ///
+  /// In en, this message translates to:
+  /// **'Injections'**
+  String get catInjections;
+
+  /// No description provided for @catBabyCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby care'**
+  String get catBabyCare;
+
+  /// No description provided for @catFirstAid.
+  ///
+  /// In en, this message translates to:
+  /// **'First aid'**
+  String get catFirstAid;
+
+  /// No description provided for @catPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones'**
+  String get catPhones;
+
+  /// No description provided for @catChargers.
+  ///
+  /// In en, this message translates to:
+  /// **'Chargers & cables'**
+  String get catChargers;
+
+  /// No description provided for @catCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers'**
+  String get catCovers;
+
+  /// No description provided for @catLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards & load'**
+  String get catLoad;
+
+  /// No description provided for @catBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get catBread;
+
+  /// No description provided for @catCakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cakes & sweets'**
+  String get catCakes;
+
+  /// No description provided for @catMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get catMen;
+
+  /// No description provided for @catWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get catWomen;
+
+  /// No description provided for @catKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get catKids;
+
+  /// No description provided for @catUnstitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstitched'**
+  String get catUnstitched;
+
+  /// No description provided for @catTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get catTools;
+
+  /// No description provided for @catPaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint'**
+  String get catPaint;
+
+  /// No description provided for @catElectric.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get catElectric;
+
+  /// No description provided for @catPlumbing.
+  ///
+  /// In en, this message translates to:
+  /// **'Plumbing'**
+  String get catPlumbing;
+
+  /// No description provided for @restock.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock {names}'**
+  String restock(String names);
+
+  /// No description provided for @lowOnStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item low on stock} other{{count} items low on stock}}'**
+  String lowOnStock(int count);
+
+  /// No description provided for @andMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} +{count}'**
+  String andMore(String names, int count);
 }
 
 class _AppLocalizationsDelegate

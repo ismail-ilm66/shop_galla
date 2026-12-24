@@ -25,6 +25,9 @@ abstract final class PrefKeys {
 
   /// Notification permission was asked once (at the first reminder).
   static const notifAsked = 'notifAsked';
+
+  /// Day ("YYYY-MM-DD") the low-stock to-do was marked done.
+  static const lowStockSeen = 'lowStockSeen';
 }
 
 /// Typed, synchronous view of the settings table.

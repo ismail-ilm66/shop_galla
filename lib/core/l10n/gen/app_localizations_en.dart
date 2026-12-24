@@ -2073,6 +2073,367 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profitThisMonth => 'Profit this month';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get productsSub => 'Pick these in any entry, no typing';
+
+  @override
+  String productsLearnedSub(int count, int voice) {
+    return '$count items · $voice learned from voice';
+  }
+
+  @override
+  String get listBuildsItself => 'Your list builds itself';
+
+  @override
+  String get listBuildsItselfSub =>
+      'Every new item you say is saved with its unit and last price. Next time, just say the name.';
+
+  @override
+  String get searchProducts => 'Search products';
+
+  @override
+  String allCount(int count) {
+    return 'All · $count';
+  }
+
+  @override
+  String lowStockCount(int count) {
+    return 'Low stock · $count';
+  }
+
+  @override
+  String get productCol => 'PRODUCT';
+
+  @override
+  String get sellPriceCol => 'SELL PRICE';
+
+  @override
+  String buyAt(String amount) {
+    return 'Buy $amount';
+  }
+
+  @override
+  String soldTimes(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sold $count times',
+      one: 'Sold once',
+    );
+    return '$_temp0 · $when';
+  }
+
+  @override
+  String addedByYou(String date) {
+    return 'Added by you · $date';
+  }
+
+  @override
+  String get voiceTag => 'voice';
+
+  @override
+  String get noPrice => 'No price';
+
+  @override
+  String perUnit(String amount, String unit) {
+    return '$amount / $unit';
+  }
+
+  @override
+  String stockLeft(String qty) {
+    return '$qty left';
+  }
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get noProducts =>
+      'No products yet. Add what you sell, or they fill in by themselves as you make bills.';
+
+  @override
+  String get noProductsMatch => 'Nothing matches';
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get newProduct => 'New product';
+
+  @override
+  String get editProduct => 'Edit product';
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get productNameHint => 'e.g. Sugar 1kg';
+
+  @override
+  String get size => 'Size';
+
+  @override
+  String get sizeHint => 'e.g. 3 Litre';
+
+  @override
+  String get sellPrice => 'Sell price';
+
+  @override
+  String get buyPrice => 'Buy price';
+
+  @override
+  String sellPricePer(String unit) {
+    return 'Sell price / $unit';
+  }
+
+  @override
+  String buyPricePer(String unit) {
+    return 'Buy price / $unit';
+  }
+
+  @override
+  String profitEach(String amount) {
+    return 'Profit $amount each';
+  }
+
+  @override
+  String lossEach(String amount) {
+    return 'Loss $amount each: the buy price is higher than the sell price';
+  }
+
+  @override
+  String get unitLabel => 'Sold by';
+
+  @override
+  String get stockNow => 'Stock now';
+
+  @override
+  String get stockHint => 'Not counted';
+
+  @override
+  String get lowStockAt => 'Low stock at';
+
+  @override
+  String get barcode => 'Barcode';
+
+  @override
+  String barcodeUsed(String name) {
+    return '$name already has this barcode';
+  }
+
+  @override
+  String get expiry => 'Expiry';
+
+  @override
+  String get pickMonth => 'Pick month';
+
+  @override
+  String get otherNames => 'Other names';
+
+  @override
+  String get otherNamesSub => 'Galla matches these when you type or say them';
+
+  @override
+  String get addName => 'Add name';
+
+  @override
+  String get mergeWith => 'Merge with…';
+
+  @override
+  String get mergeWithSub =>
+      'Same item saved twice? Fold the other one into this.';
+
+  @override
+  String mergeTitle(String other, String keep) {
+    return 'Merge $other into $keep?';
+  }
+
+  @override
+  String mergeBody(String other, String keep) {
+    return 'Its sales, stock and names move to $keep. “$other” becomes another name for it.';
+  }
+
+  @override
+  String get merge => 'Merge';
+
+  @override
+  String get merged => 'Merged';
+
+  @override
+  String get deleteProduct => 'Delete product';
+
+  @override
+  String deleteProductTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteProductBody =>
+      'It leaves your product list. Old bills keep their lines.';
+
+  @override
+  String productDeleted(String name) {
+    return '$name deleted';
+  }
+
+  @override
+  String get saveProduct => 'Save product';
+
+  @override
+  String soldStats(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sold $count times',
+      one: 'Sold once',
+    );
+    return '$_temp0 · last $when';
+  }
+
+  @override
+  String get unitPiece => 'piece';
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitG => 'g';
+
+  @override
+  String get unitLitre => 'litre';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get unitDozen => 'dozen';
+
+  @override
+  String get unitPack => 'pack';
+
+  @override
+  String get unitBottle => 'bottle';
+
+  @override
+  String get unitBag => 'bag';
+
+  @override
+  String get unitTin => 'tin';
+
+  @override
+  String get unitBundle => 'bundle';
+
+  @override
+  String get unitMetre => 'metre';
+
+  @override
+  String get catOilGhee => 'Oil & ghee';
+
+  @override
+  String get catFlourRice => 'Flour & rice';
+
+  @override
+  String get catDaal => 'Daal & beans';
+
+  @override
+  String get catSugarTea => 'Sugar & tea';
+
+  @override
+  String get catSpices => 'Spices';
+
+  @override
+  String get catSoap => 'Soap & detergent';
+
+  @override
+  String get catDrinks => 'Drinks';
+
+  @override
+  String get catSnacks => 'Snacks & biscuits';
+
+  @override
+  String get catDairy => 'Milk & eggs';
+
+  @override
+  String get catTablets => 'Tablets';
+
+  @override
+  String get catSyrups => 'Syrups';
+
+  @override
+  String get catInjections => 'Injections';
+
+  @override
+  String get catBabyCare => 'Baby care';
+
+  @override
+  String get catFirstAid => 'First aid';
+
+  @override
+  String get catPhones => 'Phones';
+
+  @override
+  String get catChargers => 'Chargers & cables';
+
+  @override
+  String get catCovers => 'Covers';
+
+  @override
+  String get catLoad => 'Cards & load';
+
+  @override
+  String get catBread => 'Bread';
+
+  @override
+  String get catCakes => 'Cakes & sweets';
+
+  @override
+  String get catMen => 'Men';
+
+  @override
+  String get catWomen => 'Women';
+
+  @override
+  String get catKids => 'Kids';
+
+  @override
+  String get catUnstitched => 'Unstitched';
+
+  @override
+  String get catTools => 'Tools';
+
+  @override
+  String get catPaint => 'Paint';
+
+  @override
+  String get catElectric => 'Electric';
+
+  @override
+  String get catPlumbing => 'Plumbing';
+
+  @override
+  String restock(String names) {
+    return 'Restock $names';
+  }
+
+  @override
+  String lowOnStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items low on stock',
+      one: '1 item low on stock',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String andMore(String names, int count) {
+    return '$names +$count';
+  }
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -2167,6 +2528,10 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get creditVsCollected => 'Udhaar given vs collected';
+
+  @override
+  String get listBuildsItselfSub =>
+      'Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -2261,6 +2626,22 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get creditVsCollected => 'Udhaar given vs collected';
+
+  @override
+  String get listBuildsItselfSub =>
+      'Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.';
+
+  @override
+  String get unitDozen => 'darjan';
+
+  @override
+  String get unitBag => 'bori';
+
+  @override
+  String get unitTin => 'dabba';
+
+  @override
+  String get unitBundle => 'gaddi';
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -2355,4 +2736,20 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get creditVsCollected => 'Udhaar given vs collected';
+
+  @override
+  String get listBuildsItselfSub =>
+      'Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.';
+
+  @override
+  String get unitDozen => 'darjan';
+
+  @override
+  String get unitBag => 'bori';
+
+  @override
+  String get unitTin => 'dabba';
+
+  @override
+  String get unitBundle => 'gaddi';
 }

@@ -25,5 +25,10 @@
   "creditCaps": "UDHAAR",
   "slipCreditEntry": "UDHAAR ENTRY",
   "reminderGreeting": "Namaste {name} ji,",
-  "creditVsCollected": "Udhaar given vs collected"
+  "creditVsCollected": "Udhaar given vs collected",
+  "listBuildsItselfSub": "Every new item you say is saved with its unit and last price. Next time, just say “daal aadha kilo”.",
+  "unitDozen": "darjan",
+  "unitBag": "bori",
+  "unitTin": "dabba",
+  "unitBundle": "gaddi"
 }

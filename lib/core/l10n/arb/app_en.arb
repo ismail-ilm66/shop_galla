@@ -1450,5 +1450,272 @@
   "noProfitItems": "Sell products with a buy price to see which ones earn the most",
   "previousMonth": "Previous month",
   "nextMonth": "Next month",
-  "profitThisMonth": "Profit this month"
+  "profitThisMonth": "Profit this month",
+  "products": "Products",
+  "productsSub": "Pick these in any entry, no typing",
+  "productsLearnedSub": "{count} items · {voice} learned from voice",
+  "@productsLearnedSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "voice": {
+        "type": "int"
+      }
+    }
+  },
+  "listBuildsItself": "Your list builds itself",
+  "listBuildsItselfSub": "Every new item you say is saved with its unit and last price. Next time, just say the name.",
+  "searchProducts": "Search products",
+  "allCount": "All · {count}",
+  "@allCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lowStockCount": "Low stock · {count}",
+  "@lowStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productCol": "PRODUCT",
+  "sellPriceCol": "SELL PRICE",
+  "buyAt": "Buy {amount}",
+  "@buyAt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "soldTimes": "{count, plural, =1{Sold once} other{Sold {count} times}} · {when}",
+  "@soldTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "addedByYou": "Added by you · {date}",
+  "@addedByYou": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceTag": "voice",
+  "noPrice": "No price",
+  "perUnit": "{amount} / {unit}",
+  "@perUnit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockLeft": "{qty} left",
+  "@stockLeft": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfStock": "Out of stock",
+  "noProducts": "No products yet. Add what you sell, or they fill in by themselves as you make bills.",
+  "noProductsMatch": "Nothing matches",
+  "addProduct": "Add product",
+  "newProduct": "New product",
+  "editProduct": "Edit product",
+  "productName": "Product name",
+  "productNameHint": "e.g. Sugar 1kg",
+  "size": "Size",
+  "sizeHint": "e.g. 3 Litre",
+  "sellPrice": "Sell price",
+  "buyPrice": "Buy price",
+  "sellPricePer": "Sell price / {unit}",
+  "@sellPricePer": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "buyPricePer": "Buy price / {unit}",
+  "@buyPricePer": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "profitEach": "Profit {amount} each",
+  "@profitEach": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lossEach": "Loss {amount} each: the buy price is higher than the sell price",
+  "@lossEach": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitLabel": "Sold by",
+  "stockNow": "Stock now",
+  "stockHint": "Not counted",
+  "lowStockAt": "Low stock at",
+  "barcode": "Barcode",
+  "barcodeUsed": "{name} already has this barcode",
+  "@barcodeUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expiry": "Expiry",
+  "pickMonth": "Pick month",
+  "otherNames": "Other names",
+  "otherNamesSub": "Galla matches these when you type or say them",
+  "addName": "Add name",
+  "mergeWith": "Merge with…",
+  "mergeWithSub": "Same item saved twice? Fold the other one into this.",
+  "mergeTitle": "Merge {other} into {keep}?",
+  "@mergeTitle": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      },
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "mergeBody": "Its sales, stock and names move to {keep}. “{other}” becomes another name for it.",
+  "@mergeBody": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      },
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "merge": "Merge",
+  "merged": "Merged",
+  "deleteProduct": "Delete product",
+  "deleteProductTitle": "Delete {name}?",
+  "@deleteProductTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteProductBody": "It leaves your product list. Old bills keep their lines.",
+  "productDeleted": "{name} deleted",
+  "@productDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "saveProduct": "Save product",
+  "soldStats": "{count, plural, =1{Sold once} other{Sold {count} times}} · last {when}",
+  "@soldStats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "unitPiece": "piece",
+  "unitKg": "kg",
+  "unitG": "g",
+  "unitLitre": "litre",
+  "unitMl": "ml",
+  "unitDozen": "dozen",
+  "unitPack": "pack",
+  "unitBottle": "bottle",
+  "unitBag": "bag",
+  "unitTin": "tin",
+  "unitBundle": "bundle",
+  "unitMetre": "metre",
+  "catOilGhee": "Oil & ghee",
+  "catFlourRice": "Flour & rice",
+  "catDaal": "Daal & beans",
+  "catSugarTea": "Sugar & tea",
+  "catSpices": "Spices",
+  "catSoap": "Soap & detergent",
+  "catDrinks": "Drinks",
+  "catSnacks": "Snacks & biscuits",
+  "catDairy": "Milk & eggs",
+  "catTablets": "Tablets",
+  "catSyrups": "Syrups",
+  "catInjections": "Injections",
+  "catBabyCare": "Baby care",
+  "catFirstAid": "First aid",
+  "catPhones": "Phones",
+  "catChargers": "Chargers & cables",
+  "catCovers": "Covers",
+  "catLoad": "Cards & load",
+  "catBread": "Bread",
+  "catCakes": "Cakes & sweets",
+  "catMen": "Men",
+  "catWomen": "Women",
+  "catKids": "Kids",
+  "catUnstitched": "Unstitched",
+  "catTools": "Tools",
+  "catPaint": "Paint",
+  "catElectric": "Electric",
+  "catPlumbing": "Plumbing",
+  "restock": "Restock {names}",
+  "@restock": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "lowOnStock": "{count, plural, =1{1 item low on stock} other{{count} items low on stock}}",
+  "@lowOnStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "andMore": "{names} +{count}",
+  "@andMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

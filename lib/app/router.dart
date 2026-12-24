@@ -28,6 +28,8 @@ import '../features/splash/splash_screen.dart';
 import '../shared/widgets/coming_soon_screen.dart';
 import '../features/reminders/presentation/payment_reminder_screen.dart';
 import '../features/reminders/presentation/reminders_screen.dart';
+import '../features/products/presentation/product_edit_screen.dart';
+import '../features/products/presentation/products_screen.dart';
 import '../features/reports/presentation/profit_screen.dart';
 import '../features/share/presentation/share_entry_screen.dart';
 import '../features/statement/presentation/statement_screen.dart';
@@ -43,6 +45,11 @@ abstract final class Routes {
   static const more = '/more';
   static const reminders = '/reminders';
   static const profit = '/profit';
+  static const products = '/products';
+  static const lowStockProducts = '/products?low=1';
+  static const newProduct = '/products/new';
+  static const productPath = '/products/:id';
+  static String product(int id) => '/products/$id';
   static const voiceEntryPath = '/voice';
   static const voiceEntry = voiceEntryPath;
   static const partyPath = '/party/:id';
@@ -172,6 +179,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.profit,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ProfitScreen(),
+      ),
+      GoRoute(
+        path: Routes.products,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ProductsScreen(lowStock: state.uri.queryParameters['low'] == '1'),
+      ),
+      GoRoute(
+        path: Routes.newProduct,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ProductEditScreen(),
+      ),
+      GoRoute(
+        path: Routes.productPath,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ProductEditScreen(id: int.parse(state.pathParameters['id']!)),
       ),
       for (final path in [Routes.voiceEntryPath])
         GoRoute(

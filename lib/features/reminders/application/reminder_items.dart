@@ -5,6 +5,8 @@ import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../data/db/app_database.dart';
+import '../../../data/repositories/product_repository.dart';
+import '../../products/application/product_providers.dart';
 
 /// One line on the Reminders screen: a reminder row, or a party's
 /// collect-by / pay-by date (brief §7.1 #18).
@@ -15,6 +17,7 @@ class ReminderItem {
     this.row,
     this.party,
     this.amount,
+    this.lowStock = const [],
   });
 
   final ReminderType type;
@@ -27,8 +30,13 @@ class ReminderItem {
   final Party? party;
   final int? amount;
 
+  /// Products running low: the "Restock" to-do.
+  final List<Product> lowStock;
+
+  bool get isLowStock => lowStock.isNotEmpty;
+
   /// A party's promised date rather than a reminder row.
-  bool get isPartyDate => row == null;
+  bool get isPartyDate => row == null && !isLowStock;
 }
 
 /// Open reminder rows with their party (if any).
@@ -76,14 +84,39 @@ final reminderItemsProvider = Provider.autoDispose<List<ReminderItem>?>((ref) {
   final rows = ref.watch(_openRowsProvider).value;
   final parties = ref.watch(_datedPartiesProvider).value;
   if (rows == null || parties == null) return null;
-  return buildReminderItems(rows, parties);
+  final now = DateTime.now();
+  final seen = ref.watch(
+    appPrefsProvider.select((p) => p.raw[PrefKeys.lowStockSeen]),
+  );
+  final low = seen == dayKey(now)
+      ? const <Product>[]
+      : [
+          for (final p
+              in ref.watch(productsProvider).value ?? const <Product>[])
+            if (p.lowStock) p,
+        ];
+  return buildReminderItems(rows, parties, lowStock: low, now: now);
 });
+
+/// "2026-12-24": the day key stored for "done today".
+String dayKey(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';
 
 List<ReminderItem> buildReminderItems(
   List<(Reminder, Party?)> rows,
-  List<Party> parties,
-) {
-  final items = <ReminderItem>[];
+  List<Party> parties, {
+  List<Product> lowStock = const [],
+  DateTime? now,
+}) {
+  final items = <ReminderItem>[
+    if (lowStock.isNotEmpty)
+      ReminderItem(
+        type: ReminderType.todo,
+        date: dayOf(now ?? DateTime.now()),
+        lowStock: lowStock,
+      ),
+  ];
   final dated = <int>{};
   for (final p in parties) {
     if (p.balance <= 0) continue;

@@ -25,6 +25,14 @@ class MoreScreen extends StatelessWidget {
             onTap: () => context.push(Routes.accounts),
           ),
           ListTile(
+            key: const Key('moreProducts'),
+            leading: const Icon(Icons.inventory_2_outlined),
+            title: Text(l10n.products),
+            subtitle: Text(l10n.productsSub),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(Routes.products),
+          ),
+          ListTile(
             key: const Key('moreTrash'),
             leading: const Icon(Icons.delete_outline_rounded),
             title: Text(l10n.trash),

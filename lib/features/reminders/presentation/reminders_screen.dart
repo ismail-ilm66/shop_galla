@@ -48,7 +48,12 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
       return;
     }
     Future<void> Function() undo;
-    if (row != null) {
+    if (item.isLowStock) {
+      final prefs = ref.read(appPrefsProvider.notifier);
+      final was = ref.read(appPrefsProvider).raw[PrefKeys.lowStockSeen];
+      await prefs.set(PrefKeys.lowStockSeen, dayKey(DateTime.now()));
+      undo = () => prefs.set(PrefKeys.lowStockSeen, was);
+    } else if (row != null) {
       final repo = ref.read(reminderRepositoryProvider);
       await repo.done(row.id);
       undo = () => repo.restore(row);
@@ -226,8 +231,11 @@ class _Row extends ConsumerWidget {
   final DateTime now;
   final VoidCallback onDone;
 
-  String get _key =>
-      item.row != null ? 'r${item.row!.id}' : 'p${item.party!.id}';
+  String get _key => item.isLowStock
+      ? 'lowStock'
+      : item.row != null
+      ? 'r${item.row!.id}'
+      : 'p${item.party!.id}';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -259,6 +267,14 @@ class _Row extends ConsumerWidget {
     final title = switch (item.type) {
       ReminderType.collect => l10n.collectFrom(name),
       ReminderType.pay => l10n.payTo(name),
+      _ when item.isLowStock => l10n.restock(
+        item.lowStock.length <= 2
+            ? item.lowStock.map((p) => p.name).join(', ')
+            : l10n.andMore(
+                item.lowStock.take(2).map((p) => p.name).join(', '),
+                item.lowStock.length - 2,
+              ),
+      ),
       _ => item.row?.title ?? '',
     };
 
@@ -280,12 +296,16 @@ class _Row extends ConsumerWidget {
       ReminderRepeat.monthly => l10n.everyMonth,
       _ => null,
     };
-    final subtitle = [when, ?repeat].join(' · ');
+    final subtitle = item.isLowStock
+        ? l10n.lowOnStock(item.lowStock.length)
+        : [when, ?repeat].join(' · ');
     final amount = item.amount;
 
     return InkWell(
       key: ValueKey('reminder$_key'),
-      onTap: item.party == null
+      onTap: item.isLowStock
+          ? () => context.push(Routes.lowStockProducts)
+          : item.party == null
           ? null
           : () => context.push(Routes.party(item.party!.id)),
       child: Padding(

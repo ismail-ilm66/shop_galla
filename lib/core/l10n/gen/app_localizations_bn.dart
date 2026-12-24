@@ -2027,4 +2027,364 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get profitThisMonth => 'এই মাসের লাভ';
+
+  @override
+  String get products => 'পণ্য';
+
+  @override
+  String get productsSub => 'যেকোনো এন্ট্রিতে বেছে নিন, টাইপ করতে হবে না';
+
+  @override
+  String productsLearnedSub(int count, int voice) {
+    return '$countটি পণ্য · $voiceটি কণ্ঠ থেকে শেখা';
+  }
+
+  @override
+  String get listBuildsItself => 'আপনার তালিকা নিজে থেকেই তৈরি হয়';
+
+  @override
+  String get listBuildsItselfSub =>
+      'আপনি যে নতুন পণ্য বলবেন, তার একক ও শেষ দাম সেভ হয়। পরের বার শুধু নাম বলুন।';
+
+  @override
+  String get searchProducts => 'পণ্য খুঁজুন';
+
+  @override
+  String allCount(int count) {
+    return 'সব · $count';
+  }
+
+  @override
+  String lowStockCount(int count) {
+    return 'কম স্টক · $count';
+  }
+
+  @override
+  String get productCol => 'পণ্য';
+
+  @override
+  String get sellPriceCol => 'বিক্রয় মূল্য';
+
+  @override
+  String buyAt(String amount) {
+    return 'কেনা $amount';
+  }
+
+  @override
+  String soldTimes(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বার বিক্রি',
+      one: 'একবার বিক্রি',
+    );
+    return '$_temp0 · $when';
+  }
+
+  @override
+  String addedByYou(String date) {
+    return 'আপনি যোগ করেছেন · $date';
+  }
+
+  @override
+  String get voiceTag => 'কণ্ঠ';
+
+  @override
+  String get noPrice => 'দাম নেই';
+
+  @override
+  String perUnit(String amount, String unit) {
+    return '$amount / $unit';
+  }
+
+  @override
+  String stockLeft(String qty) {
+    return '$qty বাকি';
+  }
+
+  @override
+  String get outOfStock => 'স্টক শেষ';
+
+  @override
+  String get noProducts =>
+      'এখনও কোনো পণ্য নেই। যা বিক্রি করেন যোগ করুন, বা বিল বানালে নিজে থেকেই যুক্ত হবে।';
+
+  @override
+  String get noProductsMatch => 'কিছু মেলেনি';
+
+  @override
+  String get addProduct => 'পণ্য যোগ করুন';
+
+  @override
+  String get newProduct => 'নতুন পণ্য';
+
+  @override
+  String get editProduct => 'পণ্য সম্পাদনা';
+
+  @override
+  String get productName => 'পণ্যের নাম';
+
+  @override
+  String get productNameHint => 'যেমন চিনি ১ কেজি';
+
+  @override
+  String get size => 'সাইজ';
+
+  @override
+  String get sizeHint => 'যেমন ৩ লিটার';
+
+  @override
+  String get sellPrice => 'বিক্রয় মূল্য';
+
+  @override
+  String get buyPrice => 'কেনা দাম';
+
+  @override
+  String sellPricePer(String unit) {
+    return 'বিক্রয় মূল্য / $unit';
+  }
+
+  @override
+  String buyPricePer(String unit) {
+    return 'কেনা দাম / $unit';
+  }
+
+  @override
+  String profitEach(String amount) {
+    return 'প্রতিটিতে লাভ $amount';
+  }
+
+  @override
+  String lossEach(String amount) {
+    return 'প্রতিটিতে লোকসান $amount: কেনা দাম বিক্রয় মূল্যের চেয়ে বেশি';
+  }
+
+  @override
+  String get unitLabel => 'কীভাবে বিক্রি হয়';
+
+  @override
+  String get stockNow => 'এখন স্টক';
+
+  @override
+  String get stockHint => 'গোনা হয় না';
+
+  @override
+  String get lowStockAt => 'কম স্টকের সীমা';
+
+  @override
+  String get barcode => 'বারকোড';
+
+  @override
+  String barcodeUsed(String name) {
+    return '$name-এর এই বারকোড আছে';
+  }
+
+  @override
+  String get expiry => 'মেয়াদ';
+
+  @override
+  String get pickMonth => 'মাস বেছে নিন';
+
+  @override
+  String get otherNames => 'অন্য নাম';
+
+  @override
+  String get otherNamesSub => 'টাইপ বা বললে গল্লা এগুলো চিনে নেয়';
+
+  @override
+  String get addName => 'নাম যোগ করুন';
+
+  @override
+  String get mergeWith => 'একসাথে করুন…';
+
+  @override
+  String get mergeWithSub => 'একই পণ্য দুবার সেভ? অন্যটিকে এতে মিলিয়ে দিন।';
+
+  @override
+  String mergeTitle(String other, String keep) {
+    return '$other-কে $keep-এ মেলাবেন?';
+  }
+
+  @override
+  String mergeBody(String other, String keep) {
+    return 'এর বিক্রি, স্টক ও নাম $keep-এ যাবে। “$other” এর অন্য নাম হবে।';
+  }
+
+  @override
+  String get merge => 'মেলান';
+
+  @override
+  String get merged => 'মেলানো হয়েছে';
+
+  @override
+  String get deleteProduct => 'পণ্য মুছুন';
+
+  @override
+  String deleteProductTitle(String name) {
+    return '$name মুছবেন?';
+  }
+
+  @override
+  String get deleteProductBody =>
+      'এটি তালিকা থেকে সরবে। পুরোনো বিলে লাইন থাকবে।';
+
+  @override
+  String productDeleted(String name) {
+    return '$name মুছে ফেলা হয়েছে';
+  }
+
+  @override
+  String get saveProduct => 'পণ্য সেভ করুন';
+
+  @override
+  String soldStats(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বার বিক্রি',
+      one: 'একবার বিক্রি',
+    );
+    return '$_temp0 · শেষ $when';
+  }
+
+  @override
+  String get unitPiece => 'পিস';
+
+  @override
+  String get unitKg => 'কেজি';
+
+  @override
+  String get unitG => 'গ্রাম';
+
+  @override
+  String get unitLitre => 'লিটার';
+
+  @override
+  String get unitMl => 'মি.লি.';
+
+  @override
+  String get unitDozen => 'ডজন';
+
+  @override
+  String get unitPack => 'প্যাকেট';
+
+  @override
+  String get unitBottle => 'বোতল';
+
+  @override
+  String get unitBag => 'বস্তা';
+
+  @override
+  String get unitTin => 'টিন';
+
+  @override
+  String get unitBundle => 'বান্ডিল';
+
+  @override
+  String get unitMetre => 'মিটার';
+
+  @override
+  String get catOilGhee => 'তেল ও ঘি';
+
+  @override
+  String get catFlourRice => 'আটা ও চাল';
+
+  @override
+  String get catDaal => 'ডাল';
+
+  @override
+  String get catSugarTea => 'চিনি ও চা';
+
+  @override
+  String get catSpices => 'মসলা';
+
+  @override
+  String get catSoap => 'সাবান ও ডিটারজেন্ট';
+
+  @override
+  String get catDrinks => 'পানীয়';
+
+  @override
+  String get catSnacks => 'স্ন্যাকস ও বিস্কুট';
+
+  @override
+  String get catDairy => 'দুধ ও ডিম';
+
+  @override
+  String get catTablets => 'ট্যাবলেট';
+
+  @override
+  String get catSyrups => 'সিরাপ';
+
+  @override
+  String get catInjections => 'ইনজেকশন';
+
+  @override
+  String get catBabyCare => 'শিশু যত্ন';
+
+  @override
+  String get catFirstAid => 'প্রাথমিক চিকিৎসা';
+
+  @override
+  String get catPhones => 'ফোন';
+
+  @override
+  String get catChargers => 'চার্জার ও কেবল';
+
+  @override
+  String get catCovers => 'কভার';
+
+  @override
+  String get catLoad => 'কার্ড ও রিচার্জ';
+
+  @override
+  String get catBread => 'পাউরুটি';
+
+  @override
+  String get catCakes => 'কেক ও মিষ্টি';
+
+  @override
+  String get catMen => 'পুরুষ';
+
+  @override
+  String get catWomen => 'মহিলা';
+
+  @override
+  String get catKids => 'শিশু';
+
+  @override
+  String get catUnstitched => 'আনস্টিচড';
+
+  @override
+  String get catTools => 'যন্ত্রপাতি';
+
+  @override
+  String get catPaint => 'রং';
+
+  @override
+  String get catElectric => 'ইলেকট্রিক';
+
+  @override
+  String get catPlumbing => 'প্লাম্বিং';
+
+  @override
+  String restock(String names) {
+    return '$names আবার আনুন';
+  }
+
+  @override
+  String lowOnStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পণ্যের স্টক কম',
+      one: '১টি পণ্যের স্টক কম',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String andMore(String names, int count) {
+    return '$names +$count';
+  }
 }
