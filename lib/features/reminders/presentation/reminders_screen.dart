@@ -48,8 +48,12 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
       return;
     }
     Future<void> Function() undo;
-    if (item.isLowStock || item.isExpiring) {
-      final key = item.isLowStock ? PrefKeys.lowStockSeen : PrefKeys.expirySeen;
+    if (item.isLowStock || item.isExpiring || item.isBackup) {
+      final key = item.isLowStock
+          ? PrefKeys.lowStockSeen
+          : item.isExpiring
+          ? PrefKeys.expirySeen
+          : PrefKeys.backupSeen;
       final prefs = ref.read(appPrefsProvider.notifier);
       final was = ref.read(appPrefsProvider).raw[key];
       await prefs.set(key, dayKey(DateTime.now()));
@@ -232,7 +236,9 @@ class _Row extends ConsumerWidget {
   final DateTime now;
   final VoidCallback onDone;
 
-  String get _key => item.isLowStock
+  String get _key => item.isBackup
+      ? 'backup'
+      : item.isLowStock
       ? 'lowStock'
       : item.isExpiring
       ? 'expiring'
@@ -260,6 +266,11 @@ class _Row extends ConsumerWidget {
         AppColors.amberTint,
         AppColors.amber,
       ),
+      ReminderType.todo when item.isBackup => (
+        Icons.cloud_off_rounded,
+        AppColors.amberTint,
+        AppColors.amber,
+      ),
       ReminderType.todo => (
         Icons.checklist_rounded,
         AppColors.keypadOperator,
@@ -270,6 +281,7 @@ class _Row extends ConsumerWidget {
     final title = switch (item.type) {
       ReminderType.collect => l10n.collectFrom(name),
       ReminderType.pay => l10n.payTo(name),
+      _ when item.isBackup => l10n.noBackupForDays(item.backupDays!),
       _ when item.isLowStock => l10n.restock(
         item.lowStock.length <= 2
             ? item.lowStock.map((p) => p.name).join(', ')
@@ -307,7 +319,9 @@ class _Row extends ConsumerWidget {
       ReminderRepeat.monthly => l10n.everyMonth,
       _ => null,
     };
-    final subtitle = item.isLowStock
+    final subtitle = item.isBackup
+        ? l10n.backupToKeepSafe
+        : item.isLowStock
         ? l10n.lowOnStock(item.lowStock.length)
         : item.isExpiring
         ? l10n.expiringSoon(item.expiring.length)
@@ -316,7 +330,9 @@ class _Row extends ConsumerWidget {
 
     return InkWell(
       key: ValueKey('reminder$_key'),
-      onTap: item.isLowStock
+      onTap: item.isBackup
+          ? () => context.push(Routes.backupSettings)
+          : item.isLowStock
           ? () => context.push(Routes.lowStockProducts)
           : item.isExpiring
           ? () => context.push(Routes.product(item.expiring.first.id))

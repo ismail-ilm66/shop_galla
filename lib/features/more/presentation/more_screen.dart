@@ -16,6 +16,8 @@ import '../../../data/db/app_database.dart';
 import '../../../data/repositories/product_repository.dart';
 import '../../products/application/product_providers.dart';
 import '../../scan/application/pending_bills.dart';
+import '../../backup/application/backup_controller.dart';
+import '../../backup/presentation/restore_flow.dart';
 import '../../security/application/app_lock.dart';
 import '../../security/presentation/pin_flows.dart';
 import '../../settings/application/settings_actions.dart';
@@ -40,6 +42,8 @@ class MoreScreen extends ConsumerWidget {
     final phone = business?.phone;
     final sounds = prefs.flag(PrefKeys.sounds);
     final lockOn = ref.watch(appLockProvider.select((s) => s.enabled));
+    final backup = ref.watch(backupStatusProvider);
+    final now = DateTime.now();
     void toggleSounds(bool on) =>
         ref.read(appPrefsProvider.notifier).setFlag(PrefKeys.sounds, on);
 
@@ -146,7 +150,16 @@ class MoreScreen extends ConsumerWidget {
                 icon: Icons.cloud_outlined,
                 iconColor: AppColors.green,
                 title: l10n.backupTitle,
-                subtitle: l10n.backupSubOff,
+                subtitle: !backup.connected
+                    ? l10n.backupSubOff
+                    : backup.overdue(now)
+                    ? l10n.noBackupForDays(backup.daysWithout(now)!)
+                    : backup.lastAt == null
+                    ? l10n.notBackedUpYet
+                    : l10n.lastBackupAt(backupWhen(l10n, backup.lastAt!)),
+                subtitleColor: backup.overdue(now)
+                    ? AppColors.red
+                    : AppColors.muted,
                 onTap: () => context.push(Routes.backupSettings),
               ),
               _Tile(
@@ -288,7 +301,10 @@ class _Tile extends StatelessWidget {
     this.trailing,
     this.badge = 0,
     this.iconColor = AppColors.indigo,
+    this.subtitleColor = AppColors.muted,
   });
+
+  final Color subtitleColor;
 
   final IconData icon;
   final String title;
@@ -331,10 +347,7 @@ class _Tile extends StatelessWidget {
                     s,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.muted,
-                    ),
+                    style: TextStyle(fontSize: 12.5, color: subtitleColor),
                   ),
               ],
             ),
@@ -466,16 +479,33 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
 /// Delete all data: typed confirmation, then a full wipe; the app starts
 /// again at onboarding.
 Future<void> confirmDeleteAll(BuildContext context, WidgetRef ref) async {
+  final driveToo = ref.read(backupStatusProvider).connected;
   final ok = await showDialog<bool>(
     context: context,
-    builder: (d) => const _DeleteAllDialog(),
+    builder: (d) => _DeleteAllDialog(driveToo: driveToo),
   );
-  if (ok != true) return;
+  if (ok != true || !context.mounted) return;
+  if (!await confirmPin(context)) return;
+  if (driveToo) {
+    // Brief §15: the Drive backup goes too. Best effort: no internet
+    // must not stop the wipe on the phone.
+    try {
+      await ref
+          .read(cloudBackupStoreProvider)
+          .deleteAll()
+          .timeout(const Duration(seconds: 30));
+    } on Object catch (e) {
+      debugPrint('Galla: deleting Drive backups failed: $e');
+    }
+    await ref.read(backupActionsProvider).disconnect();
+  }
   await ref.read(wipeEverythingProvider)();
 }
 
 class _DeleteAllDialog extends StatefulWidget {
-  const _DeleteAllDialog();
+  const _DeleteAllDialog({required this.driveToo});
+
+  final bool driveToo;
 
   @override
   State<_DeleteAllDialog> createState() => _DeleteAllDialogState();
@@ -501,7 +531,11 @@ class _DeleteAllDialogState extends State<_DeleteAllDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.deleteAllBody),
+          Text(
+            widget.driveToo
+                ? '${l10n.deleteAllBody} ${l10n.deleteAllDriveToo}'
+                : l10n.deleteAllBody,
+          ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('deleteAllConfirm'),

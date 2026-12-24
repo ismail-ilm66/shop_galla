@@ -31,6 +31,7 @@ import '../features/reminders/presentation/reminders_screen.dart';
 import '../features/bill/presentation/bill_screen.dart';
 import '../features/products/application/label_fill.dart';
 import '../features/scan/presentation/bill_review_screen.dart';
+import '../features/backup/presentation/backup_screen.dart';
 import '../features/security/presentation/lock_settings_screen.dart';
 import '../features/settings/presentation/business_profile_screen.dart';
 import '../features/settings/presentation/language_settings_screen.dart';
@@ -331,13 +332,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const LockSettingsScreen(),
       ),
-      // Backup and import arrive with M9.3–M9.4.
-      for (final path in [Routes.backupSettings, Routes.importData])
-        GoRoute(
-          path: path,
-          parentNavigatorKey: rootNavigatorKey,
-          builder: (context, state) => const ComingSoonScreen(),
-        ),
+      GoRoute(
+        path: Routes.backupSettings,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const BackupScreen(),
+      ),
+      // Import arrives with M9.4.
+      GoRoute(
+        path: Routes.importData,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ComingSoonScreen(),
+      ),
       GoRoute(
         path: Routes.partyPath,
         parentNavigatorKey: rootNavigatorKey,

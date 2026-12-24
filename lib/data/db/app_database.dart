@@ -51,21 +51,25 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
+  /// Every table, children before parents (delete in this order, insert
+  /// in reverse).
+  List<TableInfo<Table, Object?>> get childrenFirst => [
+    entryItems,
+    entryHistory,
+    productAliases,
+    reminders,
+    entries,
+    products,
+    parties,
+    accounts,
+    expenseCategories,
+    businesses,
+    settings,
+  ];
+
   /// Settings → Delete all data: every row, children before parents.
   Future<void> wipeAll() => transaction(() async {
-    for (final t in <TableInfo<Table, Object?>>[
-      entryItems,
-      entryHistory,
-      productAliases,
-      reminders,
-      entries,
-      products,
-      parties,
-      accounts,
-      expenseCategories,
-      businesses,
-      settings,
-    ]) {
+    for (final t in childrenFirst) {
       await delete(t).go();
     }
   });

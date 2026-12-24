@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_card.dart';
-import '../../../../shared/widgets/toast.dart';
+import '../../../backup/application/backup_controller.dart';
+import '../../../backup/presentation/restore_flow.dart';
 import '../../../security/application/app_lock.dart';
 import '../../../security/presentation/pin_flows.dart';
 import 'onb_scaffold.dart';
@@ -18,6 +19,7 @@ class SecureStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final account = ref.watch(backupStatusProvider.select((s) => s.account));
     Widget header(
       IconData icon,
       String title,
@@ -64,7 +66,6 @@ class SecureStep extends ConsumerWidget {
       onNext: onNext,
       children: [
         const SizedBox(height: 20),
-        // Drive is wired in M9.3.
         AppCard(
           margin: const EdgeInsets.symmetric(horizontal: 20),
           padding: const EdgeInsets.all(16),
@@ -92,11 +93,32 @@ class SecureStep extends ConsumerWidget {
                 l10n.driveBackupSub,
               ),
               const SizedBox(height: 14),
-              OutlinedButton.icon(
-                onPressed: () => showToast(context, l10n.comingSoon),
-                icon: const Icon(Icons.account_circle_rounded),
-                label: Text(l10n.connectGoogle),
-              ),
+              if (account case final email?)
+                Row(
+                  key: const Key('onbDriveConnected'),
+                  children: [
+                    const Icon(
+                      Icons.check_circle_rounded,
+                      color: AppColors.green,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.connectedAs(email),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                )
+              else
+                OutlinedButton.icon(
+                  key: const Key('onbConnectGoogle'),
+                  onPressed: () => ensureDriveConnected(context, ref),
+                  icon: const Icon(Icons.account_circle_rounded),
+                  label: Text(l10n.connectGoogle),
+                ),
               const SizedBox(height: 8),
               Text(
                 l10n.backupOwnDrive,

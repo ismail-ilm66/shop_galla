@@ -5630,6 +5630,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off'**
   String get appLockOff;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your khata is safe if the phone is lost'**
+  String get backupRestoreSub;
+
+  /// No description provided for @backedUpAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up {when}'**
+  String backedUpAt(String when);
+
+  /// No description provided for @notBackedUpYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up yet'**
+  String get notBackedUpYet;
+
+  /// No description provided for @noBackupForDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{No backup for 1 day} other{No backup for {count} days}}'**
+  String noBackupForDays(int count);
+
+  /// No description provided for @googleDriveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive · {email}'**
+  String googleDriveAccount(String email);
+
+  /// No description provided for @backUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backUpNow;
+
+  /// No description provided for @backingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up…'**
+  String get backingUp;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up to Google Drive'**
+  String get backupDone;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup didn\'t finish. Check the internet and try again.'**
+  String get backupFailed;
+
+  /// No description provided for @backupNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup isn\'t set up in this version of Galla. Your khata stays on this phone.'**
+  String get backupNotSetUp;
+
+  /// No description provided for @connectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect to Google. Try again.'**
+  String get connectFailed;
+
+  /// No description provided for @settingsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'SETTINGS'**
+  String get settingsCaps;
+
+  /// No description provided for @autoBackupNightly.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto backup every night'**
+  String get autoBackupNightly;
+
+  /// No description provided for @autoBackupNightlySub.
+  ///
+  /// In en, this message translates to:
+  /// **'At 9 PM, on Wi-Fi or mobile data'**
+  String get autoBackupNightlySub;
+
+  /// No description provided for @warnNoBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me if no backup for 3 days'**
+  String get warnNoBackup;
+
+  /// No description provided for @recentBackupsCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'RECENT BACKUPS'**
+  String get recentBackupsCaps;
+
+  /// No description provided for @backupEntriesSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{entries} entries · {size}'**
+  String backupEntriesSize(String entries, String size);
+
+  /// No description provided for @backupsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load backups. Check the internet.'**
+  String get backupsLoadFailed;
+
+  /// No description provided for @noBackupsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups in this Google account yet'**
+  String get noBackupsYet;
+
+  /// No description provided for @restoreFromBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get restoreFromBackup;
+
+  /// No description provided for @chooseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup'**
+  String get chooseBackup;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The khata on this phone will be replaced by the backup from {when}.'**
+  String restoreConfirmBody(String when);
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @restoreDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading backup…'**
+  String get restoreDownloading;
+
+  /// No description provided for @restoreChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking backup…'**
+  String get restoreChecking;
+
+  /// No description provided for @restoreRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring your khata…'**
+  String get restoreRestoring;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore'**
+  String get restoreFailedTitle;
+
+  /// No description provided for @restoreFailedSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this phone was changed.'**
+  String get restoreFailedSafe;
+
+  /// No description provided for @restoreFailedNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup couldn\'t be downloaded. Check the internet and try again.'**
+  String get restoreFailedNetwork;
+
+  /// No description provided for @restoreFailedDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is damaged.'**
+  String get restoreFailedDamaged;
+
+  /// No description provided for @restoreFailedNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer Galla. Update Galla from the Play Store first.'**
+  String get restoreFailedNewer;
+
+  /// No description provided for @disconnectGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect Google account'**
+  String get disconnectGoogle;
+
+  /// No description provided for @lastBackupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {when}'**
+  String lastBackupAt(String when);
+
+  /// No description provided for @dayAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {time}'**
+  String dayAtTime(String day, String time);
+
+  /// No description provided for @backupToKeepSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now to keep your khata safe'**
+  String get backupToKeepSafe;
+
+  /// No description provided for @deleteAllDriveToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google Drive backups are deleted too.'**
+  String get deleteAllDriveToo;
+
+  /// No description provided for @connectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · {email}'**
+  String connectedAs(String email);
+
+  /// No description provided for @wrongGoogleAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t the Google account used for backup.'**
+  String get wrongGoogleAccount;
+
+  /// No description provided for @backupIncludePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Include bill photos'**
+  String get backupIncludePhotos;
+
+  /// No description provided for @backupIncludePhotosSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses more Drive space'**
+  String get backupIncludePhotosSub;
 }
 
 class _AppLocalizationsDelegate

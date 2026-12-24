@@ -3257,4 +3257,154 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get appLockOff => 'بند';
+
+  @override
+  String get backupRestoreTitle => 'بیک اپ اور ریسٹور';
+
+  @override
+  String get backupRestoreSub => 'فون گم ہو جائے تو بھی آپ کا کھاتہ محفوظ ہے';
+
+  @override
+  String backedUpAt(String when) {
+    return 'بیک اپ ہو گیا $when';
+  }
+
+  @override
+  String get notBackedUpYet => 'ابھی بیک اپ نہیں ہوا';
+
+  @override
+  String noBackupForDays(int count) {
+    return '$count دن سے بیک اپ نہیں';
+  }
+
+  @override
+  String googleDriveAccount(String email) {
+    return 'گوگل ڈرائیو · $email';
+  }
+
+  @override
+  String get backUpNow => 'ابھی بیک اپ کریں';
+
+  @override
+  String get backingUp => 'بیک اپ ہو رہا ہے…';
+
+  @override
+  String get backupDone => 'گوگل ڈرائیو پر بیک اپ ہو گیا';
+
+  @override
+  String get backupFailed =>
+      'بیک اپ مکمل نہیں ہوا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get backupNotSetUp =>
+      'گلہ کے اس ورژن میں گوگل ڈرائیو بیک اپ سیٹ نہیں۔ آپ کا کھاتہ اسی فون پر ہے۔';
+
+  @override
+  String get connectFailed => 'گوگل سے رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get settingsCaps => 'سیٹنگز';
+
+  @override
+  String get autoBackupNightly => 'ہر رات خودکار بیک اپ';
+
+  @override
+  String get autoBackupNightlySub => 'رات 9 بجے، وائی فائی یا موبائل ڈیٹا پر';
+
+  @override
+  String get warnNoBackup => '3 دن بیک اپ نہ ہو تو بتائیں';
+
+  @override
+  String get recentBackupsCaps => 'حالیہ بیک اپ';
+
+  @override
+  String backupEntriesSize(String entries, String size) {
+    return '$entries اندراج · $size';
+  }
+
+  @override
+  String get backupsLoadFailed => 'بیک اپ لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کریں۔';
+
+  @override
+  String get noBackupsYet => 'اس گوگل اکاؤنٹ میں ابھی کوئی بیک اپ نہیں';
+
+  @override
+  String get restoreFromBackup => 'بیک اپ سے واپس لائیں';
+
+  @override
+  String get chooseBackup => 'بیک اپ چنیں';
+
+  @override
+  String get restoreConfirmTitle => 'یہ بیک اپ واپس لائیں؟';
+
+  @override
+  String restoreConfirmBody(String when) {
+    return 'اس فون کا کھاتہ $when والے بیک اپ سے بدل جائے گا۔';
+  }
+
+  @override
+  String get restoreAction => 'واپس لائیں';
+
+  @override
+  String get restoreDownloading => 'بیک اپ ڈاؤن لوڈ ہو رہا ہے…';
+
+  @override
+  String get restoreChecking => 'بیک اپ چیک ہو رہا ہے…';
+
+  @override
+  String get restoreRestoring => 'آپ کا کھاتہ واپس آ رہا ہے…';
+
+  @override
+  String get restoreDone => 'بیک اپ واپس آ گیا';
+
+  @override
+  String get restoreFailedTitle => 'واپس نہیں آ سکا';
+
+  @override
+  String get restoreFailedSafe => 'اس فون پر کچھ نہیں بدلا۔';
+
+  @override
+  String get restoreFailedNetwork =>
+      'بیک اپ ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get restoreFailedDamaged => 'یہ بیک اپ خراب ہے۔';
+
+  @override
+  String get restoreFailedNewer =>
+      'یہ بیک اپ گلہ کے نئے ورژن کا ہے۔ پہلے Play Store سے گلہ اپڈیٹ کریں۔';
+
+  @override
+  String get disconnectGoogle => 'گوگل اکاؤنٹ ہٹائیں';
+
+  @override
+  String lastBackupAt(String when) {
+    return 'آخری: $when';
+  }
+
+  @override
+  String dayAtTime(String day, String time) {
+    return '$day، $time';
+  }
+
+  @override
+  String get backupToKeepSafe => 'کھاتہ محفوظ رکھنے کے لیے ابھی بیک اپ کریں';
+
+  @override
+  String get deleteAllDriveToo => 'آپ کے گوگل ڈرائیو بیک اپ بھی مٹ جائیں گے۔';
+
+  @override
+  String connectedAs(String email) {
+    return 'جڑ گیا · $email';
+  }
+
+  @override
+  String get wrongGoogleAccount =>
+      'یہ وہ گوگل اکاؤنٹ نہیں جو بیک اپ کے لیے استعمال ہوا۔';
+
+  @override
+  String get backupIncludePhotos => 'بل کی تصویریں بھی';
+
+  @override
+  String get backupIncludePhotosSub => 'ڈرائیو کی زیادہ جگہ لیتا ہے';
 }

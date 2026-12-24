@@ -38,3 +38,9 @@ final photoStoreProvider = Provider<PhotoStore>((ref) => PhotoStore());
 final productRepositoryProvider = Provider<ProductRepository>(
   (ref) => ProductRepository(ref.watch(databaseProvider)),
 );
+
+/// Starts the app afresh (after a restore): settings are read again and
+/// every provider is rebuilt. A no-op until bootstrap overrides it.
+final appRestartProvider = Provider<Future<void> Function()>(
+  (ref) => () async {},
+);

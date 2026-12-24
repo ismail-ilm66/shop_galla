@@ -6,6 +6,7 @@ import '../../../app/providers.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/repositories/product_repository.dart';
+import '../../backup/application/backup_controller.dart';
 import '../../products/application/product_providers.dart';
 
 /// One line on the Reminders screen: a reminder row, or a party's
@@ -19,7 +20,13 @@ class ReminderItem {
     this.amount,
     this.lowStock = const [],
     this.expiring = const [],
+    this.backupDays,
   });
+
+  /// Days without a Drive backup: the "No backup" to-do.
+  final int? backupDays;
+
+  bool get isBackup => backupDays != null;
 
   final ReminderType type;
   final DateTime date;
@@ -42,7 +49,8 @@ class ReminderItem {
   bool get isExpiring => expiring.isNotEmpty;
 
   /// A party's promised date rather than a reminder row.
-  bool get isPartyDate => row == null && !isLowStock && !isExpiring;
+  bool get isPartyDate =>
+      row == null && !isLowStock && !isExpiring && !isBackup;
 }
 
 /// Open reminder rows with their party (if any).
@@ -110,11 +118,18 @@ final reminderItemsProvider = Provider.autoDispose<List<ReminderItem>?>((ref) {
           ref.watch(productsProvider).value ?? const <Product>[],
           now,
         );
+  final backup = ref.watch(backupStatusProvider);
+  final backupSeen = ref.watch(
+    appPrefsProvider.select((p) => p.raw[PrefKeys.backupSeen]),
+  );
   return buildReminderItems(
     rows,
     parties,
     lowStock: low,
     expiring: expiring,
+    backupDays: backupSeen != dayKey(now) && backup.overdue(now)
+        ? backup.daysWithout(now)
+        : null,
     now: now,
   );
 });
@@ -139,9 +154,16 @@ List<ReminderItem> buildReminderItems(
   List<Party> parties, {
   List<Product> lowStock = const [],
   List<Product> expiring = const [],
+  int? backupDays,
   DateTime? now,
 }) {
   final items = <ReminderItem>[
+    if (backupDays != null)
+      ReminderItem(
+        type: ReminderType.todo,
+        date: dayOf(now ?? DateTime.now()),
+        backupDays: backupDays,
+      ),
     if (lowStock.isNotEmpty)
       ReminderItem(
         type: ReminderType.todo,

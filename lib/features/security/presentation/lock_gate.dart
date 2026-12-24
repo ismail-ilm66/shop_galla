@@ -8,6 +8,7 @@ import '../../../app/prefs.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_fonts.dart';
+import '../../backup/application/backup_controller.dart';
 import '../application/app_lock.dart';
 import 'pin_pad.dart';
 
@@ -148,12 +149,36 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     }
   }
 
+  /// Brief §7.8 #24: reset with the Google account used for backup;
+  /// without one, the phone's own screen lock proves it's the owner.
   Future<void> _forgot() async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    if (await _lock.resetWithPhoneLock(l10n.resetPinReason)) {
-      messenger?.showSnackBar(SnackBar(content: Text(l10n.lockTurnedOff)));
+    void say(String text) =>
+        messenger?.showSnackBar(SnackBar(content: Text(text)));
+    final account = _googleAccount;
+    if (account == null) {
+      if (await _lock.resetWithPhoneLock(l10n.resetPinReason)) {
+        say(l10n.lockTurnedOff);
+      }
+      return;
     }
+    try {
+      final email = await ref.read(cloudBackupStoreProvider).connect();
+      if (email.toLowerCase() == account.toLowerCase()) {
+        await _lock.disable();
+        say(l10n.lockTurnedOff);
+      } else {
+        say(l10n.wrongGoogleAccount);
+      }
+    } on Object {
+      say(l10n.connectFailed);
+    }
+  }
+
+  String? get _googleAccount {
+    if (!ref.read(cloudBackupStoreProvider).available) return null;
+    return ref.read(backupStatusProvider).account;
   }
 
   String _remaining() {
@@ -170,6 +195,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final l10n = context.l10n;
     final lock = ref.watch(appLockProvider);
     final shop = ref.watch(currentBusinessProvider).value?.name;
+    ref.watch(backupStatusProvider.select((s) => s.account));
     final paused = _paused;
     final message = paused ? l10n.pinPaused(_remaining()) : _message;
     return Positioned.fill(
@@ -247,7 +273,11 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                             foregroundColor: const Color(0xFFC3C9E6),
                           ),
                           onPressed: _forgot,
-                          child: Text(l10n.forgotPinPhone),
+                          child: Text(
+                            _googleAccount == null
+                                ? l10n.forgotPinPhone
+                                : l10n.forgotPinGoogle,
+                          ),
                         ),
                       ],
                     ),

@@ -49,6 +49,37 @@ abstract final class PrefKeys {
   static const lockAfter = 'lockAfter';
   static const lockFailures = 'lockFailures';
   static const lockUntil = 'lockUntil';
+
+  /// Backup: the Google account, nightly auto backup, include bill photos,
+  /// warn after 3 days, and the last good backup (ms, entries, bytes).
+  static const backupAccount = 'backupAccount';
+  static const backupAuto = 'backupAuto';
+  static const backupPhotos = 'backupPhotos';
+  static const backupWarn = 'backupWarn';
+  static const backupLastAt = 'backupLastAt';
+  static const backupLastEntries = 'backupLastEntries';
+  static const backupLastSize = 'backupLastSize';
+
+  /// The day the "No backup" to-do was ticked off in Reminders.
+  static const backupSeen = 'backupSeen';
+
+  /// Belong to this phone: a restore never takes another phone's (its app
+  /// lock or Google account).
+  static const deviceOnly = {
+    lockPin,
+    lockBiometric,
+    lockAfter,
+    lockFailures,
+    lockUntil,
+    backupAccount,
+    backupAuto,
+    backupPhotos,
+    backupWarn,
+    backupLastAt,
+    backupLastEntries,
+    backupLastSize,
+    backupSeen,
+  };
 }
 
 /// Typed, synchronous view of the settings table.

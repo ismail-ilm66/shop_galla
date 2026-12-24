@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
 import '../../../../shared/widgets/buttons.dart';
-import '../../../../shared/widgets/toast.dart';
+import '../../../backup/presentation/restore_flow.dart';
 
-class WelcomeStep extends StatelessWidget {
+class WelcomeStep extends ConsumerWidget {
   const WelcomeStep({super.key, required this.onStart});
 
   final VoidCallback onStart;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     Widget feature(IconData icon, String title, String sub) => Padding(
       padding: const EdgeInsets.only(bottom: 20),
@@ -139,8 +140,8 @@ class WelcomeStep extends StatelessWidget {
                         foregroundColor: AppColors.splashTagline,
                         minimumSize: const Size.fromHeight(44),
                       ),
-                      // Wired to Drive restore in M9.3.
-                      onPressed: () => showToast(context, l10n.comingSoon),
+                      key: const Key('welcomeRestore'),
+                      onPressed: () => startRestore(context, ref),
                       child: Text(l10n.haveBackupRestore),
                     ),
                   ],

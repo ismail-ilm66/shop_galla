@@ -3309,6 +3309,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appLockOff => 'Off';
+
+  @override
+  String get backupRestoreTitle => 'Backup & restore';
+
+  @override
+  String get backupRestoreSub => 'Your khata is safe if the phone is lost';
+
+  @override
+  String backedUpAt(String when) {
+    return 'Backed up $when';
+  }
+
+  @override
+  String get notBackedUpYet => 'Not backed up yet';
+
+  @override
+  String noBackupForDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'No backup for $count days',
+      one: 'No backup for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String googleDriveAccount(String email) {
+    return 'Google Drive · $email';
+  }
+
+  @override
+  String get backUpNow => 'Back up now';
+
+  @override
+  String get backingUp => 'Backing up…';
+
+  @override
+  String get backupDone => 'Backed up to Google Drive';
+
+  @override
+  String get backupFailed =>
+      'Backup didn\'t finish. Check the internet and try again.';
+
+  @override
+  String get backupNotSetUp =>
+      'Google Drive backup isn\'t set up in this version of Galla. Your khata stays on this phone.';
+
+  @override
+  String get connectFailed => 'Couldn\'t connect to Google. Try again.';
+
+  @override
+  String get settingsCaps => 'SETTINGS';
+
+  @override
+  String get autoBackupNightly => 'Auto backup every night';
+
+  @override
+  String get autoBackupNightlySub => 'At 9 PM, on Wi-Fi or mobile data';
+
+  @override
+  String get warnNoBackup => 'Warn me if no backup for 3 days';
+
+  @override
+  String get recentBackupsCaps => 'RECENT BACKUPS';
+
+  @override
+  String backupEntriesSize(String entries, String size) {
+    return '$entries entries · $size';
+  }
+
+  @override
+  String get backupsLoadFailed => 'Couldn\'t load backups. Check the internet.';
+
+  @override
+  String get noBackupsYet => 'No backups in this Google account yet';
+
+  @override
+  String get restoreFromBackup => 'Restore from backup';
+
+  @override
+  String get chooseBackup => 'Choose a backup';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String restoreConfirmBody(String when) {
+    return 'The khata on this phone will be replaced by the backup from $when.';
+  }
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get restoreDownloading => 'Downloading backup…';
+
+  @override
+  String get restoreChecking => 'Checking backup…';
+
+  @override
+  String get restoreRestoring => 'Restoring your khata…';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreFailedTitle => 'Couldn\'t restore';
+
+  @override
+  String get restoreFailedSafe => 'Nothing on this phone was changed.';
+
+  @override
+  String get restoreFailedNetwork =>
+      'The backup couldn\'t be downloaded. Check the internet and try again.';
+
+  @override
+  String get restoreFailedDamaged => 'This backup is damaged.';
+
+  @override
+  String get restoreFailedNewer =>
+      'This backup was made by a newer Galla. Update Galla from the Play Store first.';
+
+  @override
+  String get disconnectGoogle => 'Disconnect Google account';
+
+  @override
+  String lastBackupAt(String when) {
+    return 'Last: $when';
+  }
+
+  @override
+  String dayAtTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get backupToKeepSafe => 'Back up now to keep your khata safe';
+
+  @override
+  String get deleteAllDriveToo => 'Your Google Drive backups are deleted too.';
+
+  @override
+  String connectedAs(String email) {
+    return 'Connected · $email';
+  }
+
+  @override
+  String get wrongGoogleAccount =>
+      'That isn\'t the Google account used for backup.';
+
+  @override
+  String get backupIncludePhotos => 'Include bill photos';
+
+  @override
+  String get backupIncludePhotosSub => 'Uses more Drive space';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).

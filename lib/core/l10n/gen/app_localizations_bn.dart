@@ -3256,4 +3256,153 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get appLockOff => 'বন্ধ';
+
+  @override
+  String get backupRestoreTitle => 'ব্যাকআপ ও রিস্টোর';
+
+  @override
+  String get backupRestoreSub => 'ফোন হারালেও আপনার খাতা নিরাপদ';
+
+  @override
+  String backedUpAt(String when) {
+    return 'ব্যাকআপ হয়েছে $when';
+  }
+
+  @override
+  String get notBackedUpYet => 'এখনো ব্যাকআপ হয়নি';
+
+  @override
+  String noBackupForDays(int count) {
+    return '$count দিন ব্যাকআপ নেই';
+  }
+
+  @override
+  String googleDriveAccount(String email) {
+    return 'Google Drive · $email';
+  }
+
+  @override
+  String get backUpNow => 'এখনই ব্যাকআপ';
+
+  @override
+  String get backingUp => 'ব্যাকআপ হচ্ছে…';
+
+  @override
+  String get backupDone => 'Google Drive-এ ব্যাকআপ হয়েছে';
+
+  @override
+  String get backupFailed =>
+      'ব্যাকআপ শেষ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get backupNotSetUp =>
+      'গাল্লার এই সংস্করণে Google Drive ব্যাকআপ সেট নেই। আপনার খাতা এই ফোনেই আছে।';
+
+  @override
+  String get connectFailed => 'Google-এ যুক্ত হওয়া যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get settingsCaps => 'সেটিংস';
+
+  @override
+  String get autoBackupNightly => 'প্রতি রাতে নিজে থেকে ব্যাকআপ';
+
+  @override
+  String get autoBackupNightlySub => 'রাত ৯টায়, Wi-Fi বা মোবাইল ডেটায়';
+
+  @override
+  String get warnNoBackup => '৩ দিন ব্যাকআপ না হলে জানান';
+
+  @override
+  String get recentBackupsCaps => 'সাম্প্রতিক ব্যাকআপ';
+
+  @override
+  String backupEntriesSize(String entries, String size) {
+    return '$entries এন্ট্রি · $size';
+  }
+
+  @override
+  String get backupsLoadFailed => 'ব্যাকআপ লোড হয়নি। ইন্টারনেট দেখুন।';
+
+  @override
+  String get noBackupsYet => 'এই Google অ্যাকাউন্টে এখনো ব্যাকআপ নেই';
+
+  @override
+  String get restoreFromBackup => 'ব্যাকআপ থেকে ফেরত আনুন';
+
+  @override
+  String get chooseBackup => 'একটি ব্যাকআপ বাছুন';
+
+  @override
+  String get restoreConfirmTitle => 'এই ব্যাকআপ ফেরত আনবেন?';
+
+  @override
+  String restoreConfirmBody(String when) {
+    return 'এই ফোনের খাতা $when-এর ব্যাকআপ দিয়ে বদলে যাবে।';
+  }
+
+  @override
+  String get restoreAction => 'ফেরত আনুন';
+
+  @override
+  String get restoreDownloading => 'ব্যাকআপ ডাউনলোড হচ্ছে…';
+
+  @override
+  String get restoreChecking => 'ব্যাকআপ যাচাই হচ্ছে…';
+
+  @override
+  String get restoreRestoring => 'আপনার খাতা ফেরত আসছে…';
+
+  @override
+  String get restoreDone => 'ব্যাকআপ ফেরত এসেছে';
+
+  @override
+  String get restoreFailedTitle => 'ফেরত আনা যায়নি';
+
+  @override
+  String get restoreFailedSafe => 'এই ফোনে কিছুই বদলায়নি।';
+
+  @override
+  String get restoreFailedNetwork =>
+      'ব্যাকআপ ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get restoreFailedDamaged => 'এই ব্যাকআপটি নষ্ট।';
+
+  @override
+  String get restoreFailedNewer =>
+      'এই ব্যাকআপ গাল্লার নতুন সংস্করণের। আগে Play Store থেকে গাল্লা আপডেট করুন।';
+
+  @override
+  String get disconnectGoogle => 'Google অ্যাকাউন্ট সরান';
+
+  @override
+  String lastBackupAt(String when) {
+    return 'শেষ: $when';
+  }
+
+  @override
+  String dayAtTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get backupToKeepSafe => 'খাতা নিরাপদ রাখতে এখনই ব্যাকআপ করুন';
+
+  @override
+  String get deleteAllDriveToo => 'আপনার Google Drive ব্যাকআপও মুছে যাবে।';
+
+  @override
+  String connectedAs(String email) {
+    return 'যুক্ত · $email';
+  }
+
+  @override
+  String get wrongGoogleAccount => 'এটি ব্যাকআপের Google অ্যাকাউন্ট নয়।';
+
+  @override
+  String get backupIncludePhotos => 'বিলের ছবিও';
+
+  @override
+  String get backupIncludePhotosSub => 'Drive-এ বেশি জায়গা লাগে';
 }
