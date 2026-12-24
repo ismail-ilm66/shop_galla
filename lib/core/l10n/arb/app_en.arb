@@ -1168,5 +1168,70 @@
     }
   },
   "stmtBoughtCol": "Bought",
-  "stmtPaidCol": "Paid"
+  "stmtPaidCol": "Paid",
+  "paymentReminder": "Payment reminder",
+  "reminderTo": "To {name} · {amount} due",
+  "@reminderTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "messagePreview": "Message preview",
+  "reminderGreeting": "Hello {name},",
+  "@reminderGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBalanceDue": "Your balance at {shop} is {amount}, due on {date}.",
+  "@reminderBalanceDue": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBalance": "Your balance at {shop} is {amount}.",
+  "@reminderBalance": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPayVia": "Pay by {accounts}, or at the shop.",
+  "@reminderPayVia": {
+    "placeholders": {
+      "accounts": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPayShop": "Please pay at the shop when you can.",
+  "statementAttached": "Statement attached (PDF).",
+  "sentWithGalla": "Sent with Galla",
+  "setDate": "Set date",
+  "remindMeToCollect": "Remind me to collect",
+  "everySaturdayUntilPaid": "Every Saturday until paid",
+  "attachPdfStatement": "Attach PDF statement",
+  "last30DaysEntries": "Last 30 days of entries",
+  "sms": "SMS",
+  "sendOnWhatsapp": "Send on WhatsApp",
+  "nothingDue": "Nothing due right now"
 }

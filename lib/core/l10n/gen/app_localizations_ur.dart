@@ -1688,4 +1688,68 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get stmtPaidCol => 'ادا کیا';
+
+  @override
+  String get paymentReminder => 'ادائیگی کی یاد دہانی';
+
+  @override
+  String reminderTo(String name, String amount) {
+    return '$name کو · $amount واجب';
+  }
+
+  @override
+  String get messagePreview => 'پیغام کی جھلک';
+
+  @override
+  String reminderGreeting(String name) {
+    return 'السلام علیکم $name بھائی،';
+  }
+
+  @override
+  String reminderBalanceDue(String shop, String amount, String date) {
+    return '$shop پر آپ کا بقایا $amount ہے، آخری تاریخ $date۔';
+  }
+
+  @override
+  String reminderBalance(String shop, String amount) {
+    return '$shop پر آپ کا بقایا $amount ہے۔';
+  }
+
+  @override
+  String reminderPayVia(String accounts) {
+    return '$accounts سے یا دکان پر ادائیگی کریں۔';
+  }
+
+  @override
+  String get reminderPayShop => 'مہربانی کر کے جلد دکان پر ادا کر دیں۔';
+
+  @override
+  String get statementAttached => 'اسٹیٹمنٹ ساتھ ہے (PDF)۔';
+
+  @override
+  String get sentWithGalla => 'Galla سے بھیجا گیا';
+
+  @override
+  String get setDate => 'تاریخ رکھیں';
+
+  @override
+  String get remindMeToCollect => 'وصولی کی یاد دلائیں';
+
+  @override
+  String get everySaturdayUntilPaid => 'ادائیگی تک ہر ہفتے';
+
+  @override
+  String get attachPdfStatement => 'PDF اسٹیٹمنٹ ساتھ لگائیں';
+
+  @override
+  String get last30DaysEntries => 'پچھلے 30 دن کے اندراج';
+
+  @override
+  String get sms => 'SMS';
+
+  @override
+  String get sendOnWhatsapp => 'واٹس ایپ پر بھیجیں';
+
+  @override
+  String get nothingDue => 'ابھی کچھ واجب نہیں';
 }

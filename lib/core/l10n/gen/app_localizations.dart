@@ -3020,6 +3020,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid'**
   String get stmtPaidCol;
+
+  /// No description provided for @paymentReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminder'**
+  String get paymentReminder;
+
+  /// No description provided for @reminderTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name} · {amount} due'**
+  String reminderTo(String name, String amount);
+
+  /// No description provided for @messagePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Message preview'**
+  String get messagePreview;
+
+  /// No description provided for @reminderGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name},'**
+  String reminderGreeting(String name);
+
+  /// No description provided for @reminderBalanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance at {shop} is {amount}, due on {date}.'**
+  String reminderBalanceDue(String shop, String amount, String date);
+
+  /// No description provided for @reminderBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance at {shop} is {amount}.'**
+  String reminderBalance(String shop, String amount);
+
+  /// No description provided for @reminderPayVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by {accounts}, or at the shop.'**
+  String reminderPayVia(String accounts);
+
+  /// No description provided for @reminderPayShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay at the shop when you can.'**
+  String get reminderPayShop;
+
+  /// No description provided for @statementAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement attached (PDF).'**
+  String get statementAttached;
+
+  /// No description provided for @sentWithGalla.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with Galla'**
+  String get sentWithGalla;
+
+  /// No description provided for @setDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set date'**
+  String get setDate;
+
+  /// No description provided for @remindMeToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to collect'**
+  String get remindMeToCollect;
+
+  /// No description provided for @everySaturdayUntilPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Saturday until paid'**
+  String get everySaturdayUntilPaid;
+
+  /// No description provided for @attachPdfStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach PDF statement'**
+  String get attachPdfStatement;
+
+  /// No description provided for @last30DaysEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days of entries'**
+  String get last30DaysEntries;
+
+  /// No description provided for @sms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get sms;
+
+  /// No description provided for @sendOnWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendOnWhatsapp;
+
+  /// No description provided for @nothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due right now'**
+  String get nothingDue;
 }
 
 class _AppLocalizationsDelegate

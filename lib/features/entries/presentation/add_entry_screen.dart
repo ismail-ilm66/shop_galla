@@ -4,14 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/formatters.dart';
-import '../../../app/prefs.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../core/l10n/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/money/calculator.dart';
 import '../../../core/money/money_format.dart';
-import '../../../core/platform/whatsapp.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/db/effects.dart';
@@ -210,21 +208,8 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
     context.pushReplacement(Routes.saved, extra: saved);
   }
 
-  Future<void> _askToPay(Party party) async {
-    final l10n = context.l10n;
-    final phone = party.phone;
-    if (phone == null) {
-      showToast(context, l10n.noPhoneNumber);
-      return;
-    }
-    final shop = ref.read(currentBusinessProvider).value?.name ?? '';
-    final fmt = ref.read(moneyFormatProvider);
-    final ok = await openWhatsAppChat(
-      phone,
-      text: l10n.reminderMessage(party.name, shop, fmt.format(party.balance)),
-    );
-    if (!ok && mounted) showToast(context, l10n.whatsappNotInstalled);
-  }
+  Future<void> _askToPay(Party party) =>
+      context.push(Routes.paymentReminder(party.id));
 
   static Account? _defaultAccount(List<Account> accounts) =>
       accounts.where((a) => a.type == AccountType.cash).firstOrNull ??

@@ -37,4 +37,10 @@ class FakeShare extends ShareService {
     sent.add(('sms', '', e164, text));
     return true;
   }
+
+  @override
+  Future<bool> textToWhatsApp({String? e164, required String text}) async {
+    sent.add(('whatsappText', '', e164, text));
+    return whatsappInstalled;
+  }
 }

@@ -1709,6 +1709,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stmtPaidCol => 'Paid';
+
+  @override
+  String get paymentReminder => 'Payment reminder';
+
+  @override
+  String reminderTo(String name, String amount) {
+    return 'To $name · $amount due';
+  }
+
+  @override
+  String get messagePreview => 'Message preview';
+
+  @override
+  String reminderGreeting(String name) {
+    return 'Hello $name,';
+  }
+
+  @override
+  String reminderBalanceDue(String shop, String amount, String date) {
+    return 'Your balance at $shop is $amount, due on $date.';
+  }
+
+  @override
+  String reminderBalance(String shop, String amount) {
+    return 'Your balance at $shop is $amount.';
+  }
+
+  @override
+  String reminderPayVia(String accounts) {
+    return 'Pay by $accounts, or at the shop.';
+  }
+
+  @override
+  String get reminderPayShop => 'Please pay at the shop when you can.';
+
+  @override
+  String get statementAttached => 'Statement attached (PDF).';
+
+  @override
+  String get sentWithGalla => 'Sent with Galla';
+
+  @override
+  String get setDate => 'Set date';
+
+  @override
+  String get remindMeToCollect => 'Remind me to collect';
+
+  @override
+  String get everySaturdayUntilPaid => 'Every Saturday until paid';
+
+  @override
+  String get attachPdfStatement => 'Attach PDF statement';
+
+  @override
+  String get last30DaysEntries => 'Last 30 days of entries';
+
+  @override
+  String get sms => 'SMS';
+
+  @override
+  String get sendOnWhatsapp => 'Send on WhatsApp';
+
+  @override
+  String get nothingDue => 'Nothing due right now';
 }
 
 /// The translations for English, as used in Bangladesh (`en_BD`).
@@ -1795,6 +1859,11 @@ class AppLocalizationsEnBd extends AppLocalizationsEn {
 
   @override
   String get slipCreditEntry => 'UDHAAR ENTRY';
+
+  @override
+  String reminderGreeting(String name) {
+    return 'Assalamu Alaikum $name bhai,';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1881,6 +1950,11 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get slipCreditEntry => 'UDHAAR ENTRY';
+
+  @override
+  String reminderGreeting(String name) {
+    return 'Namaste $name ji,';
+  }
 }
 
 /// The translations for English, as used in Pakistan (`en_PK`).
@@ -1967,4 +2041,9 @@ class AppLocalizationsEnPk extends AppLocalizationsEn {
 
   @override
   String get slipCreditEntry => 'UDHAAR ENTRY';
+
+  @override
+  String reminderGreeting(String name) {
+    return 'Assalam o Alaikum $name bhai,';
+  }
 }

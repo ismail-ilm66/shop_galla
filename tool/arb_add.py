@@ -8,6 +8,7 @@ an old one) unless --replace is given.
 
 strings.json: {"key": {"en": "...", "ur": "...", "hi": "...", "bn": "...",
                        "local": "...",            # optional en_PK/en_IN/en_BD override
+                       "en_IN": "...",            # optional single-variant override
                        "placeholders": {"name": {"type": "String"}}}}
 Missing languages fall back to English at runtime.
 """
@@ -54,9 +55,11 @@ def main():
             if 'placeholders' in v:
                 meta['placeholders'] = v['placeholders']
             en['@' + key] = meta
-        if 'local' in v:
-            for loc in LOCAL:
-                files[loc][1][key] = v['local']
+        for loc in LOCAL:
+            # "en_PK": one variant; "local": all three.
+            text = v.get(loc, v.get('local'))
+            if text is not None:
+                files[loc][1][key] = text
     for p, data in files.values():
         save(p, data)
     print(f'merged {len(items)} keys')

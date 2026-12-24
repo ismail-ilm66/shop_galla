@@ -11,6 +11,7 @@ import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/toast.dart';
 import '../application/statement_data.dart';
+import '../application/statement_pdf.dart';
 import 'statement_pages.dart';
 
 typedef StatementKey = ({
@@ -102,13 +103,8 @@ class _StatementScreenState extends ConsumerState<StatementScreen> {
     final share = ref.read(shareServiceProvider);
     final view = View.of(context);
     try {
-      final pages = StatementPages(data, l10n, fmt);
-      final bytes = await pagesToPdf(
-        pages.all,
-        view: view,
-        title: '${data.party.name} · ${l10n.accountStatement}',
-      );
-      final name = _fileName(data);
+      final bytes = await statementPdf(data, l10n, fmt, view);
+      final name = statementFileName(data);
       final text = l10n.statementMessage(
         data.business.name,
         statementPeriod(l10n, data.from, data.to),
@@ -138,16 +134,6 @@ class _StatementScreenState extends ConsumerState<StatementScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  static String _fileName(StatementData d) {
-    final who = d.party.name
-        .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '-')
-        .replaceAll(RegExp(r'^-+|-+$'), '');
-    String day(DateTime x) =>
-        '${x.year}${x.month.toString().padLeft(2, '0')}'
-        '${x.day.toString().padLeft(2, '0')}';
-    return 'Statement-$who-${day(d.from)}-${day(d.to)}.pdf';
   }
 
   @override

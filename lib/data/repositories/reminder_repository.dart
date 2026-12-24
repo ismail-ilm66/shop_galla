@@ -59,6 +59,54 @@ class ReminderRepository {
             ..orderBy([(r) => OrderingTerm.asc(r.dueAt)]))
           .watch();
 
+  /// The party's open reminder of [type] (at most one is kept).
+  Stream<Reminder?> watchPartyReminder(int partyId, ReminderType type) =>
+      (db.select(db.reminders)
+            ..where(
+              (r) =>
+                  r.partyId.equals(partyId) &
+                  r.type.equalsValue(type) &
+                  r.doneAt.isNull(),
+            )
+            ..limit(1))
+          .watchSingleOrNull();
+
+  /// Turns the weekly "remind me to collect" on (replacing any older one)
+  /// or off. It ends by itself once the party has paid (M5.1 skips and
+  /// closes it when the balance is no longer due).
+  Future<void> setCollect({
+    required int businessId,
+    required int partyId,
+    required bool on,
+    int? amount,
+    DateTime? now,
+  }) => db.transaction(() async {
+    await (db.delete(db.reminders)..where(
+          (r) =>
+              r.partyId.equals(partyId) &
+              r.type.equalsValue(ReminderType.collect) &
+              r.doneAt.isNull(),
+        ))
+        .go();
+    if (!on) return;
+    await add(
+      businessId: businessId,
+      type: ReminderType.collect,
+      partyId: partyId,
+      amount: amount,
+      dueAt: nextSaturday(now ?? DateTime.now()),
+      repeat: ReminderRepeat.weekly,
+    );
+  });
+
+  /// The coming Saturday at 10 AM (next week's when it is already past).
+  static DateTime nextSaturday(DateTime now) {
+    final days = (DateTime.saturday - now.weekday) % 7;
+    var at = DateTime(now.year, now.month, now.day + days, 10);
+    if (!at.isAfter(now)) at = DateTime(at.year, at.month, at.day + 7, 10);
+    return at;
+  }
+
   /// The date after [from] for [repeat]; null when it does not repeat.
   /// Monthly keeps the day, clamped to the month's last day (Jan 31 →
   /// Feb 28).

@@ -432,7 +432,7 @@ class _Actions extends ConsumerWidget {
             ActionTile(
               icon: Icons.notifications_active_outlined,
               label: l10n.remind,
-              onTap: soon,
+              onTap: () => context.push(Routes.paymentReminder(party.id)),
             )
           else
             ActionTile(

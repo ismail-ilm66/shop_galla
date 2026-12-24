@@ -46,4 +46,21 @@ void main() {
     expect(open.single.dueAt, DateTime(2027, 1, 1, 9));
     await h.db.close();
   });
+
+  test('next Saturday at 10 AM', () {
+    // Wed Dec 23 2026 → Sat Dec 26.
+    expect(
+      ReminderRepository.nextSaturday(DateTime(2026, 12, 23, 18)),
+      DateTime(2026, 12, 26, 10),
+    );
+    // Saturday before 10 → same day; after → next week.
+    expect(
+      ReminderRepository.nextSaturday(DateTime(2026, 12, 26, 9)),
+      DateTime(2026, 12, 26, 10),
+    );
+    expect(
+      ReminderRepository.nextSaturday(DateTime(2026, 12, 26, 11)),
+      DateTime(2027, 1, 2, 10),
+    );
+  });
 }

@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../platform/whatsapp.dart';
+
 /// Getting slips and statements out of the app (brief §10): WhatsApp
 /// straight to one chat, the share sheet, saving a copy, SMS text.
 class ShareService {
@@ -62,6 +64,15 @@ class ShareService {
       text: text,
     ),
   );
+
+  /// Text only: the party's WhatsApp chat with [text] typed in, or the
+  /// share sheet when there is no number or WhatsApp is missing. True
+  /// when it went to WhatsApp.
+  Future<bool> textToWhatsApp({String? e164, required String text}) async {
+    if (e164 != null && await openWhatsAppChat(e164, text: text)) return true;
+    await SharePlus.instance.share(ShareParams(text: text));
+    return false;
+  }
 
   /// The system "save as" screen; false when cancelled.
   Future<bool> save({required String name, required Uint8List bytes}) async =>
